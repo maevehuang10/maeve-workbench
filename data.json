@@ -963,6 +963,16 @@
       "url": "https://www.tiktok.com/tiktokstudio/comment",
       "note": "评论主页",
       "pinned": false
+    },
+    {
+      "name": "Iconfont 图标库",
+      "url": "https://www.iconfont.cn/?spm=a313x.search_index.i3.d4d0a486a.1c143a81uqnsZF",
+      "category": "工具区",
+      "note": "图标搜索与下载",
+      "pinned": false,
+      "id": "1d3e550a-c54a-4a93-bb27-2f3a6eb84f31",
+      "createdAt": "2026-11-25T00:00:00.000Z",
+      "updatedAt": "2026-11-25T00:00:00.000Z"
     }
   ],
   "changelog": [
