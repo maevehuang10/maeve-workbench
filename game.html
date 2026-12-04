@@ -1485,8 +1485,17 @@
       hctx.imageSmoothingEnabled = true;
       const has = id => progress.homeItems.includes(id);
       const styleOf = id => Number(progress.homeStyles && progress.homeStyles[id]) || 0;
+      const rr = (x, y, w, h, r) => {
+        hctx.beginPath();
+        hctx.moveTo(x + r, y);
+        hctx.arcTo(x + w, y, x + w, y + h, r);
+        hctx.arcTo(x + w, y + h, x, y + h, r);
+        hctx.arcTo(x, y + h, x, y, r);
+        hctx.arcTo(x, y, x + w, y, r);
+        hctx.closePath();
+      };
 
-      // 温馨墙面渐变 + 踢脚线
+      // 温馨壁纸渐变 + 踢脚线
       const wallGrad = hctx.createLinearGradient(0, 0, 0, 136);
       wallGrad.addColorStop(0, '#fffbeb');
       wallGrad.addColorStop(1, '#fde68a');
@@ -1495,137 +1504,150 @@
       hctx.fillStyle = '#fef3c7';
       hctx.fillRect(0, 128, 420, 8);
 
-      // 暖色木地板 + 木板纹理
-      hctx.fillStyle = '#b45309';
+      // 暖色木地板
+      hctx.fillStyle = '#c26d27';
       hctx.fillRect(0, 136, 420, 34);
-      hctx.fillStyle = 'rgba(120, 53, 15, 0.35)';
+      hctx.fillStyle = 'rgba(120, 53, 15, 0.22)';
       for (let x = 0; x < 420; x += 42) hctx.fillRect(x, 136, 2, 34);
       hctx.fillRect(0, 152, 420, 1.5);
 
-      // 客厅地毯
+      // 客厅圆角地毯
       hctx.fillStyle = '#fed7aa';
-      hctx.fillRect(142, 140, 108, 20);
-      hctx.strokeStyle = '#fb923c'; hctx.lineWidth = 2; hctx.strokeRect(142, 140, 108, 20);
+      rr(138, 140, 114, 22, 11); hctx.fill();
+      hctx.strokeStyle = '#fb923c'; hctx.lineWidth = 2; hctx.stroke();
 
-      // 窗户 + 窗帘 + 阳光斜照
+      // 圆角窗户 + 蓬松窗帘 + 阳光
       hctx.fillStyle = '#7dd3fc';
-      hctx.fillRect(160, 22, 80, 50);
-      hctx.fillStyle = 'rgba(255,255,255,0.45)';
-      hctx.fillRect(198, 22, 4, 50);
-      hctx.fillRect(160, 45, 80, 4);
-      hctx.strokeStyle = '#92400e'; hctx.lineWidth = 3; hctx.strokeRect(160, 22, 80, 50);
-      // 窗帘
-      hctx.fillStyle = '#fca5a5';
-      hctx.fillRect(156, 20, 12, 54);
-      hctx.fillRect(232, 20, 12, 54);
+      rr(160, 20, 80, 52, 10); hctx.fill();
+      hctx.strokeStyle = '#92400e'; hctx.lineWidth = 3; hctx.stroke();
+      hctx.fillStyle = 'rgba(255,255,255,0.5)';
+      hctx.fillRect(198, 22, 4, 48);
+      hctx.fillRect(162, 44, 76, 4);
+      hctx.fillStyle = '#fda4af';
+      rr(153, 18, 14, 56, 7); hctx.fill();
+      rr(233, 18, 14, 56, 7); hctx.fill();
 
-      // 装饰挂画
-      hctx.fillStyle = '#ffffff'; hctx.fillRect(268, 30, 32, 24);
-      hctx.strokeStyle = '#78350f'; hctx.lineWidth = 2; hctx.strokeRect(268, 30, 32, 24);
-      hctx.fillStyle = '#34d399'; hctx.beginPath(); hctx.arc(284, 42, 6, 0, Math.PI * 2); hctx.fill();
+      // 可爱挂画（小太阳）
+      hctx.fillStyle = '#ffffff';
+      rr(266, 26, 36, 28, 6); hctx.fill();
+      hctx.strokeStyle = '#92400e'; hctx.lineWidth = 2; hctx.stroke();
+      hctx.fillStyle = '#fbbf24';
+      hctx.beginPath(); hctx.arc(284, 40, 7, 0, Math.PI * 2); hctx.fill();
 
-      // 1. 玄关门 & 猫眼门锁 (lock)
+      // 1. 圆润玄关门 & 猫眼门锁 (lock)
       const lockStyle = styleOf('lock');
-      hctx.fillStyle = lockStyle === 1 ? '#b45309' : '#78350f';
-      hctx.fillRect(22, 50, 44, 86);
-      hctx.strokeStyle = '#451a03'; hctx.lineWidth = 2; hctx.strokeRect(22, 50, 44, 86);
-      hctx.fillStyle = lockStyle === 1 ? '#fde047' : '#cbd5e1';
-      hctx.fillRect(54, 88, 7, 14);
+      hctx.fillStyle = lockStyle === 1 ? '#b45309' : '#854d0e';
+      rr(20, 48, 46, 88, 10); hctx.fill();
+      hctx.strokeStyle = '#451a03'; hctx.lineWidth = 2; hctx.stroke();
+      hctx.fillStyle = lockStyle === 1 ? '#fde047' : '#e2e8f0';
+      rr(53, 86, 8, 16, 4); hctx.fill();
       if (has('lock')) {
         hctx.fillStyle = '#4ade80';
-        hctx.beginPath(); hctx.arc(44, 72, 3, 0, Math.PI * 2); hctx.fill();
+        hctx.beginPath(); hctx.arc(43, 70, 4, 0, Math.PI * 2); hctx.fill();
       }
 
-      // 2. 空调 (ac)
+      // 2. 圆润空调 (ac)
       const acStyle = styleOf('ac');
       hctx.fillStyle = acStyle === 1 ? '#e0f2fe' : '#ffffff';
-      hctx.fillRect(82, 22, 62, 18);
-      hctx.strokeStyle = '#64748b'; hctx.lineWidth = 1.5; hctx.strokeRect(82, 22, 62, 18);
+      rr(80, 20, 64, 20, 8); hctx.fill();
+      hctx.strokeStyle = '#64748b'; hctx.lineWidth = 1.5; hctx.stroke();
       if (has('ac')) {
         hctx.fillStyle = '#38bdf8';
-        for (let i = 0; i < 3; i++) hctx.fillRect(92 + i * 18, 44, 6, 10);
+        for (let i = 0; i < 3; i++) {
+          rr(92 + i * 18, 44, 6, 10, 3); hctx.fill();
+        }
       }
 
-      // 3. Matter 中控屏 (panel)
+      // 3. 圆角 Matter 中控屏 (panel)
       const panelStyle = styleOf('panel');
-      hctx.fillStyle = '#0f172a'; hctx.fillRect(96, 68, 36, 26);
+      hctx.fillStyle = '#1e293b';
+      rr(94, 66, 38, 28, 7); hctx.fill();
       hctx.fillStyle = has('panel') ? (panelStyle === 1 ? '#fb923c' : '#38bdf8') : '#334155';
-      hctx.fillRect(100, 72, 28, 18);
+      rr(98, 70, 30, 20, 4); hctx.fill();
 
-      // 4. 书桌 & AI 桌宠 (bot)
+      // 4. 圆角书桌 & Q版 AI 桌宠 (bot)
       const botStyle = styleOf('bot');
       hctx.fillStyle = '#92400e';
-      hctx.fillRect(156, 106, 68, 8);
-      hctx.fillRect(162, 114, 6, 22); hctx.fillRect(212, 114, 6, 22);
+      rr(154, 106, 72, 9, 4); hctx.fill();
+      rr(160, 114, 7, 22, 3); hctx.fill();
+      rr(213, 114, 7, 22, 3); hctx.fill();
       if (has('bot')) {
         hctx.fillStyle = botStyle === 1 ? '#10b981' : '#8b5cf6';
-        hctx.fillRect(179, 84, 22, 22);
-        hctx.fillStyle = '#ffffff'; hctx.fillRect(183, 89, 14, 9);
-        hctx.fillStyle = '#0f172a'; hctx.fillRect(186, 92, 3, 3); hctx.fillRect(192, 92, 3, 3);
+        rr(177, 82, 26, 24, 9); hctx.fill();
+        // 小天线
+        hctx.fillRect(189, 76, 2, 6);
+        hctx.fillStyle = '#fde047'; hctx.beginPath(); hctx.arc(190, 75, 3, 0, Math.PI * 2); hctx.fill();
+        // 脸屏 + 腮红
+        hctx.fillStyle = '#ffffff'; rr(181, 87, 18, 11, 5); hctx.fill();
+        hctx.fillStyle = '#0f172a';
+        hctx.beginPath(); hctx.arc(186, 92, 2, 0, Math.PI * 2); hctx.fill();
+        hctx.beginPath(); hctx.arc(194, 92, 2, 0, Math.PI * 2); hctx.fill();
       }
 
-      // 5. 温馨小床 & 多款式雷达夜灯 (lamp)
-      hctx.fillStyle = '#78350f'; hctx.fillRect(244, 112, 74, 24);
-      hctx.fillStyle = '#ffffff'; hctx.fillRect(248, 102, 66, 14);
-      hctx.fillStyle = '#fb7185'; hctx.fillRect(250, 95, 16, 8); // 枕头
-      hctx.fillStyle = '#93c5fd'; hctx.fillRect(268, 102, 46, 14); // 被子
-      hctx.fillStyle = '#92400e'; hctx.fillRect(324, 110, 26, 26); // 床头柜
+      // 5. 软绵绵小床 & 多款式雷达夜灯 (lamp)
+      hctx.fillStyle = '#78350f'; rr(242, 112, 76, 24, 6); hctx.fill();
+      hctx.fillStyle = '#ffffff'; rr(246, 101, 68, 15, 6); hctx.fill();
+      hctx.fillStyle = '#fda4af'; rr(248, 94, 18, 9, 4); hctx.fill(); // 枕头
+      hctx.fillStyle = '#93c5fd'; rr(266, 101, 48, 15, 6); hctx.fill(); // 被子
+      hctx.fillStyle = '#92400e'; rr(324, 110, 26, 26, 6); hctx.fill(); // 床头柜
 
       const lampStyle = styleOf('lamp');
       if (has('lamp')) {
-        if (lampStyle === 0) {
-          // 暖黄台灯
-          hctx.fillStyle = 'rgba(253,224,71,0.45)';
-          hctx.beginPath(); hctx.arc(337, 92, 26, 0, Math.PI * 2); hctx.fill();
+        hctx.fillStyle = lampStyle === 1 ? 'rgba(99,102,241,0.35)' : lampStyle === 2 ? 'rgba(244,63,94,0.35)' : 'rgba(253,224,71,0.45)';
+        hctx.beginPath(); hctx.arc(337, 90, 28, 0, Math.PI * 2); hctx.fill();
+        if (lampStyle === 1) {
           hctx.fillStyle = '#fde047';
-        } else if (lampStyle === 1) {
-          // 星空投影灯
-          hctx.fillStyle = 'rgba(99,102,241,0.35)';
-          hctx.beginPath(); hctx.arc(337, 86, 30, 0, Math.PI * 2); hctx.fill();
-          hctx.fillStyle = '#fde047';
-          hctx.fillRect(322, 68, 3, 3); hctx.fillRect(346, 64, 3, 3); hctx.fillRect(336, 58, 3, 3);
-          hctx.fillStyle = '#818cf8';
-        } else {
-          // 霓虹氛围灯
-          hctx.fillStyle = 'rgba(244,63,94,0.35)';
-          hctx.beginPath(); hctx.arc(337, 92, 28, 0, Math.PI * 2); hctx.fill();
-          hctx.fillStyle = '#f43f5e';
+          hctx.beginPath(); hctx.arc(322, 68, 2, 0, Math.PI * 2); hctx.fill();
+          hctx.beginPath(); hctx.arc(348, 64, 2, 0, Math.PI * 2); hctx.fill();
+          hctx.beginPath(); hctx.arc(337, 57, 2.5, 0, Math.PI * 2); hctx.fill();
         }
+        hctx.fillStyle = lampStyle === 1 ? '#818cf8' : lampStyle === 2 ? '#f43f5e' : '#fde047';
       } else {
         hctx.fillStyle = '#94a3b8';
       }
-      hctx.fillRect(328, 86, 18, 12);
-      hctx.fillStyle = '#475569'; hctx.fillRect(335, 98, 4, 12);
+      rr(327, 84, 20, 14, 6); hctx.fill();
+      hctx.fillStyle = '#475569'; rr(335, 98, 4, 12, 2); hctx.fill();
 
-      // 6. 阳台花盆 (plant)
+      // 6. 可爱阳台花盆 (plant)
       const plantStyle = styleOf('plant');
-      hctx.fillStyle = '#d97706'; hctx.fillRect(364, 114, 30, 22);
+      hctx.fillStyle = '#d97706'; rr(364, 114, 32, 22, 6); hctx.fill();
       if (has('plant')) {
-        hctx.fillStyle = '#16a34a'; hctx.fillRect(368, 88, 22, 26);
+        hctx.fillStyle = '#22c55e';
+        hctx.beginPath(); hctx.arc(374, 102, 10, 0, Math.PI * 2); hctx.fill();
+        hctx.beginPath(); hctx.arc(386, 102, 10, 0, Math.PI * 2); hctx.fill();
         hctx.fillStyle = plantStyle === 1 ? '#34d399' : '#facc15';
-        hctx.beginPath(); hctx.arc(379, 84, 8, 0, Math.PI * 2); hctx.fill();
+        hctx.beginPath(); hctx.arc(380, 86, 9, 0, Math.PI * 2); hctx.fill();
       } else {
-        hctx.fillStyle = '#86efac'; hctx.fillRect(376, 104, 6, 10);
+        hctx.fillStyle = '#86efac'; rr(377, 104, 6, 10, 3); hctx.fill();
       }
 
-      // 7. 养的小宠物（坐在地毯上）
+      // 7. 超萌 Q 版小宠物（圆滚滚坐在地毯上，带腮红）
       if (progress.homePet && progress.homePet !== 'none') {
-        const px = 194, py = 132;
+        const px = 195, py = 136;
         if (progress.homePet === 'cat') {
-          hctx.fillStyle = '#fb923c'; hctx.fillRect(px, py, 16, 12);
-          hctx.fillRect(px + 2, py - 8, 12, 9);
-          hctx.fillRect(px + 2, py - 12, 4, 4); hctx.fillRect(px + 10, py - 12, 4, 4);
-          hctx.fillStyle = '#0f172a'; hctx.fillRect(px + 5, py - 5, 2, 2); hctx.fillRect(px + 10, py - 5, 2, 2);
+          hctx.fillStyle = '#fb923c';
+          hctx.beginPath(); hctx.arc(px, py, 9, 0, Math.PI * 2); hctx.fill();
+          hctx.beginPath(); hctx.arc(px, py - 11, 8, 0, Math.PI * 2); hctx.fill();
+          // 猫耳朵
+          hctx.beginPath(); hctx.moveTo(px - 7, py - 15); hctx.lineTo(px - 4, py - 23); hctx.lineTo(px - 1, py - 16); hctx.fill();
+          hctx.beginPath(); hctx.moveTo(px + 7, py - 15); hctx.lineTo(px + 4, py - 23); hctx.lineTo(px + 1, py - 16); hctx.fill();
         } else if (progress.homePet === 'dog') {
-          hctx.fillStyle = '#f59e0b'; hctx.fillRect(px, py, 18, 12);
-          hctx.fillStyle = '#fef3c7'; hctx.fillRect(px + 2, py + 4, 12, 8);
-          hctx.fillStyle = '#f59e0b'; hctx.fillRect(px + 2, py - 9, 14, 10);
-          hctx.fillStyle = '#0f172a'; hctx.fillRect(px + 6, py - 5, 2, 2); hctx.fillRect(px + 11, py - 5, 2, 2);
+          hctx.fillStyle = '#f59e0b';
+          hctx.beginPath(); hctx.arc(px, py, 10, 0, Math.PI * 2); hctx.fill();
+          hctx.beginPath(); hctx.arc(px, py - 11, 8.5, 0, Math.PI * 2); hctx.fill();
+          hctx.fillStyle = '#fef3c7';
+          hctx.beginPath(); hctx.arc(px, py - 9, 5.5, 0, Math.PI * 2); hctx.fill();
         } else {
-          hctx.fillStyle = '#64748b'; hctx.fillRect(px, py, 18, 12);
-          hctx.fillStyle = '#38bdf8'; hctx.fillRect(px + 3, py - 8, 12, 8);
-          hctx.fillStyle = '#fde047'; hctx.fillRect(px + 6, py - 5, 6, 2);
+          hctx.fillStyle = '#64748b'; rr(px - 9, py - 8, 18, 14, 6); hctx.fill();
+          hctx.fillStyle = '#38bdf8'; rr(px - 8, py - 19, 16, 12, 6); hctx.fill();
         }
+        // 萌系大眼睛 + 腮红
+        hctx.fillStyle = '#0f172a';
+        hctx.beginPath(); hctx.arc(px - 3, py - 12, 1.8, 0, Math.PI * 2); hctx.fill();
+        hctx.beginPath(); hctx.arc(px + 3, py - 12, 1.8, 0, Math.PI * 2); hctx.fill();
+        hctx.fillStyle = '#fca5a5';
+        hctx.beginPath(); hctx.arc(px - 5, py - 9, 1.8, 0, Math.PI * 2); hctx.fill();
+        hctx.beginPath(); hctx.arc(px + 5, py - 9, 1.8, 0, Math.PI * 2); hctx.fill();
       }
     }
 
