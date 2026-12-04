@@ -761,6 +761,114 @@
   border-radius: 14px;
 }
 
+/* =========================================================
+   📱 手机端自适应优化 (<= 640px)
+   ========================================================= */
+.pad-btn,
+#mario-canvas {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .mario-shell {
+    gap: 10px;
+  }
+
+  .mario-top-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .mario-hud {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+
+  .mario-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mario-actions .px-btn {
+    width: 100%;
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  /* 世界卡片改为横向滑动，节省竖屏空间让画布和按键同屏 */
+  .mario-worlds {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .world-card {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+    padding: 8px 10px;
+  }
+
+  .mario-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  /* 手机端把方向/跳跃按键放在最上方，拇指更好按 */
+  .touch-pad {
+    order: -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.35fr;
+    gap: 8px;
+  }
+
+  .pad-btn {
+    height: 48px;
+    font-size: 14px;
+  }
+
+  /* 技能栏横向滚动，避免 8 个技能占满屏幕 */
+  .skill-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .skill-chip {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+  }
+
+  .home-shop-list,
+  .trip-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mario-modal {
+    padding: 14px;
+  }
+
+  .mario-modal h3 {
+    font-size: 15px;
+  }
+
+  .mario-quiz-opt {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+}
+
   </style>
 </head>
 <body>
