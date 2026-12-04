@@ -680,6 +680,7 @@
       id: 0,
       name: 'World 1 · 通信王国',
       subtitle: 'Wi-Fi / LoRa / 蓝牙 / RF433（11 款）',
+      hero: { name: '📡 通信员·小麦', hat: '#ef4444', suit: '#2563eb', badge: '#facc15' },
       sky: '#5c94fc',
       hill: '#38a169',
       ground: '#c84c0c',
@@ -749,6 +750,7 @@
       id: 1,
       name: 'World 2 · 感知森林',
       subtitle: '离线语音 VC + 毫米波雷达 Rd（6 款）',
+      hero: { name: '🦉 感知猎手·小麦', hat: '#10b981', suit: '#047857', badge: '#fde047' },
       sky: '#1e3a5f',
       hill: '#047857',
       ground: '#5c4033',
@@ -807,21 +809,24 @@
     {
       id: 2,
       name: 'World 3 · 定位峡谷',
-      subtitle: 'UWB 厘米级 BU + GPS 米级 GP（2 款）',
+      subtitle: 'UWB (BU01 / BU03) + GPS GP（2 大系列）',
+      hero: { name: '🧭 探险家·小麦', hat: '#f59e0b', suit: '#9a3412', badge: '#38bdf8' },
       sky: '#d97706',
       hill: '#b45309',
       ground: '#7c2d12',
       groundTop: '#f59e0b',
       skills: [
-        { id: 'uwb', label: 'UWB (BU)', hint: '室内约10cm精度' },
+        { id: 'bu01', label: 'BU01 (DW1000)', hint: '经典DW1000 / TWR测距' },
+        { id: 'bu03', label: 'BU03 (DW3000)', hint: '超低功耗<1μA / TDOA+PDOA' },
         { id: 'gps', label: 'GPS (GP)', hint: '室外米级定位' }
       ],
-      length: 1850,
+      length: 2050,
       platforms: [
         { x: 260, y: 265, w: 130, h: 20 },
         { x: 580, y: 225, w: 130, h: 20 },
         { x: 960, y: 260, w: 140, h: 20 },
-        { x: 1320, y: 225, w: 130, h: 20 }
+        { x: 1320, y: 225, w: 130, h: 20 },
+        { x: 1640, y: 260, w: 130, h: 20 }
       ],
       pipes: [
         { x: 450, y: 295, w: 48, h: 65 },
@@ -843,17 +848,27 @@
           options: ['GP 系列（GNSS/GPS）', 'BU 系列（UWB）', 'Rd-03 系列'],
           answer: 0,
           tip: '易混点：广域户外追踪靠 GNSS 卫星定位（GP 系列）；UWB 只适合局部布设基站的室内/园区空间。'
+        },
+        {
+          x: 1370, y: 140,
+          unlocks: ['BU系列'],
+          q: 'BU01 和 BU03 同为 10cm 级 UWB 模组，新项目要做纽扣电池超低功耗手环+PDOA测角，选哪款？',
+          options: ['BU03（DW3000 芯片，休眠<1μA，支持 TDOA/PDOA）', 'BU01（DW1000 芯片，仅基础 TWR）', '两者引脚完全一致随便互换'],
+          answer: 0,
+          tip: 'BU03 采用新一代 DW3000，支持 802.15.4z、TWR/TDOA/PDOA 且休眠功耗 <1μA；注意 BU01 与 BU03 封装引脚不同，不可直接 Pin-to-Pin 替换。'
         }
       ],
       enemies: [
-        { x: 760, need: 'uwb', scene: 'forklift', label: '地下仓库叉车10cm防撞', tip: '地下仓库收不到卫星信号，靠 UWB 基站+标签实现 10cm 级叉车防撞预警，切换【UWB (BU)】！' },
-        { x: 1480, need: 'gps', scene: 'truck', label: '高速冷链货车实时定位', tip: '货车跑在户外高速公路上，需要广域米级定位上报轨迹，切换【GPS (GP)】！' }
+        { x: 760, need: 'bu01', scene: 'forklift', label: '老DW1000设备TWR测距替换', tip: '延续旧 DW1000 平台且只需基础双向测距（TWR），选用经典的【BU01 (DW1000)】！' },
+        { x: 1360, need: 'bu03', scene: 'forklift', label: '纽扣电池手环+PDOA测角', tip: '要求超低功耗（<1μA）且支持 PDOA 测角/TDOA 高密度组网，必须选新一代【BU03 (DW3000)】！' },
+        { x: 1760, need: 'gps', scene: 'truck', label: '高速冷链货车实时定位', tip: '货车跑在户外高速公路上，需要广域米级定位上报轨迹，切换【GPS (GP)】！' }
       ]
     },
     {
       id: 3,
       name: 'World 4 · AI 城堡',
       subtitle: '视觉 / 对话 / 音视频 / 九章验证板（4 款）',
+      hero: { name: '🤖 AI工程师·小麦', hat: '#8b5cf6', suit: '#1e293b', badge: '#38bdf8' },
       sky: '#1e1b4b',
       hill: '#312e81',
       ground: '#334155',
@@ -905,6 +920,7 @@
       id: 4,
       name: 'World 5 · 方案终极战',
       subtitle: '4 大成品解决方案 Boss 关（4 款）',
+      hero: { name: '👑 架构师·小麦', hat: '#facc15', suit: '#b91c1c', badge: '#fde047' },
       sky: '#451a03',
       hill: '#78350f',
       ground: '#292524',
@@ -1121,6 +1137,27 @@
         options: ['PCB 天线下方和周围禁止铺铜、走线或放金属器件', '天线旁边必须放一块大铁片聚拢信号', '天线只能焊在电路板背面'],
         answer: 0,
         tip: '天线下方如果铺铜或有金属电池遮挡，会严重吸收射频能量，导致定位漂移或通信距离骤降。'
+      },
+      {
+        id: 'w2_q7', unlocks: ['BU系列'],
+        q: '【型号对比】安信可 BU01 和 BU03 的核心芯片分别是？',
+        options: ['BU01 用 DW1000，BU03 用新一代 DW3000', 'BU01 用 ESP32，BU03 用 STM32', '两者都用同一颗 DW1000 芯片'],
+        answer: 0,
+        tip: 'BU01 基于经典的 DW1000（802.15.4-2011）；BU03 升级为 DW3000（支持 802.15.4z），功耗和安全性大幅提升。'
+      },
+      {
+        id: 'w2_q8', unlocks: ['BU系列'],
+        q: '【规格书】做纽扣电池供电的超低功耗 UWB 手环，BU01 休眠 <1mA 而 BU03 休眠 <1μA，该选谁？',
+        options: ['选 BU03（休眠微安级，比 BU01 省电千倍级）', '选 BU01（毫安级更省电）', '两者电池续航完全一样'],
+        answer: 0,
+        tip: '1mA = 1000μA。BU03 的深度休眠电流低至 <1μA，专为纽扣电池/可穿戴标签优化，还支持硬件 AES-256 加密。'
+      },
+      {
+        id: 'w2_q9', unlocks: ['BU系列'],
+        q: '【算法与信道】客户之前用 BU01 做 TWR 双向测距，现在想直接拔掉焊上 BU03 并开启 PDOA 测角，行得通吗？',
+        options: ['不行，两者封装引脚不兼容（不可 Pin-to-Pin 替换），需重新改板，但 BU03 确实支持 TDOA/PDOA', '完全可以，引脚一模一样直接焊上去就行', 'BU01 才支持 PDOA，BU03 不支持'],
+        answer: 0,
+        tip: 'BU01（Ch2~Ch5）和 BU03（Ch5 & Ch9）芯片平台与引脚定义不同，不能直接 Pin-to-Pin 替换；新开板推荐直接上支持 TWR/TDOA/PDOA 的 BU03。'
       }
     ],
     3: [
@@ -1311,7 +1348,7 @@
       <section class="mario-shell" id="mario-root">
         <div class="mario-top-bar">
           <div class="mario-hud">
-            <span class="mario-hud-item">🌱 主角：小麦</span>
+            <span class="mario-hud-item" id="mario-hero-name">🌱 主角：小麦</span>
             <span class="mario-hud-item">❤️ <span class="mario-hearts" id="mario-hearts">♥♥♥</span></span>
             <span class="mario-hud-item mario-coin-badge">🪙 金币：<strong id="mario-coins">0</strong></span>
             <span class="mario-hud-item">📘 图鉴：<strong id="mario-atlas-count">0</strong> / ${PRODUCT_CATALOG.length}</span>
@@ -1405,6 +1442,10 @@
       if (themeBtn) themeBtn.textContent = progress.theme === 'chibi' ? '✨ 画风：Q版扁平' : '🎨 画风：像素风';
       const root = $('mario-root');
       if (root) root.classList.toggle('theme-chibi', progress.theme === 'chibi');
+      const heroEl = $('mario-hero-name');
+      if (heroEl && WORLDS[worldIdx] && WORLDS[worldIdx].hero) {
+        heroEl.textContent = WORLDS[worldIdx].hero.name;
+      }
       ctx.imageSmoothingEnabled = progress.theme === 'chibi';
     }
 
@@ -1494,7 +1535,7 @@
       const overlay = $('mario-overlay');
       if (overlay) overlay.hidden = true;
 
-      player = { x: 60, y: GROUND_Y - 36, w: 28, h: 36, vx: 0, vy: 0, onGround: true, facing: 1 };
+      player = { x: 60, y: GROUND_Y - 36, w: 28, h: 36, vx: 0, vy: 0, onGround: true, facing: 1, growth: 0 };
 
       // 生成金币
       const coins = [];
@@ -1746,11 +1787,21 @@
           if (isStomp && activeSkill && activeSkill.id === e.need) {
             e.dead = true;
             player.vy = -8.5;
+            if (player.growth < 3) {
+              player.growth += 1;
+              const oldH = player.h;
+              player.h = 36 + player.growth * 8;
+              player.w = 28 + player.growth * 3;
+              player.y -= (player.h - oldH);
+              playSfx('powerup', progress.muted);
+              level.popups.push({ x: e.x, y: e.y - 16, text: '🍄 长高了! +10', life: 55 });
+            } else {
+              playSfx('stomp', progress.muted);
+              level.popups.push({ x: e.x, y: e.y - 10, text: '选型正确 +10!', life: 45 });
+            }
             progress.coins += 10;
             saveProgress(progress);
             updateHud();
-            playSfx('stomp', progress.muted);
-            level.popups.push({ x: e.x, y: e.y - 10, text: '选型正确 +10!', life: 45 });
             setHint(`✅ 选型命中！${e.tip}`);
           } else {
             if (activeSkill && activeSkill.id === e.need) {
@@ -1764,13 +1815,20 @@
               playSfx('hurt', progress.muted);
               invulnTimer = 65;
               player.vy = -6;
-              hearts = Math.max(0, hearts - 1);
-              if (hearts === 0) hearts = 3;
-              updateHud();
-              if (activeSkill && activeSkill.id === e.need) {
-                setHint(`💡 模组选对了（${activeSkill.label}），跳起来从它头顶踩下去就能激活场景！`);
+              if (player.growth > 0) {
+                player.growth -= 1;
+                player.h = 36 + player.growth * 8;
+                player.w = 28 + player.growth * 3;
+                setHint(`🍄 缩小了一点！${activeSkill && activeSkill.id === e.need ? '跳起来从头顶踩下去！' : e.tip}`);
               } else {
-                setHint(`⚠️ ${e.label} 警告：“不是 ${activeSkill ? activeSkill.label : '这个'}，我要找【${needLabel}】！” — ${e.tip}`);
+                hearts = Math.max(0, hearts - 1);
+                if (hearts === 0) hearts = 3;
+                updateHud();
+                if (activeSkill && activeSkill.id === e.need) {
+                  setHint(`💡 模组选对了（${activeSkill.label}），跳起来从它头顶踩下去就能激活场景！`);
+                } else {
+                  setHint(`⚠️ ${e.label} 警告：“不是 ${activeSkill ? activeSkill.label : '这个'}，我要找【${needLabel}】！” — ${e.tip}`);
+                }
               }
             }
           }
@@ -1816,88 +1874,89 @@
       const sx = Math.round(p.x - cameraX);
       const sy = Math.round(p.y);
       const isChibi = progress.theme === 'chibi';
+      const hero = (level && level.world && level.world.hero) || { hat: '#ef4444', suit: '#2563eb', badge: '#facc15' };
+      const scaleX = p.w / 28;
+      const scaleY = p.h / 36;
 
       if (isChibi) {
         ctx.save();
-        if (p.facing < 0) {
-          ctx.translate(sx + p.w / 2, 0);
-          ctx.scale(-1, 1);
-          ctx.translate(-(sx + p.w / 2), 0);
-        }
+        ctx.translate(sx + p.w / 2, sy + p.h);
+        ctx.scale((p.facing < 0 ? -1 : 1) * scaleX, scaleY);
+        ctx.translate(-14, -36);
         const stride = p.vx !== 0 && p.onGround ? Math.sin(frame * 0.35) * 3 : 0;
         // 鞋子
         ctx.fillStyle = '#92400e';
-        roundRect(sx + 4 + stride, sy + 29, 9, 7, 3); ctx.fill();
-        roundRect(sx + 15 - stride, sy + 29, 9, 7, 3); ctx.fill();
+        roundRect(4 + stride, 29, 9, 7, 3); ctx.fill();
+        roundRect(15 - stride, 29, 9, 7, 3); ctx.fill();
         // Q版小身子（背带裤）
-        ctx.fillStyle = '#2563eb';
-        roundRect(sx + 6, sy + 19, 16, 12, 6); ctx.fill();
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath(); ctx.arc(sx + 10, sy + 23, 1.8, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(sx + 18, sy + 23, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = hero.suit;
+        roundRect(6, 19, 16, 12, 6); ctx.fill();
+        ctx.fillStyle = hero.badge;
+        ctx.beginPath(); ctx.arc(10, 23, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(18, 23, 1.8, 0, Math.PI * 2); ctx.fill();
         // 大头萌系脸部
         ctx.fillStyle = '#fde68a';
-        ctx.beginPath(); ctx.arc(sx + 14, sy + 12, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(14, 12, 11, 0, Math.PI * 2); ctx.fill();
         // 腮红 & 眼睛
         ctx.fillStyle = '#fca5a5';
-        ctx.beginPath(); ctx.arc(sx + 18, sy + 15, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(18, 15, 2.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(sx + 19, sy + 11, 2, 0, Math.PI * 2); ctx.fill();
-        // 圆润小红帽
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath(); ctx.arc(sx + 14, sy + 8, 11, Math.PI, 0); ctx.fill();
-        roundRect(sx + 2, sy + 6, 26, 4, 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(19, 11, 2, 0, Math.PI * 2); ctx.fill();
+        // 圆润帽子（随关卡变色）
+        ctx.fillStyle = hero.hat;
+        ctx.beginPath(); ctx.arc(14, 8, 11, Math.PI, 0); ctx.fill();
+        roundRect(2, 6, 26, 4, 2); ctx.fill();
         ctx.restore();
 
         const sk = level.world.skills[equippedSkillIdx];
         if (sk) {
-          ctx.fillStyle = 'rgba(15,23,42,0.82)';
-          roundRect(sx - 14, sy - 21, 56, 16, 8); ctx.fill();
-          ctx.fillStyle = '#38bdf8';
           ctx.font = 'bold 10px sans-serif';
+          const bw = Math.max(56, Math.ceil(ctx.measureText(sk.label).width) + 14);
+          ctx.fillStyle = 'rgba(15,23,42,0.82)';
+          roundRect(sx + p.w / 2 - bw / 2, sy - 21, bw, 16, 8); ctx.fill();
+          ctx.fillStyle = '#38bdf8';
           ctx.textAlign = 'center';
-          ctx.fillText(sk.label, sx + 14, sy - 9);
+          ctx.fillText(sk.label, sx + p.w / 2, sy - 9);
         }
         return;
       }
 
       ctx.save();
-      if (p.facing < 0) {
-        ctx.translate(sx + p.w / 2, 0);
-        ctx.scale(-1, 1);
-        ctx.translate(-(sx + p.w / 2), 0);
-      }
-      // 帽子（红）
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(sx + 4, sy, 20, 7);
-      ctx.fillRect(sx + 2, sy + 5, 24, 3);
+      ctx.translate(sx + p.w / 2, sy + p.h);
+      ctx.scale((p.facing < 0 ? -1 : 1) * scaleX, scaleY);
+      ctx.translate(-14, -36);
+      // 帽子（随关卡变色）
+      ctx.fillStyle = hero.hat;
+      ctx.fillRect(4, 0, 20, 7);
+      ctx.fillRect(2, 5, 24, 3);
       // 脸部
       ctx.fillStyle = '#fde68a';
-      ctx.fillRect(sx + 6, sy + 8, 16, 10);
+      ctx.fillRect(6, 8, 16, 10);
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(sx + 16, sy + 10, 3, 4); // 眼睛
-      // 背带裤（蓝/绿）
-      ctx.fillStyle = '#2563eb';
-      ctx.fillRect(sx + 5, sy + 18, 18, 11);
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(sx + 8, sy + 20, 3, 3);
-      ctx.fillRect(sx + 17, sy + 20, 3, 3);
+      ctx.fillRect(16, 10, 3, 4); // 眼睛
+      // 背带裤（随关卡变色）
+      ctx.fillStyle = hero.suit;
+      ctx.fillRect(5, 18, 18, 11);
+      ctx.fillStyle = hero.badge;
+      ctx.fillRect(8, 20, 3, 3);
+      ctx.fillRect(17, 20, 3, 3);
       // 鞋子（动画）
       const stride = p.vx !== 0 && p.onGround ? (Math.floor(frame / 6) % 2 === 0 ? 2 : -2) : 0;
       ctx.fillStyle = '#78350f';
-      ctx.fillRect(sx + 4 + stride, sy + 29, 8, 7);
-      ctx.fillRect(sx + 16 - stride, sy + 29, 8, 7);
+      ctx.fillRect(4 + stride, 29, 8, 7);
+      ctx.fillRect(16 - stride, 29, 8, 7);
       ctx.restore();
 
       // 头顶显示当前装备的模组
       const sk = level.world.skills[equippedSkillIdx];
       if (sk) {
-        ctx.fillStyle = 'rgba(15,23,42,0.8)';
-        ctx.fillRect(sx - 10, sy - 18, 52, 14);
-        ctx.fillStyle = '#38bdf8';
         ctx.font = 'bold 10px monospace';
+        const bw = Math.max(52, Math.ceil(ctx.measureText(sk.label).width) + 12);
+        ctx.fillStyle = 'rgba(15,23,42,0.85)';
+        ctx.fillRect(sx + p.w / 2 - bw / 2, sy - 18, bw, 14);
+        ctx.fillStyle = '#38bdf8';
         ctx.textAlign = 'center';
-        ctx.fillText(sk.label, sx + 16, sy - 8);
+        ctx.fillText(sk.label, sx + p.w / 2, sy - 8);
       }
     }
 
