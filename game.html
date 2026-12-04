@@ -686,19 +686,22 @@
       ground: '#c84c0c',
       groundTop: '#52c41a',
       skills: [
-        { id: 'wifi', label: 'Wi-Fi 6', hint: 'Ai-M61/M62/M64/WB2/BW' },
-        { id: 'lora', label: 'LoRa/WAN', hint: 'Ra-/LoRaWAN/网关' },
-        { id: 'ble', label: 'BLE 蓝牙', hint: 'PB/TB系列' },
-        { id: 'rf433', label: 'RF433', hint: 'SG系列' }
+        { id: 'wb2', label: 'Ai-WB2', hint: 'Wi-Fi4+BLE入门' },
+        { id: 'm62', label: 'Ai-M62', hint: 'Wi-Fi6+Thread/Matter' },
+        { id: 'm64', label: 'Ai-M64', hint: 'Wi-Fi6+37个GPIO' },
+        { id: 'bw', label: 'BW系列', hint: '2.4G/5G双频Wi-Fi' },
+        { id: 'lora', label: 'Ra-01/08 (LoRa)', hint: '远距离低功耗' },
+        { id: 'pbsg', label: 'PB/TB/SG', hint: 'BLE / 433MHz' }
       ],
-      length: 2300,
+      length: 2550,
       platforms: [
         { x: 260, y: 270, w: 120, h: 20 },
         { x: 520, y: 230, w: 130, h: 20 },
         { x: 850, y: 265, w: 140, h: 20 },
         { x: 1180, y: 225, w: 130, h: 20 },
         { x: 1520, y: 265, w: 140, h: 20 },
-        { x: 1850, y: 230, w: 120, h: 20 }
+        { x: 1850, y: 230, w: 120, h: 20 },
+        { x: 2150, y: 260, w: 130, h: 20 }
       ],
       pipes: [
         { x: 430, y: 300, w: 48, h: 60 },
@@ -740,10 +743,12 @@
         }
       ],
       enemies: [
-        { x: 640, need: 'wifi', scene: 'home_ac', label: '客厅空调蓝牙配网遥控', tip: '客厅空调/插座通过蓝牙快速配网连上家里路由器，用【Wi-Fi 6】(Ai-WB2 / Ai-M61) 就能下班路上远程开空调！' },
-        { x: 1150, need: 'lora', scene: 'greenhouse', label: '百亩大棚1km传温湿度', tip: '百亩大棚隔着 1 公里没有 Wi-Fi，靠电池传土壤温湿度，必须切【LoRa/WAN】！' },
-        { x: 1440, need: 'ble', scene: 'ble_lock', label: '卧室吸顶灯手机直连', tip: '手机靠近卧室吸顶灯或门锁蓝牙直连秒控制，切换【BLE 蓝牙】（PB/TB系列）最省电！' },
-        { x: 1960, need: 'rf433', scene: 'garage', label: '车库卷帘门穿墙遥控', tip: '老小区车库隔两堵墙按遥控器开门，Sub-GHz 433MHz 穿透力最强，切换【RF433】（SG系列）！' }
+        { x: 640, need: 'wb2', scene: 'home_ac', label: '入门智能插座蓝牙配网', tip: '高性价比 Wi-Fi4+BLE 双模入门首选【Ai-WB2】，手机蓝牙配网连路由器！' },
+        { x: 930, need: 'm62', scene: 'ble_lock', label: 'Matter跨生态智能灯', tip: '要进 Apple/Google/Alexa Matter 跨生态，必须选带 Thread 的【Ai-M62】！' },
+        { x: 1240, need: 'm64', scene: 'home_ac', label: '37路IO大屏中控面板', tip: '外设按键、继电器、屏幕引脚特别多，选拥有 37 个 GPIO 的【Ai-M64】！' },
+        { x: 1560, need: 'bw', scene: 'home_ac', label: '5GHz抗干扰图传网关', tip: '2.4GHz 太拥堵需要 5GHz 双频高吞吐，切换【BW系列】！' },
+        { x: 1920, need: 'lora', scene: 'greenhouse', label: '百亩大棚1km传温湿度', tip: '百亩大棚隔着 1 公里无 Wi-Fi，靠电池传温湿度选【Ra-01/08 (LoRa)】！' },
+        { x: 2260, need: 'pbsg', scene: 'garage', label: '车库433MHz穿墙遥控', tip: '近场低功耗蓝牙选 PB/TB，433MHz 穿墙遥控选 SG，切换【PB/TB/SG】！' }
       ]
     },
     {
@@ -756,18 +761,21 @@
       ground: '#5c4033',
       groundTop: '#10b981',
       skills: [
-        { id: 'vc', label: '离线语音 VC', hint: '本地唤醒/自学习' },
-        { id: 'rd24', label: '24G 雷达', hint: 'Rd-01 / Rd-03' },
-        { id: 'rd10', label: '10G 低功耗', hint: 'Rd-04' },
-        { id: 'rd60', label: '60G 高精度', hint: 'Rd-6X / Rd-100' }
+        { id: 'vc', label: 'VC-01/02', hint: '离线语音唤醒' },
+        { id: 'rd01', label: 'Rd-01 (24G)', hint: '人体存在/呼吸微动' },
+        { id: 'rd03', label: 'Rd-03 (24G)', hint: '精准测距/区域感应' },
+        { id: 'rd04', label: 'Rd-04 (10G)', hint: '微安级低功耗门锁' },
+        { id: 'rd6x', label: 'Rd-6X (60G)', hint: '跌倒/姿态/心跳' },
+        { id: 'rd100', label: 'Rd-100', hint: '多目标抗干扰' }
       ],
-      length: 2150,
+      length: 2500,
       platforms: [
         { x: 250, y: 265, w: 120, h: 20 },
         { x: 540, y: 220, w: 130, h: 20 },
         { x: 920, y: 260, w: 140, h: 20 },
         { x: 1320, y: 225, w: 130, h: 20 },
-        { x: 1680, y: 260, w: 130, h: 20 }
+        { x: 1680, y: 260, w: 130, h: 20 },
+        { x: 2040, y: 225, w: 130, h: 20 }
       ],
       pipes: [
         { x: 430, y: 295, w: 48, h: 65 },
@@ -800,10 +808,12 @@
         }
       ],
       enemies: [
-        { x: 700, need: 'vc', scene: 'kitchen', label: '厨房沾面粉喊“开灯”', tip: '做饭手上沾满面粉没法按开关，断网也能本地喊“打开灯光”秒亮，切换【离线语音 VC】！' },
-        { x: 1030, need: 'rd24', scene: 'bed_lamp', label: '床边雷达感应起夜亮灯', tip: '家里床边装上 24GHz 雷达，半夜起夜下床或床上微动都能精准检出，暖光床灯自动亮起！切【24G 雷达】！' },
-        { x: 1520, need: 'rd10', scene: 'peephole', label: '家门猫眼有人停留唤醒', tip: '电池供电的防盗门智能猫眼，有人在门外停留就唤醒抓拍，极省电要切【10G 低功耗】(Rd-04)！' },
-        { x: 1840, need: 'rd60', scene: 'bath_fall', label: '独居老人浴室防跌倒', tip: '浴室不方便装摄像头，用 60GHz 毫米波雷达无接触监测跌倒与呼吸，切【60G 高精度】(Rd-6X)！' }
+        { x: 680, need: 'vc', scene: 'kitchen', label: '厨房沾面粉喊“开灯”', tip: '做饭手上沾满面粉没法按开关，断网也能本地喊“打开灯光”秒亮，切换【VC-01/02】！' },
+        { x: 980, need: 'rd01', scene: 'bed_lamp', label: '床边雷达感应起夜亮灯', tip: '家里床边装【Rd-01 (24G)】，半夜起夜下床或床上微动都能稳定检出，暖光床灯自动亮起！' },
+        { x: 1320, need: 'rd03', scene: 'kitchen', label: '走廊雷达按距离分段亮灯', tip: '需要精准测距与区域距离门划分，靠近 2 米亮夜灯、1 米全亮，切【Rd-03 (24G)】！' },
+        { x: 1640, need: 'rd04', scene: 'peephole', label: '家门电池猫眼停留唤醒', tip: '电池供电的智能门锁/猫眼对功耗极度敏感，选 10GHz 微安级的【Rd-04 (10G)】！' },
+        { x: 1940, need: 'rd6x', scene: 'bath_fall', label: '独居老人浴室防跌倒', tip: '浴室用 60GHz 高分辨率雷达无接触监测跌倒与呼吸，切【Rd-6X (60G)】！' },
+        { x: 2220, need: 'rd100', scene: 'home_ac', label: '客厅多目标轨迹跟踪', tip: '复杂环境多目标同时跟踪与强抗干扰，升级选【Rd-100】！' }
       ]
     },
     {
@@ -1042,6 +1052,20 @@
         options: ['UART 常用于调试/AT通信，I2C 2根线挂多传感器，SPI 速度快常接屏幕', 'I2C 只能接 1 个设备且速度比 SPI 快', 'UART 必须 4 根数据线才能发数据'],
         answer: 0,
         tip: 'I2C 只需 SDA/SCL 两根线靠地址区分多个传感器；SPI 速度高适合屏/Flash；UART 则是常见的串口收发。'
+      },
+      {
+        id: 'w0_q11', unlocks: ['PB系列', 'TB系列'],
+        q: '【型号对比】同为蓝牙 BLE 系列，PB 系列（PHYPLUS）和 TB 系列（TELINK）常怎么区分选型？',
+        options: ['PB 侧重高性价比单点低功耗蓝牙/传感器；TB（泰凌微）在 BLE Mesh 组网照明场景非常经典', 'PB 只能走 Wi-Fi，TB 只能走 4G', '两者都不支持低功耗休眠'],
+        answer: 0,
+        tip: 'PB 与 TB 都是安信可主流 BLE 模组，其中 TELINK 平台的 TB 系列在蓝牙 Mesh 多灯组网控制生态中尤为常见。'
+      },
+      {
+        id: 'w0_q12', unlocks: ['LoRa系列', 'LoRaWAN系列'],
+        q: '【型号对比】Ra-01/Ra-02（LoRa）与 Ra-08/Ra-08H（LoRaWAN）主要区别在哪？',
+        options: ['Ra-01/02 是纯透传物理层射频模组需外接 MCU 跑协议；Ra-08 内置 MCU 与 LoRaWAN 协议栈', 'Ra-01 只能传 10 米，Ra-08 能传 1000 公里', 'Ra-08 只能用于室内蓝牙配网'],
+        answer: 0,
+        tip: 'Ra-01/02 基于 SX1278（433MHz）只负责把无线发出去；Ra-08 系列内置主控可直接跑 AT 指令标准接入 LoRaWAN 网关。'
       }
     ],
     1: [
@@ -1093,6 +1117,13 @@
         options: ['平时只监听唤醒词更省电防误触，唤醒后再识别具体命令词', '因为芯片一次只能记住一个字', '命令词必须连 4G 才能听懂'],
         answer: 0,
         tip: '如果随时匹配几十条命令词，日常聊天极易误触发；先说“你好小安”唤醒，再说指令，准确率和体验更好。'
+      },
+      {
+        id: 'w1_q8', unlocks: ['Rd-01系列', 'Rd-03系列'],
+        q: '【型号对比】同样是 24GHz 雷达，Rd-01 和 Rd-03 在应用定位上有什么常见侧重？',
+        options: ['Rd-01 侧重人体存在/微动吸顶感应；Rd-03 突出精准测距与距离门分段控制，常用于智能灯带/感应灯', 'Rd-01 是离线语音，Rd-03 是 GPS', 'Rd-03 必须插 SIM 卡才能工作'],
+        answer: 0,
+        tip: 'Rd-01 主打空间人体存在感应（防人坐着不动误关）；Rd-03 性价比高且测距分段灵活，适合走廊灯、镜前灯等距离触发。'
       }
     ],
     2: [
@@ -2324,7 +2355,7 @@
         if (!paused) jumpQueued = true;
         e.preventDefault();
       }
-      if (['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) {
+      if (['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6'].includes(e.code)) {
         const idx = Number(e.code.slice(-1)) - 1;
         if (WORLDS[worldIdx].skills[idx]) {
           equippedSkillIdx = idx;
