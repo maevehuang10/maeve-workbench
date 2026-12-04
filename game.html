@@ -630,7 +630,7 @@
     { id: 'LoRaWAN网关系列', world: 5, cat: '通信类', desc: '汇聚大量 LoRaWAN 节点数据，转发给网络服务器/平台的“基站”，节点多时必须有它。' },
     { id: 'PB系列', world: 5, cat: '通信类', desc: 'PB-03（奉加微 PHY6252）：BLE 5.2，最多 19 个 IO，支持 FOTA，适合通用低功耗蓝牙数传/传感器。' },
     { id: 'TB系列', world: 5, cat: '通信类', desc: 'TB-03F/TB-04（泰凌微 TLSR 系列）：蓝牙 Mesh 组网，常用于天猫精灵生态的球泡灯、吸顶灯、开关面板。' },
-    { id: 'SG系列', world: 5, cat: '通信类', desc: 'Sub-1GHz 射频系列，如 SG-01（磐启微 PAN3120）：接收灵敏度 -121dBm、发射 +20dBm、休眠约 300nA，适合抄表、工业遥控。' },
+    { id: 'SG系列', world: 5, cat: '通信类', desc: 'Sub-1GHz 射频系列，如 Ai-SG01（磐启微 PAN3120）：接收灵敏度 -121dBm、发射 +20dBm、休眠约 300nA，适合抄表、工业遥控。' },
     // 感知森林（id 1）
     { id: 'VC系列', world: 1, cat: '感知类', desc: 'VC-01 / VC-02（云知声 US516P6）：纯离线语音识别，最多约 150 条自定义命令词；VC-01 IO 更多，VC-02 体积更小（约 18×17mm）。' },
     { id: 'Rd-01系列', world: 1, cat: '感知类', desc: '24GHz 雷达（矽典微 S3KM111L）+ 博流 BL602 Wi-Fi/BLE 二合一，雷达数据可直接上云、手机调参和 OTA，省掉外部 MCU。' },
@@ -721,7 +721,7 @@
     makeWorld({
       id: 5,
       name: 'World 2 · 远距与近场山谷',
-      subtitle: 'Ra-01 / Ra-08 / LoRaWAN网关 / PB-03 / TB-03F / SG-01',
+      subtitle: 'Ra-01 / Ra-08 / LoRaWAN网关 / PB-03 / TB-03F / Ai-SG01',
       hero: { name: '📻 无线骑士·小麦', hat: '#0ea5e9', suit: '#1e40af', badge: '#fde047' },
       sky: '#7dd3fc', hill: '#15803d', ground: '#78350f', groundTop: '#84cc16',
       questionCount: 5,
@@ -731,7 +731,7 @@
         { id: 'lgw', label: 'LoRaWAN网关', hint: '汇聚节点 → 网络服务器' },
         { id: 'pb03', label: 'PB-03', hint: 'PHY6252 · BLE 5.2 低功耗数传' },
         { id: 'tb03', label: 'TB-03F', hint: '泰凌微 · 蓝牙 Mesh 照明' },
-        { id: 'sg01', label: 'SG-01', hint: 'PAN3120 · Sub-1G 超低功耗' }
+        { id: 'sg01', label: 'Ai-SG01', hint: 'PAN3120 · Sub-1G 超低功耗' }
       ],
       enemies: [
         { need: 'ra01', scene: 'greenhouse', label: '两栋楼之间点对点透传', tip: '只要两点之间远距透传、已有 MCU 跑自己的协议，用纯射频【Ra-01】（SX1278）最省！' },
@@ -739,7 +739,7 @@
         { need: 'lgw', scene: 'farm_lora', label: '200个节点没地方汇聚', tip: '节点再多也得有人收数据，转发给网络服务器靠【LoRaWAN网关】！' },
         { need: 'pb03', scene: 'ble_lock', label: '体脂秤蓝牙连手机App', tip: '单点低功耗蓝牙数传、需要 FOTA 升级，选 BLE 5.2 的【PB-03】！' },
         { need: 'tb03', scene: 'kitchen', label: '天猫精灵控制20盏球泡灯', tip: '多灯蓝牙 Mesh 组网 + 天猫精灵生态，选泰凌微方案的【TB-03F】！' },
-        { need: 'sg01', scene: 'garage', label: '地下室水表电池用5年', tip: 'Sub-1G 穿透强、休眠约 300nA，抄表/工业遥控选【SG-01】！' }
+        { need: 'sg01', scene: 'garage', label: '地下室水表电池用5年', tip: 'Sub-1G 穿透强、休眠约 300nA，抄表/工业遥控选【Ai-SG01】！' }
       ]
     }),
     makeWorld({
@@ -849,13 +849,14 @@
     ],
     5: [
       { id: 'lr_ra01_ra08', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'Ra-01（SX1278）和 Ra-08（ASR6601）的区别是？', options: ['Ra-01 需外接 MCU；Ra-08 内置 MCU 与协议栈', 'Ra-01 内置 LoRaWAN；Ra-08 仅支持蓝牙通信', 'Ra-01 工作在 2.4G；Ra-08 工作在 60GHz 频段'], answer: 0, tip: 'Ra-01 是纯射频透传模组；Ra-08 内置主控与 LoRaWAN 协议栈，可用 AT 指令标准入网。' },
+      { id: 'lr_mcu_diff', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'LoRa 模组与 LoRaWAN 模组在实际应用时最典型的硬件差异是？', options: ['LoRa 模组需外挂 MCU；LoRaWAN 内置 MCU 免外挂', 'LoRa 模组内置了 MCU；LoRaWAN 必须外挂 MCU', '两者均内置大算力 MCU，仅在工作天线频段上有差异'], answer: 0, tip: '核心差异在于：纯 LoRa 模组（如 Ra-01/02）没有主控，需外挂 MCU 驱动；LoRaWAN 模组（如 Ra-08）内置了 MCU 与协议栈，可直接独立或串口 AT 使用。' },
       { id: 'lr_vs_wan', unlocks: ['LoRa系列', 'LoRaWAN系列', 'LoRaWAN网关系列'], q: '为什么“买了 LoRa 模组不一定能直连 LoRaWAN 平台”？', options: ['LoRa 是调制技术，LoRaWAN 才是组网协议', 'LoRa 只能跑在 5G 频段，不兼容 Sub-1G 网关', 'LoRa 模组只能走蓝牙协议，无法连上云平台'], answer: 0, tip: 'LoRa 像“修路方式”，LoRaWAN 才是“交通规则”。标准入网需要支持 LoRaWAN 协议栈并配合网关。' },
       { id: 'lr_gateway', unlocks: ['LoRaWAN网关系列'], q: 'LoRaWAN 网络中，网关的核心作用是什么？', options: ['汇聚节点无线数据并转发至服务器', '直接替代云平台存储全部业务账单', '把 433MHz 信号转换成 Wi-Fi 给手机'], answer: 0, tip: '链路是：节点 → 网关 → 网络服务器 → 应用平台。网关负责无线汇聚和协议转发。' },
       { id: 'lr_sf', unlocks: ['LoRaWAN系列'], q: '【难懂术语】LoRa 的扩频因子（SF7~SF12）调大后会怎样？', options: ['距离更远、抗扰更强，但速率更慢更费电', '距离变近、穿透变弱，但传输速率成倍加快', '只改变通信加密等级，完全不影响传输距离'], answer: 0, tip: 'SF 越大相当于“拉长每个字大声喊”，抗干扰和距离提升，但空中发送时间变长、功耗升高。' },
       { id: 'lr_class', unlocks: ['LoRaWAN网关系列'], q: '【难懂术语】LoRaWAN 的 Class A / B / C 中哪种最省电？', options: ['Class A（发完仅开极短接收窗）', 'Class B（按固定周期定时开窗）', 'Class C（全天候持续保持接收）'], answer: 0, tip: 'Class A 适合电池传感器；Class C 随时能收下行指令但功耗高，适合插电设备。' },
       { id: 'bt_pb_tb', unlocks: ['PB系列', 'TB系列'], q: 'PB-03 与 TB-03F 同为蓝牙系列，主要选型差异是？', options: ['PB-03 偏通用 BLE 数传；TB-03F 偏 Mesh 照明', 'PB-03 走泰凌微方案；TB-03F 走奉加微方案', '两者硬件引脚和固件完全兼容，可直接互刷程序'], answer: 0, tip: 'PB-03（奉加微 PHY6252，BLE 5.2）偏通用低功耗数传；TB-03F（泰凌微）常用于蓝牙 Mesh 照明/天猫精灵。' },
       { id: 'bt_mesh', unlocks: ['TB系列'], q: '【难懂术语】“蓝牙 Mesh”主要解决什么痛点？', options: ['让多台设备接力组网，实现全屋群控', '把单点蓝牙传输距离直接拉长到十公里', '让低功耗蓝牙无需配对直接传输高清视频'], answer: 0, tip: '普通 BLE 多为点对点连接；Mesh 让设备间互相转发消息，适合几十盏灯同时群控。' },
-      { id: 'sg_sub1g', unlocks: ['SG系列'], q: 'SG-01 属于 Sub-1GHz 射频，相比 2.4GHz 的优势是？', options: ['频率低穿墙绕射强，且休眠功耗低至微纳安级', '空中传输速率极高，适合直接推送高清视频流', '完全不需要外接或板载天线即可远距离通信'], answer: 0, tip: 'SG-01（PAN3120）灵敏度 -121dBm、休眠约 300nA，主打“穿透强、超省电”，适合抄表和遥控。' },
+      { id: 'sg_sub1g', unlocks: ['SG系列'], q: 'Ai-SG01 属于 Sub-1GHz 射频，相比 2.4GHz 的优势是？', options: ['频率低穿墙绕射强，且休眠功耗低至微纳安级', '空中传输速率极高，适合直接推送高清视频流', '完全不需要外接或板载天线即可远距离通信'], answer: 0, tip: 'Ai-SG01（PAN3120）灵敏度 -121dBm、休眠约 300nA，主打“穿透强、超省电”，适合抄表和遥控。' },
       { id: 'rf_dbm', unlocks: ['LoRa系列', 'SG系列'], q: '【规格书】A 接收灵敏度 -98dBm，B 为 -121dBm，谁收得更远？', options: ['B 模组（负得越多代表越灵敏）', 'A 模组（数值更大代表能力强）', '两者完全相同（仅看发射功率）'], answer: 0, tip: '接收灵敏度是“能听到的最小信号门槛”，-121 dBm 比 -98 dBm 灵敏得多，距离也更远。' }
     ],
     1: [
