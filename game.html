@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小麦的物联网大冒险 · 安信可产品闯关学习</title>
+  <title>物联网大冒险 · 安信可产品闯关学习</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; padding: 20px 16px 40px; background: #f1f5f9; color: #0f172a;
@@ -599,7 +599,7 @@
 <body>
   <div class="page-wrap">
     <header class="hero-head">
-      <h1>🎮 小麦的物联网大冒险</h1>
+      <h1>🎮 物联网大冒险</h1>
       <p>6 大世界 · 27 款安信可产品细分到具体型号 · 型号对比随机题库 · <a href="./classroom.html">← 返回物联网漫画课堂</a></p>
     </header>
     <main id="app"></main>
@@ -1186,10 +1186,31 @@
 
       player = { x: 60, y: GROUND_Y - 36, w: 28, h: 36, vx: 0, vy: 0, onGround: true, facing: 1, growth: 0 };
 
-      // 生成金币
+      // 生成随处飘浮的金币（高度适中，轻跳或走动就能努力捡到）
       const coins = [];
-      for (let cx = 180; cx < w.length - 180; cx += 130) {
-        coins.push({ x: cx, y: GROUND_Y - 34 - ((cx / 130) % 2) * 48, collected: false });
+      for (let cx = 140; cx < w.length - 160; cx += 105) {
+        const baseX = cx + (Math.random() * 24 - 12);
+        const baseY = GROUND_Y - 34 - Math.random() * 68; // 高度 34~102px，轻跳必达
+        coins.push({
+          x: baseX,
+          y: baseY,
+          baseX,
+          baseY,
+          phase: Math.random() * Math.PI * 2,
+          ampX: 14 + Math.random() * 14,
+          ampY: 7 + Math.random() * 8,
+          speed: 0.03 + Math.random() * 0.02,
+          collected: false
+        });
+      }
+      // 每个悬浮平台上方也放一枚小金币
+      for (const p of w.platforms) {
+        const bx = p.x + p.w * 0.5 - 9;
+        const by = p.y - 30;
+        coins.push({
+          x: bx, y: by, baseX: bx, baseY: by,
+          phase: Math.random() * Math.PI * 2, ampX: 12, ampY: 6, speed: 0.035, collected: false
+        });
       }
 
       level = {
@@ -1395,9 +1416,12 @@
         }
       }
 
-      // 吃金币
+      // 金币随处飘动 + 吃金币
       for (const c of level.coins) {
-        if (!c.collected && aabb(player, { x: c.x, y: c.y, w: 18, h: 18 })) {
+        if (c.collected) continue;
+        c.x = c.baseX + Math.sin(frame * c.speed + c.phase) * c.ampX;
+        c.y = c.baseY + Math.cos(frame * c.speed * 1.2 + c.phase) * c.ampY;
+        if (aabb(player, { x: c.x, y: c.y, w: 18, h: 18 })) {
           c.collected = true;
           progress.coins += 1;
           saveProgress(progress);
