@@ -1012,7 +1012,11 @@
       { id: 'wf_5g', unlocks: ['BW系列'], q: '设备要求必须连接 5GHz 路由器，以下哪款能支持？', options: ['BW16（2.4G/5G 双频）', 'Ai-M61（Wi-Fi 6 + BLE）', 'Ai-WB2（BL602 双模）'], answer: 0, tip: 'Ai-WB2 与 Ai-M6x 只工作在 2.4GHz；要连 5GHz 必须看 BW 双频系列。' },
       { id: 'wf_metal', unlocks: ['Ai-WB2系列', 'BW系列'], q: '【规格书】全金属铝壳设备选模组天线形态，应该？', options: ['用 IPEX 外接天线引出壳外', '用 PCB 板载天线密封在壳内', '用陶瓷贴片天线贴在铝壳内壁'], answer: 0, tip: '金属外壳会屏蔽射频信号，PCB/陶瓷内置天线闷在金属壳内会严重衰减，需用 IPEX 引出。' },
       { id: 'wf_at_sdk', unlocks: ['Ai-M61系列'], q: '【难懂术语】“AT 指令开发”和“SDK 二次开发”的区别？', options: ['AT 靠外接 MCU 控制；SDK 直接在模组写代码', 'AT 只能用于蓝牙连接；SDK 只能用于 Wi-Fi 配网', 'AT 无需串口就能通信；SDK 必须外挂单片机'], answer: 0, tip: '简单透传用 AT 固件最快；想省掉外部主控降低 BOM 成本，就直接在模组上用 SDK 开发。' },
-      { id: 'wf_bus', unlocks: ['Ai-M64系列'], q: '【硬件接口】UART、I2C、SPI 的典型分工是？', options: ['UART 调测/AT，I2C 挂多传感器，SPI 接屏幕', 'UART 接高清屏，I2C 传大视频，SPI 接电源线', 'UART 必须四线，I2C 仅挂单个，SPI 速度最慢'], answer: 0, tip: 'I2C 两根线靠地址挂多个低速传感器；SPI 速度高适合屏幕/Flash；UART 常用于日志和 AT 通信。' }
+      { id: 'wf_bus', unlocks: ['Ai-M64系列'], q: '【硬件接口】UART、I2C、SPI 的典型分工是？', options: ['UART 调测/AT，I2C 挂多传感器，SPI 接屏幕', 'UART 接高清屏，I2C 传大视频，SPI 接电源线', 'UART 必须四线，I2C 仅挂单个，SPI 速度最慢'], answer: 0, tip: 'I2C 两根线靠地址挂多个低速传感器；SPI 速度高适合屏幕/Flash；UART 常用于日志和 AT 通信。' },
+      { id: 'faq_bw60_audio', unlocks: ['BW系列'], q: '【官方FAQ】BW60 规格书标称支持 BLE 5.4，能直接做手机蓝牙音箱放歌吗？', options: ['不能，未列经典蓝牙 A2DP/HFP 音频协议', '可以，只要是蓝牙 5.4 就默认支持播音乐', '可以，但必须把 Wi-Fi 关掉才能放蓝牙歌'], answer: 0, tip: '来自官方 BW60 FAQ：BLE 5.4 不等于经典蓝牙音频（A2DP/HFP），需要手机音乐/通话应另选经典蓝牙双模方案。' },
+      { id: 'faq_bw60_5v', unlocks: ['BW系列'], q: '【官方FAQ】Wi-Fi 模组（如 BW60）供电和串口接 5V 主控时要注意什么？', options: ['推荐 3.3V 供电，接 5V 主控须加电平转换', '可直接接 5V 电源，但串口必须降到 1.8V', '供电和 IO 均原生耐压 5V，直接直连即可'], answer: 0, tip: '来自官方 BW60 FAQ：供电范围 2.97~3.63V（推荐 3.3V/800mA+），IO 为 3.3V 电平，不能直接接 5V。' },
+      { id: 'faq_bw60_rmii', unlocks: ['BW系列'], q: '【官方FAQ】模组芯片支持 RMII 以太网接口，焊上 RJ45 座子就能直接插网线吗？', options: ['不能，还须外接 PHY 芯片和网络变压器', '可以，RMII 引脚直接连网线八根铜线即可', '不能，RMII 只能用来连接串口调试助手'], answer: 0, tip: '来自官方 BW60 FAQ：RMII 只是 MAC 到外部 PHY 的接口，插网线还需外部 PHY、网络变压器、RJ45 与驱动。' },
+      { id: 'faq_bw60_phy', unlocks: ['BW系列'], q: '【官方FAQ】Wi-Fi 6 芯片手册写的最高 114.7Mbps，就是产品实际传输速度吗？', options: ['不是，那是 PHY 速率，实际吞吐会受干扰影响', '是的，TCP 和 UDP 实际传输都能稳定跑满它', '不是，实际应用层传输速率通常比它高两倍'], answer: 0, tip: '来自官方 BW60 FAQ：114.7Mbps 是无线物理层（PHY）速率，实际 TCP/UDP 吞吐受协议开销、信道与天线影响。' }
     ],
     5: [
       { id: 'lr_ra01_ra08', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'Ra-01（SX1278）和 Ra-08（ASR6601）的区别是？', options: ['Ra-01 需外接 MCU；Ra-08 内置 MCU 与协议栈', 'Ra-01 内置 LoRaWAN；Ra-08 仅支持蓝牙通信', 'Ra-01 工作在 2.4G；Ra-08 工作在 60GHz 频段'], answer: 0, tip: 'Ra-01 是纯射频透传模组；Ra-08 内置主控与 LoRaWAN 协议栈，可用 AT 指令标准入网。' },
@@ -1055,7 +1059,12 @@
       { id: 'ai_bw21', unlocks: ['BW系列'], q: '可视门铃要摄像头 + 1080p 视频 + 端侧视觉识别，选谁？', options: ['BW21（RTL8735B）', 'Ai-BV01（VB7014F）', 'Ai-WV01（BL602+VB6824）'], answer: 0, tip: 'BW21 才带摄像头接口、1080p 视频编解码与边缘 AI 视觉；Ai-BV01/WV01 是语音方向。' },
       { id: 'ai_mcp', unlocks: ['九章验证板'], q: '【难懂术语】“MCP（Model Context Protocol）”在 AI 硬件中的作用是？', options: ['让大模型按统一标准调用硬件与外部工具', '一种专用于蓝牙耳机的无损音频压缩格式', '一种控制锂电池快速充电的底层硬件协议'], answer: 0, tip: 'MCP 像 AI 世界的“USB-C 接口”，九章验证板正是用来跑通大模型通过 MCP 控制硬件的原型。' },
       { id: 'ai_edge', unlocks: ['Ai-WV01系列', 'AiPi-PalChat系列'], q: '【难懂术语】AI 硬件常把“唤醒”放端侧、“复杂对话”放云端，因为？', options: ['端侧唤醒快且省流量；云端大模型知识强', '端侧芯片无法录音；云端无法输出文本', '云端不支持音频流；端侧无法做降噪处理'], answer: 0, tip: '端云协同兼顾低延迟隐私触发与云端强推理能力。' },
-      { id: 'ai_ota', unlocks: ['Ai-WV01系列'], q: '【难懂术语】AI 终端支持的“OTA 升级”是指？', options: ['不拆机不插线，通过网络远程更新固件', '将普通标清摄像头升级为 4K 超清画质', '设备温度过高时自动触发远程断电保护'], answer: 0, tip: 'Over-The-Air（空中下载）：产品交付后仍可持续远程迭代功能与修 Bug。' }
+      { id: 'ai_ota', unlocks: ['Ai-WV01系列'], q: '【难懂术语】AI 终端支持的“OTA 升级”是指？', options: ['不拆机不插线，通过网络远程更新固件', '将普通标清摄像头升级为 4K 超清画质', '设备温度过高时自动触发远程断电保护'], answer: 0, tip: 'Over-The-Air（空中下载）：产品交付后仍可持续远程迭代功能与修 Bug。' },
+      { id: 'faq_mcp_boot', unlocks: ['九章验证板'], q: '【官方FAQ】给九章验证板 / AI 模组烧录 UART-MCP 固件，如何进下载模式？', options: ['按住 BOOT 键不放再插 USB 上电，随后松开', '先插好 USB 上电，再长按复位键十秒不放', '无需任何按键，插上 USB 后自动进入下载'], answer: 0, tip: '来自官方九章 FAQ：按住 BOOT 键上电进入下载模式，使用 BLDevCube 选择对应固件烧录（注意装好 CH343P 驱动）。' },
+      { id: 'faq_ai_interrupt', unlocks: ['AiPi-PalChat系列', 'Ai-WV01系列'], q: '【官方FAQ】设备正在播放语音时很难唤醒打断，最常见原因和做法是？', options: ['喇叭声太大干扰 MIC 拾音，可降低音量或靠近喊', '云端服务器断网了，需要重新焊接底板麦克风', '语音打断功能默认关闭，必须拆机重烧固件'], answer: 0, tip: '来自官方 PalChat & 九章 FAQ：喇叭音量太大影响 MIC 拾音，可说“把声音调到 50”或靠近 MIC 唤醒打断。' },
+      { id: 'faq_ai_ble_perm', unlocks: ['AiPi-PalChat系列', '九章验证板'], q: '【官方FAQ】小程序给 AI 设备配网时搜不到设备，最该先排查哪几项？', options: ['手机蓝牙、位置授权与“允许附近设备连接”', '检查家里网线是否插在电脑的 RJ45 网口上', '将路由器 5GHz 信道切换成蓝牙 Mesh 模式'], answer: 0, tip: '来自官方 PalChat & 九章 FAQ：蓝牙未开启、位置信息未授权或手机未开“允许附近设备连接”，都会导致搜不到设备。' },
+      { id: 'faq_ai_reconfig', unlocks: ['AiPi-PalChat系列'], q: '【官方FAQ】PalChat 一直播报“网络异常，重新连接”，如何口头触发重新配网？', options: ['先喊“你好小安”等回复，再说“开始配网”', '直接连续大喊三声“重置系统”即可清空网络', '拔掉电源等待十分钟后会自动弹出蓝牙配网'], answer: 0, tip: '来自官方 PalChat FAQ：说“你好小安”等候回复，再说“开始配网”即可触发重新配网。' },
+      { id: 'faq_ai_commercial', unlocks: ['AiPi-PalChat系列'], q: '【官方FAQ】小智 AI 智能体的开源版设备能直接在线付费升级为商用版吗？', options: ['不能，商用授权绑定设备且需采购商用版或联系商务', '可以，在小程序里充值后即可自动在线解锁商用', '可以，只要重新烧录一次开源固件就能转为商用'], answer: 0, tip: '来自官方 PalChat FAQ：商用版需额外授权费且绑定设备，目前不支持在线升级授权。' }
     ],
     4: [
       { id: 'sol_4g_lora', unlocks: ['4G远程方案', 'LoRaWAN方案'], q: '野外单点水泵 vs 200 亩大棚百个节点，方案怎么配？', options: ['单点选 4G 远程方案，百点选 LoRaWAN 方案', '单点选蓝牙 Mesh，百点全部用 UWB 基站', '单点选离线语音 VC，百点全部插 4G 流量卡'], answer: 0, tip: '零散单点无宽带直接上 4G；百点园区自建 LoRaWAN 网关更省流量与功耗。' },
@@ -1063,7 +1072,9 @@
       { id: 'sol_mqtt', unlocks: ['4G远程方案'], q: '【难懂术语】物联网协议“MQTT”与“心跳包”的作用是？', options: ['MQTT 轻量省流量；心跳包维持长连接在线', 'MQTT 专传 4K 视频；心跳包专测人体心率', 'MQTT 用于蓝牙配网；心跳包用于本地存储'], answer: 0, tip: '弱网环境用轻量 MQTT，配合定时发送极小“心跳包”防止被运营商网关踢下线。' },
       { id: 'sol_cat1', unlocks: ['4G远程方案', '定位器方案'], q: '【选型常识】4G Cat.1 与 NB-IoT 的典型适用场景区别是？', options: ['Cat.1 速率高适合实时控制；NB-IoT 极省电', 'NB-IoT 带宽高可推视频；Cat.1 只能发短信', 'NB-IoT 无法穿透地下室；Cat.1 不需物联网卡'], answer: 0, tip: '实时追踪/语音/扫码多用 Cat.1；几个月才报一次数据的水表/烟感多用 NB-IoT。' },
       { id: 'sol_transparent', unlocks: ['LoRaWAN方案'], q: '【难懂术语】串口通信里的“透传模式”是什么意思？', options: ['模组不改写内容，串口收到什么原样发走', '把设备塑料外壳做成透明材质方便观察灯效', '跳过所有无线加密，把报文以明文广播出去'], answer: 0, tip: '透传模式下模组像一根“无形的线”，开发者不必关心底层协议封装。' },
-      { id: 'sol_bom', unlocks: ['UWB方案', '定位器方案'], q: '【商业术语】硬件客户常讨论的“BOM 成本”是指？', options: ['产品所有元器件、模组与结构件物料总成本', '产品在海外社媒平台投放广告的推广总预算', '物联网平台按设备数量收取的年度云服务费'], answer: 0, tip: 'Bill of Materials（物料清单）。高集成模组能省外围器件，帮客户压低 BOM。' }
+      { id: 'sol_bom', unlocks: ['UWB方案', '定位器方案'], q: '【商业术语】硬件客户常讨论的“BOM 成本”是指？', options: ['产品所有元器件、模组与结构件物料总成本', '产品在海外社媒平台投放广告的推广总预算', '物联网平台按设备数量收取的年度云服务费'], answer: 0, tip: 'Bill of Materials（物料清单）。高集成模组能省外围器件，帮客户压低 BOM。' },
+      { id: 'faq_cloud_mqtt', unlocks: ['4G远程方案', 'LoRaWAN方案'], q: '【官方FAQ】设备配网时连不上云端 MQTT，最常见的两个排查方向是？', options: ['三元组与产品不匹配，或连接域名端口有误', '设备天线方向朝下，或电路板焊锡用了无铅锡', '手机屏幕亮度太低，或电脑未安装蓝牙驱动'], answer: 0, tip: '来自官方爱星物联 FAQ：三元组数据不是对应产品生成的（认证失败）或云端域名端口错误，都会导致 MQTT 连不上。' },
+      { id: 'faq_cloud_dp', unlocks: ['4G远程方案'], q: '【官方FAQ】模组明明收到云端指令并下发给 MCU，但设备没动作，原因可能是？', options: ['MCU 未处理该物模型指令，或串口通信丢包', '路由器发射功率太高，把控制指令全部覆盖了', '云平台只能下发固件升级，不能下发控制指令'], answer: 0, tip: '来自官方爱星物联 FAQ：常见原因是 MCU 开发者未编写对应物模型指令处理逻辑，或模组与 MCU 间数据包丢失。' }
     ]
   };
 
