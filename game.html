@@ -653,17 +653,16 @@
     { id: '定位器方案', world: 4, cat: '成品类', desc: '融合蜂窝/GNSS 等能力的软硬件成品定位方案，开箱即可对接追踪平台。' }
   ];
 
-  // 自动生成关卡地形：每只场景小怪站在两个平台之间的空地上，“?”砖块悬在平台上方
+  // 自动生成关卡地形：每只场景小怪站在两个平台之间的空地上，每个“?”平台旁都有垫脚管道
   function makeLayout(enemyCount, questionCount) {
     const platformCount = enemyCount + 2;
     const platforms = [];
     for (let i = 0; i < platformCount; i++) {
-      platforms.push({ x: 260 + 330 * i, y: i % 2 ? 250 : 275, w: 130, h: 20 });
+      platforms.push({ x: 260 + 330 * i, y: i % 2 ? 235 : 265, w: 130, h: 20 });
     }
     const gapCenter = i => 490 + 330 * i;
     const pipes = [
-      { x: gapCenter(0) - 24, y: 295, w: 48, h: 65 },
-      { x: gapCenter(enemyCount + 1) - 24, y: 285, w: 48, h: 75 }
+      { x: 185, y: 305, w: 44, h: 55 }
     ];
     const enemyXs = [];
     for (let i = 1; i <= enemyCount; i++) enemyXs.push(gapCenter(i) - 15);
@@ -672,7 +671,11 @@
       const idx = questionCount === 1 ? 0 : Math.round(k * (platformCount - 1) / (questionCount - 1));
       const p = platforms[idx];
       questions.push({ x: p.x + 49, y: p.y - 85 });
+      if (idx > 0) {
+        pipes.push({ x: p.x - 48, y: 305, w: 42, h: 55 });
+      }
     }
+    pipes.push({ x: gapCenter(enemyCount + 1) - 22, y: 285, w: 44, h: 75 });
     const length = 260 + 330 * platformCount + 350;
     return { platforms, pipes, enemyXs, questions, length };
   }
@@ -1410,7 +1413,7 @@
         if (e.dead) continue;
         if (e.warnTimer > 0) e.warnTimer -= 1;
         e.x += e.dir * 1.1;
-        if (e.x < e.startX - 55 || e.x > e.startX + 55) e.dir *= -1;
+        if (e.x < e.startX - 42 || e.x > e.startX + 42) e.dir *= -1;
 
         const needSkill = level.world.skills.find(s => s.id === e.need);
         const needLabel = needSkill ? needSkill.label : e.need;
