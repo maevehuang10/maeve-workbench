@@ -1151,55 +1151,29 @@
   }
 
   const HOME_SHOP_ITEMS = [
-    { id: 'lamp', name: '💡 床边雷达夜灯', mod: 'Rd-01', cost: 20 },
-    { id: 'ac', name: '❄️ 客厅智能空调', mod: 'Ai-WB2', cost: 30 },
-    { id: 'lock', name: '🚪 猫眼智能门锁', mod: 'Rd-04 / PB-03', cost: 40 },
-    { id: 'bot', name: '🤖 书桌 AI 桌宠', mod: 'AiPi-PalChat', cost: 50 },
-    { id: 'plant', name: '🌱 阳台智能花盆', mod: 'Ra-08 LoRaWAN', cost: 60 },
-    { id: 'panel', name: '📺 Matter 中控屏', mod: 'Ai-M61 / M64', cost: 80 }
+    { id: 'lamp', name: '💡 床边雷达夜灯', mod: 'Rd-01', cost: 20, styles: ['暖黄台灯', '星空投影灯', '霓虹氛围灯'] },
+    { id: 'ac', name: '❄️ 客厅智能空调', mod: 'Ai-WB2', cost: 30, styles: ['经典白', '极光蓝'] },
+    { id: 'lock', name: '🚪 猫眼智能门锁', mod: 'Rd-04 / PB-03', cost: 40, styles: ['深胡桃', '香槟金'] },
+    { id: 'bot', name: '🤖 书桌 AI 桌宠', mod: 'AiPi-PalChat', cost: 50, styles: ['小智紫', '薄荷绿'] },
+    { id: 'plant', name: '🌱 阳台智能花盆', mod: 'Ra-08 LoRaWAN', cost: 60, styles: ['向日葵', '多肉盆栽'] },
+    { id: 'panel', name: '📺 Matter 中控屏', mod: 'Ai-M61 / M64', cost: 80, styles: ['智慧蓝', '暖居橙'] }
+  ];
+
+  const HOME_PETS = [
+    { id: 'cat', name: '🐱 小橘猫', reqCoins: 80 },
+    { id: 'dog', name: '🐶 小柴犬', reqCoins: 150 },
+    { id: 'robo', name: '🤖 机械狗', reqCoins: 220 }
   ];
 
   const TRIP_DESTINATIONS = [
-    {
-      id: 'dali',
-      name: '🏔️ 大理·苍山洱海',
-      reqText: '通关 World 1 + World 2',
-      sky: ['#38bdf8', '#bae6fd'],
-      mountain: '#0f766e',
-      water: '#0284c7',
-      note: '吹着洱海的风，连通信山谷的信号都格外的稳！',
-      check: p => Boolean(p.stars[0] && p.stars[5])
-    },
-    {
-      id: 'sanya',
-      name: '🏖️ 三亚·椰风海岛',
-      reqText: '通关 World 3 + 解锁 15 款图鉴',
-      sky: ['#0ea5e9', '#fef08a'],
-      mountain: '#15803d',
-      water: '#06b6d4',
-      note: '阳光沙滩配毫米波雷达与离线语音，度假也要做最潮的极客！',
-      check: p => Boolean(p.stars[1]) && p.unlocked.length >= 15
-    },
-    {
-      id: 'tokyo',
-      name: '🗼 东京·秋叶原极客游',
-      reqText: '通关 World 4 + World 5 + 答对 20 题',
-      sky: ['#1e1b4b', '#4338ca'],
-      mountain: '#e11d48',
-      water: '#334155',
-      note: '带着 BU03 厘米级定位和 AI 桌宠，逛遍秋叶原电子街！',
-      check: p => Boolean(p.stars[2] && p.stars[3]) && p.answeredIds.length >= 20
-    },
-    {
-      id: 'iceland',
-      name: '🌌 冰岛·极光营地',
-      reqText: '全 6 关通关 + 解锁全部 27 款图鉴',
-      sky: ['#020617', '#134e4a'],
-      mountain: '#334155',
-      water: '#1e293b',
-      note: '6 大世界全制霸！在北极光下点亮满图鉴徽章！',
-      check: p => WORLDS.every(w => Boolean(p.stars[w.id])) && p.unlocked.length >= PRODUCT_CATALOG.length
-    }
+    { id: 'dali', name: '🏔️ 大理·苍山洱海', reqText: '通关 World 1 + World 2', sky: ['#38bdf8', '#bae6fd'], mountain: '#0f766e', water: '#0284c7', note: '吹着洱海的风，连通信山谷的信号都格外的稳！', check: p => Boolean(p.stars[0] && p.stars[5]) },
+    { id: 'hangzhou', name: '🌸 杭州·西湖断桥', reqText: '通关 World 1 + 答对 10 题', sky: ['#60a5fa', '#fbcfe8'], mountain: '#15803d', water: '#38bdf8', note: '江南烟雨配低功耗蓝牙，惬意又省电！', check: p => Boolean(p.stars[0]) && p.answeredIds.length >= 10 },
+    { id: 'sanya', name: '🏖️ 三亚·椰风海岛', reqText: '通关 World 3 + 解锁 15 款图鉴', sky: ['#0ea5e9', '#fef08a'], mountain: '#15803d', water: '#06b6d4', note: '阳光沙滩配毫米波雷达与离线语音，度假也要做最潮的极客！', check: p => Boolean(p.stars[1]) && p.unlocked.length >= 15 },
+    { id: 'dunhuang', name: '🏜️ 敦煌·鸣沙山月牙泉', reqText: '通关 World 2 + World 4', sky: ['#f97316', '#fde047'], mountain: '#b45309', water: '#0284c7', note: '大漠孤烟里测试 10cm 级 UWB 与北斗定位！', check: p => Boolean(p.stars[5] && p.stars[2]) },
+    { id: 'lhasa', name: '🕌 拉萨·布达拉宫', reqText: '通关 World 4 + 解锁 20 款图鉴', sky: ['#1d4ed8', '#93c5fd'], mountain: '#78350f', water: '#0ea5e9', note: '雪域高原上，信号与信仰一样满格！', check: p => Boolean(p.stars[2]) && p.unlocked.length >= 20 },
+    { id: 'tokyo', name: '🗼 东京·秋叶原极客游', reqText: '通关 World 5 + 答对 25 题', sky: ['#1e1b4b', '#4338ca'], mountain: '#e11d48', water: '#334155', note: '带着 BU03 厘米级定位和 AI 桌宠，逛遍秋叶原电子街！', check: p => Boolean(p.stars[3]) && p.answeredIds.length >= 25 },
+    { id: 'london', name: '🎡 伦敦·泰晤士河畔', reqText: '通关 World 5 + World 6', sky: ['#334155', '#94a3b8'], mountain: '#475569', water: '#1e3a8a', note: '雾都夜晚，用 4G 远程方案和 Matter 守护整座小屋！', check: p => Boolean(p.stars[3] && p.stars[4]) },
+    { id: 'iceland', name: '🌌 冰岛·极光营地', reqText: '全 6 关通关 + 解锁全部 27 款图鉴', sky: ['#020617', '#134e4a'], mountain: '#334155', water: '#1e293b', note: '6 大世界全制霸！在北极光下点亮满图鉴徽章！', check: p => WORLDS.every(w => Boolean(p.stars[w.id])) && p.unlocked.length >= PRODUCT_CATALOG.length }
   ];
 
   function loadProgress() {
@@ -1213,11 +1187,13 @@
         muted: Boolean(raw.muted),
         theme: raw.theme === 'chibi' ? 'chibi' : 'pixel',
         homeItems: Array.isArray(raw.homeItems) ? raw.homeItems : [],
+        homeStyles: raw.homeStyles && typeof raw.homeStyles === 'object' ? raw.homeStyles : {},
+        homePet: typeof raw.homePet === 'string' ? raw.homePet : 'none',
         tripTarget: typeof raw.tripTarget === 'string' ? raw.tripTarget : 'dali',
         tripVisited: Array.isArray(raw.tripVisited) ? raw.tripVisited : []
       };
     } catch {
-      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel', homeItems: [], tripTarget: 'dali', tripVisited: [] };
+      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel', homeItems: [], homeStyles: {}, homePet: 'none', tripTarget: 'dali', tripVisited: [] };
     }
   }
 
@@ -1275,6 +1251,7 @@
             </div>
             <canvas id="home-preview-canvas" width="420" height="170"></canvas>
             <div class="home-shop-list" id="home-shop-list"></div>
+            <div class="trip-status-box" id="home-pet-bar"></div>
           </section>
 
           <section class="life-panel">
@@ -1397,79 +1374,150 @@
       const hc = $('home-preview-canvas');
       if (!hc) return;
       const hctx = hc.getContext('2d');
-      hctx.imageSmoothingEnabled = progress.theme === 'chibi';
+      hctx.imageSmoothingEnabled = true;
       const has = id => progress.homeItems.includes(id);
+      const styleOf = id => Number(progress.homeStyles && progress.homeStyles[id]) || 0;
 
-      // 房间背景
+      // 温馨墙面渐变 + 踢脚线
+      const wallGrad = hctx.createLinearGradient(0, 0, 0, 136);
+      wallGrad.addColorStop(0, '#fffbeb');
+      wallGrad.addColorStop(1, '#fde68a');
+      hctx.fillStyle = wallGrad;
+      hctx.fillRect(0, 0, 420, 136);
       hctx.fillStyle = '#fef3c7';
-      hctx.fillRect(0, 0, 420, 170);
-      hctx.fillStyle = '#d97706';
-      hctx.fillRect(0, 138, 420, 32); // 木地板
-      hctx.fillStyle = '#fde68a';
-      hctx.fillRect(14, 14, 392, 124); // 墙面
+      hctx.fillRect(0, 128, 420, 8);
 
-      // 窗户（看出去的天空）
+      // 暖色木地板 + 木板纹理
+      hctx.fillStyle = '#b45309';
+      hctx.fillRect(0, 136, 420, 34);
+      hctx.fillStyle = 'rgba(120, 53, 15, 0.35)';
+      for (let x = 0; x < 420; x += 42) hctx.fillRect(x, 136, 2, 34);
+      hctx.fillRect(0, 152, 420, 1.5);
+
+      // 客厅地毯
+      hctx.fillStyle = '#fed7aa';
+      hctx.fillRect(142, 140, 108, 20);
+      hctx.strokeStyle = '#fb923c'; hctx.lineWidth = 2; hctx.strokeRect(142, 140, 108, 20);
+
+      // 窗户 + 窗帘 + 阳光斜照
       hctx.fillStyle = '#7dd3fc';
-      hctx.fillRect(160, 26, 76, 48);
-      hctx.strokeStyle = '#78350f'; hctx.lineWidth = 3;
-      hctx.strokeRect(160, 26, 76, 48);
+      hctx.fillRect(160, 22, 80, 50);
+      hctx.fillStyle = 'rgba(255,255,255,0.45)';
+      hctx.fillRect(198, 22, 4, 50);
+      hctx.fillRect(160, 45, 80, 4);
+      hctx.strokeStyle = '#92400e'; hctx.lineWidth = 3; hctx.strokeRect(160, 22, 80, 50);
+      // 窗帘
+      hctx.fillStyle = '#fca5a5';
+      hctx.fillRect(156, 20, 12, 54);
+      hctx.fillRect(232, 20, 12, 54);
+
+      // 装饰挂画
+      hctx.fillStyle = '#ffffff'; hctx.fillRect(268, 30, 32, 24);
+      hctx.strokeStyle = '#78350f'; hctx.lineWidth = 2; hctx.strokeRect(268, 30, 32, 24);
+      hctx.fillStyle = '#34d399'; hctx.beginPath(); hctx.arc(284, 42, 6, 0, Math.PI * 2); hctx.fill();
 
       // 1. 玄关门 & 猫眼门锁 (lock)
-      hctx.fillStyle = '#92400e';
-      hctx.fillRect(24, 54, 42, 84);
-      hctx.fillStyle = has('lock') ? '#4ade80' : '#94a3b8';
-      hctx.fillRect(54, 86, 8, 16);
+      const lockStyle = styleOf('lock');
+      hctx.fillStyle = lockStyle === 1 ? '#b45309' : '#78350f';
+      hctx.fillRect(22, 50, 44, 86);
+      hctx.strokeStyle = '#451a03'; hctx.lineWidth = 2; hctx.strokeRect(22, 50, 44, 86);
+      hctx.fillStyle = lockStyle === 1 ? '#fde047' : '#cbd5e1';
+      hctx.fillRect(54, 88, 7, 14);
       if (has('lock')) {
-        hctx.fillStyle = '#15803d'; hctx.font = 'bold 10px sans-serif';
-        hctx.fillText('🚪猫眼已护卫', 22, 48);
+        hctx.fillStyle = '#4ade80';
+        hctx.beginPath(); hctx.arc(44, 72, 3, 0, Math.PI * 2); hctx.fill();
       }
 
       // 2. 空调 (ac)
-      hctx.fillStyle = '#f8fafc';
-      hctx.fillRect(82, 24, 60, 18);
-      hctx.strokeStyle = '#64748b'; hctx.lineWidth = 1.5; hctx.strokeRect(82, 24, 60, 18);
+      const acStyle = styleOf('ac');
+      hctx.fillStyle = acStyle === 1 ? '#e0f2fe' : '#ffffff';
+      hctx.fillRect(82, 22, 62, 18);
+      hctx.strokeStyle = '#64748b'; hctx.lineWidth = 1.5; hctx.strokeRect(82, 22, 62, 18);
       if (has('ac')) {
         hctx.fillStyle = '#38bdf8';
-        hctx.fillRect(92, 46, 6, 12); hctx.fillRect(110, 46, 6, 12); hctx.fillRect(128, 46, 6, 12);
+        for (let i = 0; i < 3; i++) hctx.fillRect(92 + i * 18, 44, 6, 10);
       }
 
-      // 3. 客厅中控屏 (panel)
-      hctx.fillStyle = '#1e293b';
-      hctx.fillRect(96, 72, 34, 24);
-      hctx.fillStyle = has('panel') ? '#38bdf8' : '#475569';
-      hctx.fillRect(100, 76, 26, 16);
+      // 3. Matter 中控屏 (panel)
+      const panelStyle = styleOf('panel');
+      hctx.fillStyle = '#0f172a'; hctx.fillRect(96, 68, 36, 26);
+      hctx.fillStyle = has('panel') ? (panelStyle === 1 ? '#fb923c' : '#38bdf8') : '#334155';
+      hctx.fillRect(100, 72, 28, 18);
 
       // 4. 书桌 & AI 桌宠 (bot)
-      hctx.fillStyle = '#78350f';
-      hctx.fillRect(156, 108, 66, 8);
-      hctx.fillRect(162, 116, 6, 22); hctx.fillRect(210, 116, 6, 22);
+      const botStyle = styleOf('bot');
+      hctx.fillStyle = '#92400e';
+      hctx.fillRect(156, 106, 68, 8);
+      hctx.fillRect(162, 114, 6, 22); hctx.fillRect(212, 114, 6, 22);
       if (has('bot')) {
-        hctx.fillStyle = '#8b5cf6'; hctx.fillRect(178, 86, 22, 22);
-        hctx.fillStyle = '#38bdf8'; hctx.fillRect(182, 92, 14, 8);
+        hctx.fillStyle = botStyle === 1 ? '#10b981' : '#8b5cf6';
+        hctx.fillRect(179, 84, 22, 22);
+        hctx.fillStyle = '#ffffff'; hctx.fillRect(183, 89, 14, 9);
+        hctx.fillStyle = '#0f172a'; hctx.fillRect(186, 92, 3, 3); hctx.fillRect(192, 92, 3, 3);
       }
 
-      // 5. 小床 & 床边雷达夜灯 (lamp)
-      hctx.fillStyle = '#78350f'; hctx.fillRect(246, 114, 72, 24);
-      hctx.fillStyle = '#ffffff'; hctx.fillRect(250, 106, 64, 12);
-      hctx.fillStyle = '#ef4444'; hctx.fillRect(252, 98, 16, 8);
-      hctx.fillStyle = '#92400e'; hctx.fillRect(324, 112, 24, 26);
+      // 5. 温馨小床 & 多款式雷达夜灯 (lamp)
+      hctx.fillStyle = '#78350f'; hctx.fillRect(244, 112, 74, 24);
+      hctx.fillStyle = '#ffffff'; hctx.fillRect(248, 102, 66, 14);
+      hctx.fillStyle = '#fb7185'; hctx.fillRect(250, 95, 16, 8); // 枕头
+      hctx.fillStyle = '#93c5fd'; hctx.fillRect(268, 102, 46, 14); // 被子
+      hctx.fillStyle = '#92400e'; hctx.fillRect(324, 110, 26, 26); // 床头柜
+
+      const lampStyle = styleOf('lamp');
       if (has('lamp')) {
-        hctx.fillStyle = 'rgba(253,224,71,0.45)';
-        hctx.beginPath(); hctx.arc(336, 94, 24, 0, Math.PI * 2); hctx.fill();
-        hctx.fillStyle = '#fde047';
+        if (lampStyle === 0) {
+          // 暖黄台灯
+          hctx.fillStyle = 'rgba(253,224,71,0.45)';
+          hctx.beginPath(); hctx.arc(337, 92, 26, 0, Math.PI * 2); hctx.fill();
+          hctx.fillStyle = '#fde047';
+        } else if (lampStyle === 1) {
+          // 星空投影灯
+          hctx.fillStyle = 'rgba(99,102,241,0.35)';
+          hctx.beginPath(); hctx.arc(337, 86, 30, 0, Math.PI * 2); hctx.fill();
+          hctx.fillStyle = '#fde047';
+          hctx.fillRect(322, 68, 3, 3); hctx.fillRect(346, 64, 3, 3); hctx.fillRect(336, 58, 3, 3);
+          hctx.fillStyle = '#818cf8';
+        } else {
+          // 霓虹氛围灯
+          hctx.fillStyle = 'rgba(244,63,94,0.35)';
+          hctx.beginPath(); hctx.arc(337, 92, 28, 0, Math.PI * 2); hctx.fill();
+          hctx.fillStyle = '#f43f5e';
+        }
       } else {
         hctx.fillStyle = '#94a3b8';
       }
-      hctx.fillRect(327, 88, 18, 12);
-      hctx.fillStyle = '#475569'; hctx.fillRect(334, 100, 4, 12);
+      hctx.fillRect(328, 86, 18, 12);
+      hctx.fillStyle = '#475569'; hctx.fillRect(335, 98, 4, 12);
 
       // 6. 阳台花盆 (plant)
-      hctx.fillStyle = '#b45309'; hctx.fillRect(362, 114, 30, 24);
+      const plantStyle = styleOf('plant');
+      hctx.fillStyle = '#d97706'; hctx.fillRect(364, 114, 30, 22);
       if (has('plant')) {
-        hctx.fillStyle = '#22c55e'; hctx.fillRect(366, 88, 22, 26);
-        hctx.fillStyle = '#f43f5e'; hctx.fillRect(370, 82, 6, 6); hctx.fillRect(380, 92, 6, 6);
+        hctx.fillStyle = '#16a34a'; hctx.fillRect(368, 88, 22, 26);
+        hctx.fillStyle = plantStyle === 1 ? '#34d399' : '#facc15';
+        hctx.beginPath(); hctx.arc(379, 84, 8, 0, Math.PI * 2); hctx.fill();
       } else {
-        hctx.fillStyle = '#86efac'; hctx.fillRect(374, 104, 6, 10);
+        hctx.fillStyle = '#86efac'; hctx.fillRect(376, 104, 6, 10);
+      }
+
+      // 7. 养的小宠物（坐在地毯上）
+      if (progress.homePet && progress.homePet !== 'none') {
+        const px = 194, py = 132;
+        if (progress.homePet === 'cat') {
+          hctx.fillStyle = '#fb923c'; hctx.fillRect(px, py, 16, 12);
+          hctx.fillRect(px + 2, py - 8, 12, 9);
+          hctx.fillRect(px + 2, py - 12, 4, 4); hctx.fillRect(px + 10, py - 12, 4, 4);
+          hctx.fillStyle = '#0f172a'; hctx.fillRect(px + 5, py - 5, 2, 2); hctx.fillRect(px + 10, py - 5, 2, 2);
+        } else if (progress.homePet === 'dog') {
+          hctx.fillStyle = '#f59e0b'; hctx.fillRect(px, py, 18, 12);
+          hctx.fillStyle = '#fef3c7'; hctx.fillRect(px + 2, py + 4, 12, 8);
+          hctx.fillStyle = '#f59e0b'; hctx.fillRect(px + 2, py - 9, 14, 10);
+          hctx.fillStyle = '#0f172a'; hctx.fillRect(px + 6, py - 5, 2, 2); hctx.fillRect(px + 11, py - 5, 2, 2);
+        } else {
+          hctx.fillStyle = '#64748b'; hctx.fillRect(px, py, 18, 12);
+          hctx.fillStyle = '#38bdf8'; hctx.fillRect(px + 3, py - 8, 12, 8);
+          hctx.fillStyle = '#fde047'; hctx.fillRect(px + 6, py - 5, 6, 2);
+        }
       }
     }
 
@@ -1541,18 +1589,33 @@
         shopList.innerHTML = HOME_SHOP_ITEMS.map(item => {
           const owned = progress.homeItems.includes(item.id);
           const canBuy = !owned && progress.coins >= item.cost;
+          const sIdx = Number(progress.homeStyles && progress.homeStyles[item.id]) || 0;
+          const styleName = item.styles ? item.styles[sIdx % item.styles.length] : '';
           return `
             <div class="shop-item ${owned ? 'owned' : ''}">
               <div class="shop-item-info">
                 <strong>${item.name}</strong>
-                <small>${item.mod}</small>
+                <small>${item.mod}${owned && styleName ? ` · ${styleName}` : ''}</small>
               </div>
-              <button type="button" class="px-btn ${owned ? 'active' : canBuy ? '' : 'secondary'}" data-buy-home="${item.id}" ${owned ? 'disabled' : ''}>
-                ${owned ? '已安装 ✓' : `${item.cost} 🪙`}
-              </button>
+              ${owned
+                ? `<button type="button" class="px-btn active" data-style-home="${item.id}">换款式 ↻</button>`
+                : `<button type="button" class="px-btn ${canBuy ? '' : 'secondary'}" data-buy-home="${item.id}">${item.cost} 🪙</button>`}
             </div>
           `;
         }).join('');
+        shopList.querySelectorAll('[data-style-home]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.styleHome;
+            const item = HOME_SHOP_ITEMS.find(x => x.id === id);
+            if (!item || !item.styles) return;
+            progress.homeStyles = progress.homeStyles || {};
+            progress.homeStyles[id] = ((Number(progress.homeStyles[id]) || 0) + 1) % item.styles.length;
+            saveProgress(progress);
+            playSfx('coin', progress.muted);
+            renderLifePanels();
+            btn.blur();
+          };
+        });
         shopList.querySelectorAll('[data-buy-home]').forEach(btn => {
           btn.onclick = () => {
             const id = btn.dataset.buyHome;
@@ -1568,7 +1631,25 @@
             saveProgress(progress);
             playSfx('powerup', progress.muted);
             updateHud();
-            setHint(`🏠 太棒了！你用 ${item.cost} 金币给小家装上了「${item.name}」(${item.mod})！`);
+            setHint(`🏠 太棒了！你用 ${item.cost} 金币给小家装上了「${item.name}」(${item.mod})！可以点“换款式”切换造型！`);
+            btn.blur();
+          };
+        });
+      }
+      const petBar = $('home-pet-bar');
+      if (petBar) {
+        petBar.innerHTML = `<div><strong>🐾 积分领养宠物：</strong><span style="color:#64748b;">攒够金币即可领养陪伴</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;">` +
+          HOME_PETS.map(pet => {
+            const unlocked = progress.coins >= pet.reqCoins || progress.homePet === pet.id;
+            const active = progress.homePet === pet.id;
+            return `<button type="button" class="px-btn ${active ? 'active' : unlocked ? '' : 'secondary'}" data-pet-id="${pet.id}" ${unlocked ? '' : 'disabled'}>${pet.name}${active ? ' ✓' : unlocked ? ' (可领养)' : ` (${pet.reqCoins}🪙)`}</button>`;
+          }).join('') + `</div>`;
+        petBar.querySelectorAll('[data-pet-id]').forEach(btn => {
+          btn.onclick = () => {
+            progress.homePet = btn.dataset.petId;
+            saveProgress(progress);
+            playSfx('powerup', progress.muted);
+            renderLifePanels();
             btn.blur();
           };
         });
