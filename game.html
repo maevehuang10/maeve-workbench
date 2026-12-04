@@ -1186,31 +1186,52 @@
 
       player = { x: 60, y: GROUND_Y - 36, w: 28, h: 36, vx: 0, vy: 0, onGround: true, facing: 1, growth: 0 };
 
-      // 生成随处飘浮的金币（高度适中，轻跳或走动就能努力捡到）
+      // 随机生成金币位置（每次进关位置都不一样，且绝不卡进管道/平台/砖块里）
       const coins = [];
-      for (let cx = 140; cx < w.length - 160; cx += 105) {
-        const baseX = cx + (Math.random() * 24 - 12);
-        const baseY = GROUND_Y - 34 - Math.random() * 68; // 高度 34~102px，轻跳必达
+      const blockedBySolid = (cx, cy) => {
+        const box = { x: cx - 10, y: cy - 10, w: 38, h: 38 };
+        for (const pipe of w.pipes) {
+          if (aabb(box, pipe)) return true;
+        }
+        for (const p of w.platforms) {
+          if (aabb(box, p)) return true;
+        }
+        for (const q of w.questions) {
+          if (aabb(box, { x: q.x, y: q.y, w: 32, h: 32 })) return true;
+        }
+        return false;
+      };
+      const targetCoins = Math.floor(w.length / 115);
+      let tries = 0;
+      while (coins.length < targetCoins && tries < targetCoins * 12) {
+        tries += 1;
+        const baseX = 130 + Math.random() * (w.length - 290);
+        const baseY = GROUND_Y - 34 - Math.random() * 72; // 离地 34~106px，轻跳必达
+        if (blockedBySolid(baseX, baseY)) continue;
+        if (coins.some(c => Math.abs(c.baseX - baseX) < 52 && Math.abs(c.baseY - baseY) < 36)) continue;
         coins.push({
           x: baseX,
           y: baseY,
           baseX,
           baseY,
           phase: Math.random() * Math.PI * 2,
-          ampX: 14 + Math.random() * 14,
-          ampY: 7 + Math.random() * 8,
+          ampX: 10 + Math.random() * 10,
+          ampY: 6 + Math.random() * 6,
           speed: 0.03 + Math.random() * 0.02,
           collected: false
         });
       }
-      // 每个悬浮平台上方也放一枚小金币
+      // 随机挑选一半平台上方各放一枚奖励金币
       for (const p of w.platforms) {
-        const bx = p.x + p.w * 0.5 - 9;
-        const by = p.y - 30;
-        coins.push({
-          x: bx, y: by, baseX: bx, baseY: by,
-          phase: Math.random() * Math.PI * 2, ampX: 12, ampY: 6, speed: 0.035, collected: false
-        });
+        if (Math.random() < 0.55) continue;
+        const bx = p.x + 15 + Math.random() * Math.max(10, p.w - 48);
+        const by = p.y - 32;
+        if (!blockedBySolid(bx, by)) {
+          coins.push({
+            x: bx, y: by, baseX: bx, baseY: by,
+            phase: Math.random() * Math.PI * 2, ampX: 8, ampY: 5, speed: 0.035, collected: false
+          });
+        }
       }
 
       level = {
