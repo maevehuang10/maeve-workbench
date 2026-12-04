@@ -1,0 +1,2352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小麦的物联网大冒险 · 安信可产品闯关学习</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-head h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .hero-head p {
+      margin: 0;
+      font-size: 13px;
+      color: #475569;
+    }
+/* 像素风马里奥 IoT 学习游戏样式 */
+.mario-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.mario-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #1b2234;
+  color: #f8fafc;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0 #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+.mario-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.mario-hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mario-hearts {
+  color: #fb7185;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.mario-coin-badge {
+  color: #fbbf24;
+}
+
+.mario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.px-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #fde047;
+  border: 2px solid #0f172a;
+  box-shadow: 2px 2px 0 #0f172a;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.px-btn:hover {
+  background: #fef08a;
+}
+
+.px-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #0f172a;
+}
+
+.px-btn.secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.px-btn.secondary:hover {
+  background: #f1f5f9;
+}
+
+.px-btn.active {
+  background: #4ade80;
+}
+
+/* 世界选择器 */
+.mario-worlds {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .mario-worlds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.world-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  box-shadow: 3px 3px 0 #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  transition: transform 0.08s ease;
+}
+
+.world-card:hover {
+  transform: translateY(-2px);
+  background: #fffbeb;
+}
+
+.world-card.selected {
+  background: #fef9c3;
+  border-color: #b45309;
+  box-shadow: 3px 3px 0 #b45309;
+}
+
+.world-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.world-card-sub {
+  font-size: 11px;
+  color: #475569;
+}
+
+.world-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #b45309;
+  font-weight: 700;
+}
+
+/* 主游戏舞台 */
+.mario-stage-wrap {
+  position: relative;
+  background: #0f172a;
+  border: 4px solid #0f172a;
+  box-shadow: 6px 6px 0 #1e293b;
+  overflow: hidden;
+}
+
+#mario-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 420;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #5c94fc;
+}
+
+/* 技能装备栏 & 虚拟按键 */
+.mario-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 3px solid #1e293b;
+  box-shadow: 4px 4px 0 #1e293b;
+}
+
+.skill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-bar-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-right: 4px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: #ffffff;
+  color: #1e293b;
+  border: 2px solid #334155;
+  box-shadow: 2px 2px 0 #334155;
+}
+
+.skill-chip.equipped {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #0f172a;
+}
+
+.skill-key {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 10px;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.touch-pad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.pad-btn {
+  min-width: 48px;
+  height: 38px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  background: #e2e8f0;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+.pad-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #0f172a;
+}
+
+.pad-btn.jump {
+  background: #fb923c;
+  color: #0f172a;
+}
+
+/* 提示条 */
+.mario-hint-strip {
+  padding: 8px 14px;
+  background: #fffbeb;
+  border: 2px solid #d97706;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* 答题弹窗 & 通关弹窗（覆盖在舞台内） */
+.mario-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.mario-overlay[hidden] {
+  display: none;
+}
+
+.mario-modal {
+  width: min(560px, 100%);
+  max-height: 92%;
+  overflow-y: auto;
+  background: #fffdf7;
+  color: #0f172a;
+  border: 4px solid #0f172a;
+  box-shadow: 6px 6px 0 #0f172a;
+  padding: 18px 20px;
+}
+
+.mario-modal-kicker {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  background: #fde047;
+  border: 2px solid #0f172a;
+}
+
+.mario-modal h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.mario-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mario-quiz-opt {
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #334155;
+  box-shadow: 2px 2px 0 #334155;
+}
+
+.mario-quiz-opt:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+}
+
+.mario-quiz-opt.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
+.mario-quiz-opt.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+.mario-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 2px solid #0f172a;
+}
+
+.mario-feedback.error {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.mario-feedback.success {
+  background: #f0fdf4;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+.mario-modal-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 产品图鉴 */
+.mario-atlas {
+  padding: 16px;
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  box-shadow: 4px 4px 0 #1e293b;
+}
+
+.mario-atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mario-atlas-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.mario-atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.atlas-card {
+  padding: 10px 12px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.atlas-card.unlocked {
+  border-color: #0f172a;
+  background: #fffbeb;
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+.atlas-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.atlas-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid #0f172a;
+  background: #e2e8f0;
+}
+
+.atlas-card.unlocked .atlas-tag {
+  background: #4ade80;
+}
+
+.atlas-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.atlas-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.atlas-link:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   Q 版现代扁平风主题 (.theme-chibi)
+   ========================================================= */
+.mario-shell.theme-chibi .mario-top-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.mario-shell.theme-chibi .px-btn {
+  border-radius: 999px;
+  border: none;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+  font-family: inherit;
+  padding: 7px 14px;
+}
+
+.mario-shell.theme-chibi .px-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+
+.mario-shell.theme-chibi .world-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  font-family: inherit;
+}
+
+.mario-shell.theme-chibi .world-card.selected {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+}
+
+.mario-shell.theme-chibi .mario-stage-wrap {
+  border: 2px solid #cbd5e1;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+.mario-shell.theme-chibi #mario-canvas {
+  image-rendering: auto;
+}
+
+.mario-shell.theme-chibi .mario-controls-bar {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.mario-shell.theme-chibi .skill-chip,
+.mario-shell.theme-chibi .pad-btn {
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+  font-family: inherit;
+}
+
+.mario-shell.theme-chibi .skill-chip.equipped {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.mario-shell.theme-chibi .skill-key {
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.mario-shell.theme-chibi .pad-btn.jump {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  color: #ffffff;
+  border-color: #ea580c;
+}
+
+.mario-shell.theme-chibi .mario-hint-strip {
+  border-radius: 14px;
+  border: 1.5px solid #fcd34d;
+  background: #fffbeb;
+}
+
+.mario-shell.theme-chibi .mario-modal {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+}
+
+.mario-shell.theme-chibi .mario-modal-kicker,
+.mario-shell.theme-chibi .mario-quiz-opt,
+.mario-shell.theme-chibi .mario-feedback {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.mario-shell.theme-chibi .mario-atlas {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.mario-shell.theme-chibi .atlas-card {
+  border-radius: 14px;
+  border-width: 1.5px;
+  box-shadow: none;
+}
+
+.mario-shell.theme-chibi .atlas-card.unlocked {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffdf5 0%, #fef9c3 100%);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+}
+
+.mario-shell.theme-chibi .atlas-tag {
+  border-radius: 999px;
+  border: none;
+}
+
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="hero-head">
+      <h1>🎮 小麦的物联网大冒险</h1>
+      <p>5 大世界 · 27 款安信可产品 · 35 道规格书与术语随机题库 · <a href="./classroom.html" style="color:#2563eb;font-weight:700;text-decoration:none;">← 返回物联网漫画课堂</a></p>
+    </header>
+    <main id="app"></main>
+  </div>
+  <script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'maeve_mario_iot_v1';
+  const CANVAS_W = 800;
+  const CANVAS_H = 420;
+  const GROUND_Y = 360;
+  const GRAVITY = 0.56;
+  const JUMP_VEL = -11.4;
+  const MOVE_SPEED = 4.2;
+
+  // 27 款产品图鉴数据（与产品资料/IoT术语学习一一对应）
+  const PRODUCT_CATALOG = [
+    // World 1: 通信王国 (11)
+    { id: 'Ai-WB2系列', world: 0, cat: '通信类', desc: 'Wi-Fi + BLE 双模，蓝牙快速配网后走 Wi-Fi 上云，适合智能家居入门。' },
+    { id: 'Ai-M61系列', world: 0, cat: '通信类', desc: 'Wi-Fi 6 + BLE 5.3 + Zigbee，主频高、生态丰富，新一代主力无线模组。' },
+    { id: 'Ai-M62系列', world: 0, cat: '通信类', desc: 'Wi-Fi 6 + BLE + Thread，支持 Matter 跨生态智能家居互联。' },
+    { id: 'Ai-M64系列', world: 0, cat: '通信类', desc: 'Wi-Fi 6 + BLE 5.4，拥有多达 37 个 GPIO，适合外设接口多的大控板。' },
+    { id: 'BW系列', world: 0, cat: '通信类', desc: '2.4G / 5G 双频 Wi-Fi + BLE 5.4，抗干扰强、吞吐更高，适合音视频/复杂网关。' },
+    { id: 'LoRa系列', world: 0, cat: '通信类', desc: '远距离、低功耗物理层调制（Ra- 系列），适合点对点或私有远距通信。' },
+    { id: 'LoRaWAN系列', world: 0, cat: '通信类', desc: '遵循 LoRaWAN 协议的节点模组，可标准化接入网关与物联网平台。' },
+    { id: 'LoRaWAN网关系列', world: 0, cat: '通信类', desc: '汇聚多个 LoRaWAN 节点的无线数据并转发至网络服务器的核心枢纽。' },
+    { id: 'PB系列', world: 0, cat: '通信类', desc: '基于 PHYPLUS 芯片的低功耗蓝牙（BLE）模组，适合传感器、灯控等近场设备。' },
+    { id: 'TB系列', world: 0, cat: '通信类', desc: '基于 TELINK 芯片的 BLE / Mesh 模组，常用于蓝牙 Mesh 组网照明与控制。' },
+    { id: 'SG系列', world: 0, cat: '通信类', desc: '基于 Si4432 的 Sub-GHz 433MHz 无线模组，穿透力强，适合抄表与遥控。' },
+    // World 2: 感知森林 (6)
+    { id: 'VC系列', world: 1, cat: '感知类', desc: '离线语音识别模组，无需联网即可本地唤醒控制，还支持自学习词条。' },
+    { id: 'Rd-01系列', world: 1, cat: '感知类', desc: '24GHz 毫米波人体存在感应雷达，连静止呼吸微动也能稳定检出。' },
+    { id: 'Rd-03系列', world: 1, cat: '感知类', desc: '高性价比 24GHz 雷达模组，支持精准测距与区域人体感应，常见于智能灯具。' },
+    { id: 'Rd-04系列', world: 1, cat: '感知类', desc: '10GHz 低功耗雷达模组，适合电池供电门锁、猫眼等低功耗唤醒场景。' },
+    { id: 'Rd-6X系列', world: 1, cat: '感知类', desc: '60GHz 毫米波雷达，精度更高，可用于跌倒检测、呼吸心跳与姿态感知。' },
+    { id: 'Rd-100系列', world: 1, cat: '感知类', desc: '新一代高性能雷达系列，兼顾多目标跟踪与复杂环境抗干扰能力。' },
+    // World 3: 定位峡谷 (2)
+    { id: 'BU系列', world: 2, cat: '定位类', desc: 'UWB 超宽带定位模组，室内测距精度可达约 10cm，适合精准人员/物资定位。' },
+    { id: 'GP系列', world: 2, cat: '定位类', desc: 'GNSS/GPS 卫星定位模组，室外开阔环境米级定位，适合车载与户外追踪。' },
+    // World 4: AI 城堡 (4)
+    { id: 'Ai-BV01系列', world: 3, cat: 'AI类', desc: 'AI 视觉模组，让设备“看得懂”图像，实现人脸/物体识别等端侧视觉能力。' },
+    { id: 'AiPi-PalChat系列', world: 3, cat: 'AI类', desc: 'AI 语音对话开发套件，轻松打造接入大模型的桌面智能语音伙伴。' },
+    { id: 'Ai-WV01系列', world: 3, cat: 'AI类', desc: 'AI 音视频交互模组，融合语音与视觉交互，适合智能陪伴与交互终端。' },
+    { id: '九章验证板', world: 3, cat: 'AI类', desc: '面向 AI / MCP 能力验证的硬件开发板，方便快速跑通端云协同原型。' },
+    // World 5: 方案终极战 (4)
+    { id: '4G远程方案', world: 4, cat: '成品类', desc: '不依赖本地 Wi-Fi，通过蜂窝网络实现跨地域远程监控与控制的一体化方案。' },
+    { id: 'LoRaWAN方案', world: 4, cat: '成品类', desc: '节点 + 网关 + 平台完整打包，快速落地智慧农业大棚、园区抄表项目。' },
+    { id: 'UWB方案', world: 4, cat: '成品类', desc: '基站 + 标签整套高精度定位方案，适用于工厂安全、仓储与医院人员管理。' },
+    { id: '定位器方案', world: 4, cat: '成品类', desc: '融合蜂窝/GNSS 等能力的软硬件成品定位方案，开箱即可对接追踪平台。' }
+  ];
+
+  // 5 大世界配置
+  const WORLDS = [
+    {
+      id: 0,
+      name: 'World 1 · 通信王国',
+      subtitle: 'Wi-Fi / LoRa / 蓝牙 / RF433（11 款）',
+      sky: '#5c94fc',
+      hill: '#38a169',
+      ground: '#c84c0c',
+      groundTop: '#52c41a',
+      skills: [
+        { id: 'wifi', label: 'Wi-Fi 6', hint: 'Ai-M61/M62/M64/WB2/BW' },
+        { id: 'lora', label: 'LoRa/WAN', hint: 'Ra-/LoRaWAN/网关' },
+        { id: 'ble', label: 'BLE 蓝牙', hint: 'PB/TB系列' },
+        { id: 'rf433', label: 'RF433', hint: 'SG系列' }
+      ],
+      length: 2300,
+      platforms: [
+        { x: 260, y: 270, w: 120, h: 20 },
+        { x: 520, y: 230, w: 130, h: 20 },
+        { x: 850, y: 265, w: 140, h: 20 },
+        { x: 1180, y: 225, w: 130, h: 20 },
+        { x: 1520, y: 265, w: 140, h: 20 },
+        { x: 1850, y: 230, w: 120, h: 20 }
+      ],
+      pipes: [
+        { x: 430, y: 300, w: 48, h: 60 },
+        { x: 1060, y: 285, w: 48, h: 75 },
+        { x: 1730, y: 300, w: 48, h: 60 }
+      ],
+      questions: [
+        {
+          x: 304, y: 185,
+          unlocks: ['Ai-WB2系列', 'Ai-M61系列', 'Ai-M62系列'],
+          q: '同样是 Wi-Fi 6 模组，哪款支持 Thread 且常用于 Matter 跨生态智能家居？',
+          options: ['Ai-M62 系列', 'Ai-WB2 系列', 'SG 系列'],
+          answer: 0,
+          tip: '易混点：Ai-WB2 是 Wi-Fi+BLE 双模；Ai-M61 主打高性价比 Wi-Fi 6+BLE+Zigbee；Ai-M62 才带 Thread（Matter 核心协议）。'
+        },
+        {
+          x: 570, y: 145,
+          unlocks: ['Ai-M64系列', 'BW系列'],
+          q: '项目需要连接超多外设按钮和屏幕，需要 37 个 GPIO 口；另一个项目要 5GHz 双频抗干扰。分别选谁？',
+          options: ['前者选 Ai-M64，后者选 BW', '前者选 PB，后者选 SG', '两者都选 LoRaWAN'],
+          answer: 0,
+          tip: '易混点：Ai-M64 突出“多达 37 个 GPIO”；BW 系列支持 2.4G/5G 双频 Wi-Fi + BLE 5.4。'
+        },
+        {
+          x: 905, y: 180,
+          unlocks: ['LoRa系列', 'LoRaWAN系列', 'LoRaWAN网关系列'],
+          q: '为什么说“买了 LoRa 模组，不一定能直接连上 LoRaWAN 平台”？',
+          options: ['LoRa 是底层调制技术，LoRaWAN 才是标准组网协议', '因为 LoRa 只能走 5G 频段', '因为 LoRa 必须用蓝牙网关转发'],
+          answer: 0,
+          tip: '易混点：LoRa 像“高速公路修路方式”，LoRaWAN 才是“交通规则”。节点想标准入网，需要支持 LoRaWAN 协议并配合 LoRaWAN 网关。'
+        },
+        {
+          x: 1575, y: 180,
+          unlocks: ['PB系列', 'TB系列', 'SG系列'],
+          q: '小麦想做低功耗蓝牙灯控/传感器（BLE），以及穿墙很强的 433MHz 遥控器，应关注哪些系列？',
+          options: ['BLE 看 PB / TB 系列，433MHz 看 SG 系列', '全部用 GP 系列', '全部用 Rd-01 系列'],
+          answer: 0,
+          tip: '易混点：PB（PHYPLUS）和 TB（TELINK）都是蓝牙系列；SG（Si4432）才是 Sub-GHz 433MHz 射频系列。'
+        }
+      ],
+      enemies: [
+        { x: 640, need: 'wifi', scene: 'home_ac', label: '客厅空调蓝牙配网遥控', tip: '客厅空调/插座通过蓝牙快速配网连上家里路由器，用【Wi-Fi 6】(Ai-WB2 / Ai-M61) 就能下班路上远程开空调！' },
+        { x: 1150, need: 'lora', scene: 'greenhouse', label: '百亩大棚1km传温湿度', tip: '百亩大棚隔着 1 公里没有 Wi-Fi，靠电池传土壤温湿度，必须切【LoRa/WAN】！' },
+        { x: 1440, need: 'ble', scene: 'ble_lock', label: '卧室吸顶灯手机直连', tip: '手机靠近卧室吸顶灯或门锁蓝牙直连秒控制，切换【BLE 蓝牙】（PB/TB系列）最省电！' },
+        { x: 1960, need: 'rf433', scene: 'garage', label: '车库卷帘门穿墙遥控', tip: '老小区车库隔两堵墙按遥控器开门，Sub-GHz 433MHz 穿透力最强，切换【RF433】（SG系列）！' }
+      ]
+    },
+    {
+      id: 1,
+      name: 'World 2 · 感知森林',
+      subtitle: '离线语音 VC + 毫米波雷达 Rd（6 款）',
+      sky: '#1e3a5f',
+      hill: '#047857',
+      ground: '#5c4033',
+      groundTop: '#10b981',
+      skills: [
+        { id: 'vc', label: '离线语音 VC', hint: '本地唤醒/自学习' },
+        { id: 'rd24', label: '24G 雷达', hint: 'Rd-01 / Rd-03' },
+        { id: 'rd10', label: '10G 低功耗', hint: 'Rd-04' },
+        { id: 'rd60', label: '60G 高精度', hint: 'Rd-6X / Rd-100' }
+      ],
+      length: 2150,
+      platforms: [
+        { x: 250, y: 265, w: 120, h: 20 },
+        { x: 540, y: 220, w: 130, h: 20 },
+        { x: 920, y: 260, w: 140, h: 20 },
+        { x: 1320, y: 225, w: 130, h: 20 },
+        { x: 1680, y: 260, w: 130, h: 20 }
+      ],
+      pipes: [
+        { x: 430, y: 295, w: 48, h: 65 },
+        { x: 1140, y: 285, w: 48, h: 75 }
+      ],
+      questions: [
+        {
+          x: 295, y: 180,
+          unlocks: ['VC系列'],
+          q: '大棚里没网络，小麦想喊一声“打开风扇”就立刻响应，还能自己录制方言唤醒词，选哪个系列？',
+          options: ['VC 离线语音系列', 'Ai-WB2 系列', 'GP 系列'],
+          answer: 0,
+          tip: '易混点：VC 系列主打本地离线识别，无需连云端就能响应，还支持自学习唤醒词。'
+        },
+        {
+          x: 590, y: 135,
+          unlocks: ['Rd-01系列', 'Rd-03系列'],
+          q: '普通红外传感器人坐着不动就关灯了，安信可哪类 24GHz 雷达能“连静止呼吸都能感应到”？',
+          options: ['Rd-01 / Rd-03 毫米波雷达', 'SG 433MHz 模组', 'PB 蓝牙模组'],
+          answer: 0,
+          tip: '易混点：毫米波雷达（Rd-01/03）通过微动/呼吸多普勒效应判断人体存在，不像普通 PIR 红外那样人静止就误判离开。'
+        },
+        {
+          x: 1370, y: 140,
+          unlocks: ['Rd-04系列', 'Rd-6X系列', 'Rd-100系列'],
+          q: '电池门锁需要极低功耗唤醒，而康养病房需要高精度的跌倒/呼吸监测，分别对应哪款雷达？',
+          options: ['门锁选 Rd-04 (10G)，康养选 Rd-6X (60G) / Rd-100', '门锁选 BU，康养选 GP', '全部用 VC 系列'],
+          answer: 0,
+          tip: '易混点：雷达按频段分工明确：10GHz（Rd-04）极低功耗适合电池门锁；24GHz（Rd-01/03）主打人体存在与测距；60GHz（Rd-6X）精度更高适合姿态/跌倒检测。'
+        }
+      ],
+      enemies: [
+        { x: 700, need: 'vc', scene: 'kitchen', label: '厨房沾面粉喊“开灯”', tip: '做饭手上沾满面粉没法按开关，断网也能本地喊“打开灯光”秒亮，切换【离线语音 VC】！' },
+        { x: 1030, need: 'rd24', scene: 'bed_lamp', label: '床边雷达感应起夜亮灯', tip: '家里床边装上 24GHz 雷达，半夜起夜下床或床上微动都能精准检出，暖光床灯自动亮起！切【24G 雷达】！' },
+        { x: 1520, need: 'rd10', scene: 'peephole', label: '家门猫眼有人停留唤醒', tip: '电池供电的防盗门智能猫眼，有人在门外停留就唤醒抓拍，极省电要切【10G 低功耗】(Rd-04)！' },
+        { x: 1840, need: 'rd60', scene: 'bath_fall', label: '独居老人浴室防跌倒', tip: '浴室不方便装摄像头，用 60GHz 毫米波雷达无接触监测跌倒与呼吸，切【60G 高精度】(Rd-6X)！' }
+      ]
+    },
+    {
+      id: 2,
+      name: 'World 3 · 定位峡谷',
+      subtitle: 'UWB 厘米级 BU + GPS 米级 GP（2 款）',
+      sky: '#d97706',
+      hill: '#b45309',
+      ground: '#7c2d12',
+      groundTop: '#f59e0b',
+      skills: [
+        { id: 'uwb', label: 'UWB (BU)', hint: '室内约10cm精度' },
+        { id: 'gps', label: 'GPS (GP)', hint: '室外米级定位' }
+      ],
+      length: 1850,
+      platforms: [
+        { x: 260, y: 265, w: 130, h: 20 },
+        { x: 580, y: 225, w: 130, h: 20 },
+        { x: 960, y: 260, w: 140, h: 20 },
+        { x: 1320, y: 225, w: 130, h: 20 }
+      ],
+      pipes: [
+        { x: 450, y: 295, w: 48, h: 65 },
+        { x: 1170, y: 285, w: 48, h: 75 }
+      ],
+      questions: [
+        {
+          x: 310, y: 180,
+          unlocks: ['BU系列'],
+          q: '地下仓库叉车与人员防撞，需要室内 10 厘米级高精度定位，为什么不用 GPS 而选 BU 系列？',
+          options: ['室内收不到卫星信号，且 UWB（BU系列）可达约 10cm 精度', '因为 GPS 只能用在手机上', '因为 UWB 可以直接连接 4G 基站'],
+          answer: 0,
+          tip: '易混点：GPS 依赖室外卫星信号且精度在米级；室内高精度（~10cm）必须用 UWB（BU 系列）。'
+        },
+        {
+          x: 1010, y: 175,
+          unlocks: ['GP系列'],
+          q: '户外物流车队、共享单车需要在广域室外追踪位置，应该配备哪款定位模组？',
+          options: ['GP 系列（GNSS/GPS）', 'BU 系列（UWB）', 'Rd-03 系列'],
+          answer: 0,
+          tip: '易混点：广域户外追踪靠 GNSS 卫星定位（GP 系列）；UWB 只适合局部布设基站的室内/园区空间。'
+        }
+      ],
+      enemies: [
+        { x: 760, need: 'uwb', scene: 'forklift', label: '地下仓库叉车10cm防撞', tip: '地下仓库收不到卫星信号，靠 UWB 基站+标签实现 10cm 级叉车防撞预警，切换【UWB (BU)】！' },
+        { x: 1480, need: 'gps', scene: 'truck', label: '高速冷链货车实时定位', tip: '货车跑在户外高速公路上，需要广域米级定位上报轨迹，切换【GPS (GP)】！' }
+      ]
+    },
+    {
+      id: 3,
+      name: 'World 4 · AI 城堡',
+      subtitle: '视觉 / 对话 / 音视频 / 九章验证板（4 款）',
+      sky: '#1e1b4b',
+      hill: '#312e81',
+      ground: '#334155',
+      groundTop: '#818cf8',
+      skills: [
+        { id: 'bv', label: 'Ai-BV01', hint: 'AI 视觉识别' },
+        { id: 'pal', label: 'PalChat', hint: 'AI 语音对话' },
+        { id: 'wv', label: 'Ai-WV01', hint: 'AI 音视频交互' },
+        { id: 'mcp', label: '九章验证板', hint: 'MCP/AI原型验证' }
+      ],
+      length: 2000,
+      platforms: [
+        { x: 250, y: 265, w: 120, h: 20 },
+        { x: 560, y: 225, w: 130, h: 20 },
+        { x: 920, y: 260, w: 130, h: 20 },
+        { x: 1280, y: 225, w: 130, h: 20 },
+        { x: 1580, y: 260, w: 120, h: 20 }
+      ],
+      pipes: [
+        { x: 430, y: 295, w: 48, h: 65 },
+        { x: 1120, y: 285, w: 48, h: 75 }
+      ],
+      questions: [
+        {
+          x: 295, y: 180,
+          unlocks: ['Ai-BV01系列', 'Ai-WV01系列'],
+          q: '想让硬件设备具备“看懂图像”的 AI 视觉能力，或者融合“视觉+语音”音视频交互，选哪两款？',
+          options: ['纯视觉看 Ai-BV01，音视频交互看 Ai-WV01', '全部用 PB 蓝牙系列', '全部用 SG 433MHz'],
+          answer: 0,
+          tip: '易混点：Ai-BV01 侧重 AI 视觉；Ai-WV01 侧重 AI 音视频多模态交互。'
+        },
+        {
+          x: 970, y: 175,
+          unlocks: ['AiPi-PalChat系列', '九章验证板'],
+          q: '想快速做出能和大模型聊天的桌面语音玩具，或者验证 MCP 端云 AI 能力，对应哪两款？',
+          options: ['语音伙伴选 AiPi-PalChat，MCP 验证选九章验证板', '选 Rd-01 和 Rd-04', '选 LoRa 网关'],
+          answer: 0,
+          tip: '易混点：AiPi-PalChat 是主打大模型语音对话的套件；九章验证板专为 AI/MCP 原型验证设计。'
+        }
+      ],
+      enemies: [
+        { x: 720, need: 'bv', scene: 'doorbell', label: '门口AI门铃认出快递员', tip: '家门口智能门铃通过端侧 AI 视觉看懂画面，认出快递员或家人并推送通知，切【Ai-BV01】！' },
+        { x: 1210, need: 'pal', scene: 'desk_bot', label: '书桌AI桌宠陪娃问答', tip: '放在书桌上的 AI 语音伙伴，孩子问“为什么天是蓝的”直接语音解答，切【PalChat】！' },
+        { x: 1460, need: 'wv', scene: 'care_cam', label: '客厅AI陪护音视频对讲', tip: '既能看清家里画面又能实时语音互动的 AI 陪护终端，切【Ai-WV01】！' },
+        { x: 1730, need: 'mcp', scene: 'mcp_lab', label: '大模型MCP控制家里灯具', tip: '让大模型通过 MCP 协议读取传感器并控制硬件开关，快速验证原型切【九章验证板】！' }
+      ]
+    },
+    {
+      id: 4,
+      name: 'World 5 · 方案终极战',
+      subtitle: '4 大成品解决方案 Boss 关（4 款）',
+      sky: '#451a03',
+      hill: '#78350f',
+      ground: '#292524',
+      groundTop: '#f97316',
+      skills: [
+        { id: 'sol4g', label: '4G远程方案', hint: '无Wi-Fi广域联网' },
+        { id: 'sollora', label: 'LoRaWAN方案', hint: '园区/大棚多节点' },
+        { id: 'soluwb', label: 'UWB方案', hint: '基站+标签高精度' },
+        { id: 'solloc', label: '定位器方案', hint: '成品追踪器' }
+      ],
+      length: 2050,
+      platforms: [
+        { x: 250, y: 265, w: 120, h: 20 },
+        { x: 560, y: 225, w: 130, h: 20 },
+        { x: 920, y: 260, w: 130, h: 20 },
+        { x: 1280, y: 225, w: 130, h: 20 },
+        { x: 1620, y: 260, w: 130, h: 20 }
+      ],
+      pipes: [
+        { x: 430, y: 295, w: 48, h: 65 },
+        { x: 1120, y: 285, w: 48, h: 75 }
+      ],
+      questions: [
+        {
+          x: 295, y: 180,
+          unlocks: ['4G远程方案', 'LoRaWAN方案'],
+          q: '【Boss 第一题】把“温湿度传感器→芯片/模组→无线→云→手机→执行器”6步打包落地：野外单点无Wi-Fi vs 整个农场100个节点，怎么选方案？',
+          options: ['单点无Wi-Fi选 4G远程方案，百点农场选 LoRaWAN方案', '全部用蓝牙 PB 直连手机', '全部用 UWB 基站'],
+          answer: 0,
+          tip: '易混点：4G远程方案适合零散设备直接走蜂窝上云；多节点园区/农场用 LoRaWAN 方案自建网关更省流量与功耗。'
+        },
+        {
+          x: 1330, y: 140,
+          unlocks: ['UWB方案', '定位器方案'],
+          q: '【Boss 终极题】工厂车间人员 10cm 电子围栏 vs 物流资产跨省追踪成品，分别交付哪套方案？',
+          options: ['车间防撞交付 UWB方案，跨省追踪交付 定位器方案', '全部交付 VC 离线语音', '全部交付 Rd-04'],
+          answer: 0,
+          tip: '易混点：安信可不仅做中游模组，也提供成品级方案。室内厘米级基站+标签选 UWB方案；户外广域追踪选定位器方案。'
+        }
+      ],
+      enemies: [
+        { x: 730, need: 'sol4g', scene: 'pump4g', label: '偏远水库4G远程抽水', tip: '野外水库没有宽带和 Wi-Fi，装上【4G远程方案】手机一点就能远程启停水泵！' },
+        { x: 1050, need: 'sollora', scene: 'farm_lora', label: '200亩智慧农场气象采集', tip: '节点 + 网关 + 平台整套打包，用【LoRaWAN方案】轻松管起 200 亩大棚！' },
+        { x: 1480, need: 'soluwb', scene: 'factory_uwb', label: '化工厂区人员安全围栏', tip: '基站 + 标签整套【UWB方案】，人员一靠近高危设备 10cm 级精度立刻告警！' },
+        { x: 1790, need: 'solloc', scene: 'cold_box', label: '跨省冷链箱成品追踪', tip: '开箱即用的【定位器方案】，冷链箱跨省运输全程轨迹实时可查！' }
+      ]
+    }
+  ];
+
+  // 扩展题库池（涵盖：产品选型 + 规格书参数 + 难懂术语，每次进入关卡随机抽题并打乱选项）
+  const WORLD_QUIZ_POOLS = {
+    0: [
+      {
+        id: 'w0_q1', unlocks: ['Ai-WB2系列', 'Ai-M61系列', 'Ai-M62系列'],
+        q: '同样是 Wi-Fi 模组，哪款支持 Thread 且常用于 Matter 跨生态智能家居？',
+        options: ['Ai-M62 系列', 'Ai-WB2 系列', 'SG 系列'],
+        answer: 0,
+        tip: 'Ai-WB2 是 Wi-Fi+BLE 双模；Ai-M61 主打 Wi-Fi 6+BLE+Zigbee；Ai-M62 带 Thread（Matter 核心协议）。'
+      },
+      {
+        id: 'w0_q2', unlocks: ['Ai-M64系列', 'BW系列'],
+        q: '项目需要 37 个 GPIO 口接大量外设；另一个项目要 5GHz 双频抗干扰。分别选谁？',
+        options: ['前者选 Ai-M64，后者选 BW', '前者选 PB，后者选 SG', '两者都选 LoRaWAN'],
+        answer: 0,
+        tip: 'Ai-M64 突出“多达 37 个 GPIO”；BW 系列支持 2.4G/5G 双频 Wi-Fi + BLE 5.4。'
+      },
+      {
+        id: 'w0_q3', unlocks: ['LoRa系列', 'LoRaWAN系列', 'LoRaWAN网关系列'],
+        q: '为什么“买了 LoRa 模组，不一定能直接连上标准 LoRaWAN 平台”？',
+        options: ['LoRa 是底层调制技术，LoRaWAN 才是标准组网协议', '因为 LoRa 只能走 5G 频段', '因为 LoRa 必须配蓝牙网关'],
+        answer: 0,
+        tip: 'LoRa 像“修路技术”，LoRaWAN 才是“交通规则”。标准入网需支持 LoRaWAN 协议并配合网关。'
+      },
+      {
+        id: 'w0_q4', unlocks: ['PB系列', 'TB系列', 'SG系列'],
+        q: '做低功耗蓝牙灯控（BLE），以及穿墙很强的 433MHz 遥控器，应看哪些系列？',
+        options: ['BLE 看 PB / TB 系列，433MHz 看 SG 系列', '全部用 GP 系列', '全部用 Rd-01 系列'],
+        answer: 0,
+        tip: 'PB（PHYPLUS）和 TB（TELINK）都是蓝牙系列；SG（Si4432）是 Sub-GHz 433MHz 射频系列。'
+      },
+      {
+        id: 'w0_q5', unlocks: ['LoRa系列', 'SG系列'],
+        q: '【规格书】A 模组接收灵敏度 -98 dBm，B 模组 -137 dBm，谁能收到更微弱的远距离信号？',
+        options: ['B 模组（-137 dBm，负得越多灵敏度越高）', 'A 模组（-98 dBm，数字更大）', '一样远，只看发射功率'],
+        answer: 0,
+        tip: '接收灵敏度是“能听到的最小信号阈值”，-137 dBm 比 -98 dBm 灵敏得多，通信距离也远得多。'
+      },
+      {
+        id: 'w0_q6', unlocks: ['Ai-WB2系列', 'BW系列'],
+        q: '【规格书】产品外壳是全金属铝壳，选模组天线形态时必须注意什么？',
+        options: ['选 IPEX 座外接天线把天线引到壳外', '直接用 PCB 板载天线密封在里面', '把天线换成普通电阻'],
+        answer: 0,
+        tip: '金属外壳会屏蔽无线电波（法拉第笼效应），PCB 板载天线闷在金属盒里信号会暴跌，需用 IPEX 外接天线。'
+      },
+      {
+        id: 'w0_q7', unlocks: ['Ai-M61系列'],
+        q: '【难懂术语】规格书里常写“支持 AT 指令”和“支持 SDK 二次开发”，区别是？',
+        options: ['AT 是外接单片机发串口命令控制；SDK 是直接在模组内部写代码省掉单片机', 'AT 只能用于蓝牙，SDK 只能用于 Wi-Fi', 'AT 比 SDK 运行速度更快'],
+        answer: 0,
+        tip: '简单联网透传用 AT 固件最快；如果想降低整机 BOM 成本、把逻辑直接跑在模组芯片上，就用 SDK 开发。'
+      },
+      {
+        id: 'w0_q8', unlocks: ['LoRaWAN系列'],
+        q: '【难懂术语】LoRa 里的“扩频因子（SF7 ~ SF12）”调得越大，会发生什么？',
+        options: ['传输距离更远，但发送速度变慢、单次发送更费电', '传输距离变近，但网速飞快', '只影响频率，不影响距离'],
+        answer: 0,
+        tip: 'SF 越大相当于“把每个字拉长了大声喊”，抗干扰和距离暴增，但空中占用时间变长，速率降低。'
+      },
+      {
+        id: 'w0_q9', unlocks: ['LoRaWAN网关系列'],
+        q: '【难懂术语】LoRaWAN 设备的 Class A / B / C 三种工作模式，哪种最省电？',
+        options: ['Class A（仅发完数据后开极短接收窗，其余时间休眠）', 'Class C（24小时一直开着接收）', '三者功耗完全一样'],
+        answer: 0,
+        tip: 'Class A 最省电，适合电池传感器；Class C 随时能接收下行指令但功耗高，适合插电设备（如路灯）。'
+      },
+      {
+        id: 'w0_q10', unlocks: ['Ai-M64系列'],
+        q: '【硬件接口】UART、I2C、SPI 怎么选？以下哪种说法最准确？',
+        options: ['UART 常用于调试/AT通信，I2C 2根线挂多传感器，SPI 速度快常接屏幕', 'I2C 只能接 1 个设备且速度比 SPI 快', 'UART 必须 4 根数据线才能发数据'],
+        answer: 0,
+        tip: 'I2C 只需 SDA/SCL 两根线靠地址区分多个传感器；SPI 速度高适合屏/Flash；UART 则是常见的串口收发。'
+      }
+    ],
+    1: [
+      {
+        id: 'w1_q1', unlocks: ['VC系列'],
+        q: '大棚里没网络，小麦想喊“打开风扇”就立刻响应，还能自己录方言唤醒词，选谁？',
+        options: ['VC 离线语音系列', 'Ai-WB2 系列', 'GP 系列'],
+        answer: 0,
+        tip: 'VC 系列主打本地离线语音识别，无需连云端就能响应，还支持自学习唤醒词。'
+      },
+      {
+        id: 'w1_q2', unlocks: ['Rd-01系列', 'Rd-03系列'],
+        q: '普通红外传感器人坐着不动就误关灯，哪类 24GHz 雷达“连静止呼吸都能感应到”？',
+        options: ['Rd-01 / Rd-03 毫米波雷达', 'SG 433MHz 模组', 'PB 蓝牙模组'],
+        answer: 0,
+        tip: '毫米波雷达通过微动/呼吸多普勒效应判断人体存在，不像普通 PIR 红外那样人静止就误判离开。'
+      },
+      {
+        id: 'w1_q3', unlocks: ['Rd-04系列', 'Rd-6X系列', 'Rd-100系列'],
+        q: '电池门锁需要极低功耗唤醒，而康养病房需要跌倒/呼吸监测，分别对应哪款雷达？',
+        options: ['门锁选 Rd-04 (10G)，康养选 Rd-6X (60G) / Rd-100', '门锁选 BU，康养选 GP', '全部用 VC 系列'],
+        answer: 0,
+        tip: '10GHz（Rd-04）极低功耗适合电池门锁；24GHz（Rd-01/03）主打存在感应；60GHz（Rd-6X）精度更高适合姿态检测。'
+      },
+      {
+        id: 'w1_q4', unlocks: ['Rd-6X系列'],
+        q: '【规格书】雷达频率从 10GHz → 24GHz → 60GHz 升高时，物理特性有什么变化？',
+        options: ['波长变短、空间分辨率变高、天线体积更小', '波长变长、分辨率变差、天线变得巨大', '频率只影响颜色不影响精度'],
+        answer: 0,
+        tip: '频率越高波长越短，对细微动作（如胸腔呼吸、手势）的分辨能力越强，模组也可以做得更小巧。'
+      },
+      {
+        id: 'w1_q5', unlocks: ['Rd-04系列'],
+        q: '【规格书】电池供电门锁选型看规格书功耗表时，最关键应该盯住哪个指标？',
+        options: ['深度休眠电流（μA 级）与平均功耗', '只看芯片最高主频 MHz', '只看工作温度上限'],
+        answer: 0,
+        tip: '电池设备 99% 的时间都在休眠，休眠电流是 10μA 还是 500μA，直接决定电池能用 1 年还是 1 个月。'
+      },
+      {
+        id: 'w1_q6', unlocks: ['Rd-01系列', 'Rd-100系列'],
+        q: '【难懂术语】毫米波雷达规格书里常提到的“多普勒效应”是用来测什么的？',
+        options: ['通过反射波频率变化来感知目标移动速度或呼吸微动', '用来给设备无线充电', '用来连接 Wi-Fi 路由器'],
+        answer: 0,
+        tip: '物体靠近或远离（包括呼吸引起的胸口微小起伏）会让反射回来的雷达波频率发生微小偏移，雷达据此“看”到人。'
+      },
+      {
+        id: 'w1_q7', unlocks: ['VC系列'],
+        q: '【难懂术语】语音模组里“唤醒词”和“命令词”为什么要分开？',
+        options: ['平时只监听唤醒词更省电防误触，唤醒后再识别具体命令词', '因为芯片一次只能记住一个字', '命令词必须连 4G 才能听懂'],
+        answer: 0,
+        tip: '如果随时匹配几十条命令词，日常聊天极易误触发；先说“你好小安”唤醒，再说指令，准确率和体验更好。'
+      }
+    ],
+    2: [
+      {
+        id: 'w2_q1', unlocks: ['BU系列'],
+        q: '地下仓库叉车防撞需要室内 10cm 高精度定位，为什么不用 GPS 而选 BU 系列？',
+        options: ['室内收不到卫星信号，且 UWB（BU系列）可达约 10cm 精度', '因为 GPS 只能用在手机上', '因为 UWB 可以直接连 4G 基站'],
+        answer: 0,
+        tip: 'GPS 依赖室外卫星信号且精度在米级；室内厘米级（~10cm）高精度定位需要 UWB（BU 系列）。'
+      },
+      {
+        id: 'w2_q2', unlocks: ['GP系列'],
+        q: '户外物流车队、共享单车需要在广域室外追踪位置，应该配备哪款定位模组？',
+        options: ['GP 系列（GNSS/GPS）', 'BU 系列（UWB）', 'Rd-03 系列'],
+        answer: 0,
+        tip: '广域户外追踪靠 GNSS 卫星定位（GP 系列）；UWB 只适合局部布设基站的室内/园区空间。'
+      },
+      {
+        id: 'w2_q3', unlocks: ['BU系列'],
+        q: '【难懂术语】UWB 为什么比蓝牙 RSSI 定位精准那么多（10cm vs 3~5米）？',
+        options: ['UWB 靠纳秒级飞行时间（TOF）测距，不易受遮挡信号强弱波动影响', '因为 UWB 发射功率比基站还大', '因为 UWB 靠摄像头拍照定位'],
+        answer: 0,
+        tip: 'RSSI 靠“猜信号强弱”算距离，走过一个人信号就变弱；UWB 靠“光速×飞行时间（TOF）”算距离，非常稳。'
+      },
+      {
+        id: 'w2_q4', unlocks: ['GP系列'],
+        q: '【规格书】GPS 模组规格书里的“TTFF（首次定位时间）”冷启动和热启动差在哪？',
+        options: ['冷启动无星历缓存需30秒左右，热启动已有星历仅需1~2秒', '冷启动是指冬天，热启动是指夏天', '热启动会消耗 10 倍电量'],
+        answer: 0,
+        tip: '设备刚出厂或断电很久没有卫星星历（位置表）叫冷启动；刚关机不久星历还在叫热启动，定位极快。'
+      },
+      {
+        id: 'w2_q5', unlocks: ['BU系列'],
+        q: '【难懂术语】UWB 定位系统里的“基站（Anchor）”和“标签（Tag）”怎么区分？',
+        options: ['基站固定在墙上已知坐标，标签戴在人或物资上移动', '标签固定在墙上，基站拿在手里', '两者都要插 SIM 卡'],
+        answer: 0,
+        tip: '就像室内自己搭的“小卫星”：墙角装 3~4 个基站（Anchor），人员或叉车戴标签（Tag）即可算出坐标。'
+      },
+      {
+        id: 'w2_q6', unlocks: ['GP系列', 'BU系列'],
+        q: '【硬件设计】规格书常强调“天线净空区（Keep-out Area）”，意思是？',
+        options: ['PCB 天线下方和周围禁止铺铜、走线或放金属器件', '天线旁边必须放一块大铁片聚拢信号', '天线只能焊在电路板背面'],
+        answer: 0,
+        tip: '天线下方如果铺铜或有金属电池遮挡，会严重吸收射频能量，导致定位漂移或通信距离骤降。'
+      }
+    ],
+    3: [
+      {
+        id: 'w3_q1', unlocks: ['Ai-BV01系列', 'Ai-WV01系列'],
+        q: '想让设备具备“看懂图像”的 AI 视觉能力，或融合“视觉+语音”交互，选哪两款？',
+        options: ['纯视觉看 Ai-BV01，音视频交互看 Ai-WV01', '全部用 PB 蓝牙系列', '全部用 SG 433MHz'],
+        answer: 0,
+        tip: 'Ai-BV01 侧重 AI 视觉；Ai-WV01 侧重 AI 音视频多模态交互。'
+      },
+      {
+        id: 'w3_q2', unlocks: ['AiPi-PalChat系列', '九章验证板'],
+        q: '想做和大模型聊天的桌面语音玩具，或验证 MCP 端云 AI 能力，对应哪两款？',
+        options: ['语音伙伴选 AiPi-PalChat，MCP 验证选九章验证板', '选 Rd-01 和 Rd-04', '选 LoRa 网关'],
+        answer: 0,
+        tip: 'AiPi-PalChat 主打大模型语音对话套件；九章验证板专为 AI/MCP 原型验证设计。'
+      },
+      {
+        id: 'w3_q3', unlocks: ['Ai-BV01系列', 'AiPi-PalChat系列'],
+        q: '【难懂术语】AI 硬件为什么常把“唤醒/人脸检测”放端侧，把“复杂问答”放云端？',
+        options: ['端侧响应快且省流量，云端大模型知识库大且算力强', '因为端侧芯片不能处理声音', '因为云端不能处理文字'],
+        answer: 0,
+        tip: '端云协同是主流架构：端侧做低延迟触发与隐私过滤，云端负责复杂理解与生成。'
+      },
+      {
+        id: 'w3_q4', unlocks: ['九章验证板'],
+        q: '【难懂术语】“MCP（Model Context Protocol）”在 AI 硬件里起什么作用？',
+        options: ['让大模型用统一标准去调用外部工具、传感器或控制硬件动作', '一种蓝牙音频压缩格式', '一种锂电池快充协议'],
+        answer: 0,
+        tip: 'MCP 就像 AI 世界的“USB-C 接口”，让大模型能标准化地读取硬件状态或下发控制指令。'
+      },
+      {
+        id: 'w3_q5', unlocks: ['Ai-WV01系列'],
+        q: '【难懂术语】AI 音视频模组里的“OTA 升级”是什么意思？',
+        options: ['不拆机不插线，直接通过无线网络远程更新设备固件', '一种高清视频分辨率标准', '设备过热自动关机保护'],
+        answer: 0,
+        tip: 'Over-The-Air（空中下载技术）：产品卖给用户后，还能远程推送新功能或修复 Bug。'
+      },
+      {
+        id: 'w3_q6', unlocks: ['AiPi-PalChat系列'],
+        q: '【规格书】选型 AI 语音/图像模组时，为什么特别看重“PSRAM”和“Flash”大小？',
+        options: ['图像帧缓冲、音频缓存和 OTA 双备份都需要较大内存与存储空间', 'PSRAM 决定 Wi-Fi 发射功率', 'Flash 越大蓝牙距离越远'],
+        answer: 0,
+        tip: 'AI 应用要缓存图片/音频流，且 OTA 安全升级常需双分区，Flash 和 PSRAM 太小会直接跑不起来。'
+      }
+    ],
+    4: [
+      {
+        id: 'w4_q1', unlocks: ['4G远程方案', 'LoRaWAN方案'],
+        q: '野外单点无 Wi-Fi 泵站 vs 200 亩大棚 100 个采集节点，分别选什么成品方案？',
+        options: ['单点无Wi-Fi选 4G远程方案，百点农场选 LoRaWAN方案', '全部用蓝牙 PB 直连手机', '全部用 UWB 基站'],
+        answer: 0,
+        tip: '4G远程方案适合零散设备直接走蜂窝上云；多节点园区/农场用 LoRaWAN 方案自建网关更省流量与功耗。'
+      },
+      {
+        id: 'w4_q2', unlocks: ['UWB方案', '定位器方案'],
+        q: '工厂车间人员 10cm 电子围栏 vs 物流资产跨省追踪成品，分别交付哪套方案？',
+        options: ['车间防撞交付 UWB方案，跨省追踪交付 定位器方案', '全部交付 VC 离线语音', '全部交付 Rd-04'],
+        answer: 0,
+        tip: '室内厘米级基站+标签选 UWB方案；户外广域跨省追踪选定位器方案。'
+      },
+      {
+        id: 'w4_q3', unlocks: ['4G远程方案'],
+        q: '【难懂术语】物联网最常用的“MQTT”协议和“心跳包”是干嘛的？',
+        options: ['MQTT 轻量省流量适合弱网，心跳包定期报平安防止连接被运营商断开', 'MQTT 是用来传输 4K 视频的', '心跳包只用在医疗心率手环上'],
+        answer: 0,
+        tip: '蜂窝/Wi-Fi 长连接如果不说话会被网关踢下线，设备隔几十秒发个极小的“心跳包”告诉服务器“我还在线”。'
+      },
+      {
+        id: 'w4_q4', unlocks: ['4G远程方案', '定位器方案'],
+        q: '【选型常识】4G Cat.1 和 NB-IoT 都是蜂窝物联网，怎么选？',
+        options: ['Cat.1 速率高可实时控制/语音；NB-IoT 极省电深度覆盖但只适合小包慢传', 'NB-IoT 可以流畅看直播', 'Cat.1 不能插物联网卡'],
+        answer: 0,
+        tip: '共享单车、扫码支付、实时定位追踪多用 Cat.1；地下室水表、烟感几个月才报一次数据多用 NB-IoT。'
+      },
+      {
+        id: 'w4_q5', unlocks: ['LoRaWAN方案'],
+        q: '【难懂术语】方案文档里常说的“透传模式（Transparent Mode）”是什么意思？',
+        options: ['模组不改写内容，串口收到什么数据就原封不动发给云端/对方', '把透明外壳做成防水的', '把加密数据全部公开成明文'],
+        answer: 0,
+        tip: '透传模式下模组就像一根“无形的网线”，开发者不用关心复杂的协议封装，收发最省心。'
+      },
+      {
+        id: 'w4_q6', unlocks: ['UWB方案', '定位器方案'],
+        q: '【商业术语】硬件老板常问的“BOM 成本”指的是什么？',
+        options: ['产品所有元器件、模组、外壳等物料清单的总采购成本', '产品广告投放预算', '云服务器的月租费'],
+        answer: 0,
+        tip: 'Bill of Materials（物料清单）。高集成度模组或成品方案能帮客户减少外围器件，从而压低 BOM 成本。'
+      }
+    ]
+  };
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function prepareShuffledQuestion(qItem) {
+    const tagged = qItem.options.map((text, idx) => ({ text, isCorrect: idx === qItem.answer }));
+    const mixed = shuffleArray(tagged);
+    return {
+      ...qItem,
+      options: mixed.map(m => m.text),
+      answer: mixed.findIndex(m => m.isCorrect)
+    };
+  }
+
+  function pickWorldQuestions(worldId, slots, answeredIds) {
+    const pool = WORLD_QUIZ_POOLS[worldId] || [];
+    const unseen = shuffleArray(pool.filter(q => !answeredIds.includes(q.id)));
+    const seen = shuffleArray(pool.filter(q => answeredIds.includes(q.id)));
+    const ordered = [...unseen, ...seen];
+    return slots.map((slot, i) => {
+      const picked = ordered[i % ordered.length];
+      return {
+        ...prepareShuffledQuestion(picked),
+        x: slot.x,
+        y: slot.y,
+        w: 32,
+        h: 32,
+        hit: false,
+        bumpY: 0
+      };
+    });
+  }
+
+  const TOTAL_POOL_COUNT = Object.values(WORLD_QUIZ_POOLS).reduce((s, list) => s + list.length, 0);
+
+  // 8-bit Web Audio 音效合成器
+  let audioCtx = null;
+  function playSfx(type, muted) {
+    if (muted) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const tone = (freq, dur, wave = 'square', delay = 0, vol = 0.08) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + delay);
+        gain.gain.setValueAtTime(vol, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur);
+      };
+      if (type === 'jump') { tone(260, 0.06); tone(420, 0.09, 'square', 0.05); }
+      else if (type === 'coin') { tone(988, 0.06); tone(1319, 0.16, 'square', 0.06); }
+      else if (type === 'bump') { tone(160, 0.08, 'triangle'); }
+      else if (type === 'stomp') { tone(320, 0.05); tone(520, 0.09, 'square', 0.04); }
+      else if (type === 'hurt') { tone(220, 0.1, 'sawtooth'); tone(140, 0.16, 'sawtooth', 0.09); }
+      else if (type === 'powerup') { tone(523, 0.07); tone(659, 0.07, 'square', 0.07); tone(784, 0.07, 'square', 0.14); tone(1046, 0.18, 'square', 0.21); }
+      else if (type === 'win') { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, i === 5 ? 0.28 : 0.09, 'square', i * 0.09)); }
+    } catch { /* ignore audio errors */ }
+  }
+
+  function loadProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return {
+        coins: Number(raw.coins) || 0,
+        unlocked: Array.isArray(raw.unlocked) ? raw.unlocked : [],
+        answeredIds: Array.isArray(raw.answeredIds) ? raw.answeredIds : [],
+        stars: raw.stars && typeof raw.stars === 'object' ? raw.stars : {},
+        muted: Boolean(raw.muted),
+        theme: raw.theme === 'chibi' ? 'chibi' : 'pixel'
+      };
+    } catch {
+      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel' };
+    }
+  }
+
+  function saveProgress(p) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch { /* ignore */ }
+  }
+
+  // 构建对外 HTML
+  window.marioGameHTML = function () {
+    return `
+      <section class="mario-shell" id="mario-root">
+        <div class="mario-top-bar">
+          <div class="mario-hud">
+            <span class="mario-hud-item">🌱 主角：小麦</span>
+            <span class="mario-hud-item">❤️ <span class="mario-hearts" id="mario-hearts">♥♥♥</span></span>
+            <span class="mario-hud-item mario-coin-badge">🪙 金币：<strong id="mario-coins">0</strong></span>
+            <span class="mario-hud-item">📘 图鉴：<strong id="mario-atlas-count">0</strong> / ${PRODUCT_CATALOG.length}</span>
+            <span class="mario-hud-item">❓ 题库：<strong id="mario-quiz-count">0</strong> / ${TOTAL_POOL_COUNT}</span>
+          </div>
+          <div class="mario-actions">
+            <button type="button" class="px-btn" id="mario-theme-btn">🎨 画风：像素风</button>
+            <button type="button" class="px-btn secondary" id="mario-mute-btn">🔊 音效开</button>
+            <button type="button" class="px-btn secondary" id="mario-restart-btn">↻ 重玩本关</button>
+            <button type="button" class="px-btn secondary" id="mario-reset-all-btn">重置进度</button>
+          </div>
+        </div>
+
+        <div class="mario-worlds" id="mario-worlds"></div>
+
+        <div class="mario-stage-wrap">
+          <canvas id="mario-canvas" width="${CANVAS_W}" height="${CANVAS_H}"></canvas>
+          <div class="mario-overlay" id="mario-overlay" hidden>
+            <div class="mario-modal" id="mario-modal"></div>
+          </div>
+        </div>
+
+        <div class="mario-controls-bar">
+          <div class="skill-bar" id="mario-skill-bar"></div>
+          <div class="touch-pad">
+            <button type="button" class="pad-btn" id="pad-left">◀ 左</button>
+            <button type="button" class="pad-btn" id="pad-right">右 ▶</button>
+            <button type="button" class="pad-btn jump" id="pad-jump">跳跃 (Space)</button>
+          </div>
+        </div>
+
+        <div class="mario-hint-strip" id="mario-hint">
+          <span>💡 操作：方向键 / WASD 移动，Space 跳跃，数字键 1-4 切换模组技能踩扁对应场景小怪，顶「?」砖块答题解锁产品图鉴！</span>
+        </div>
+
+        <section class="mario-atlas">
+          <div class="mario-atlas-head">
+            <h2>📘 安信可产品图鉴（闯关解锁 · 点击直达官方文档）</h2>
+            <span id="mario-atlas-summary" style="font-size:12px;color:#475569;font-weight:700;"></span>
+          </div>
+          <div class="mario-atlas-grid" id="mario-atlas-grid"></div>
+        </section>
+      </section>
+    `;
+  };
+
+  let activeCleanup = null;
+
+  window.initMarioGame = function (workbenchState) {
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    const canvas = document.getElementById('mario-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const progress = loadProgress();
+    const productLinks = new Map(((workbenchState && workbenchState.products) || []).map(p => [p.name, p.url]));
+
+    let worldIdx = 0;
+    let rafId = 0;
+    let paused = false;
+    let hearts = 3;
+    let invulnTimer = 0;
+    let equippedSkillIdx = 0;
+    let cameraX = 0;
+    let frame = 0;
+    let level = null;
+    let player = null;
+    const keys = { left: false, right: false, jump: false };
+    let jumpQueued = false;
+
+    const $ = id => document.getElementById(id);
+
+    function setHint(text) {
+      const el = $('mario-hint');
+      if (el) el.innerHTML = `<span>${text}</span>`;
+    }
+
+    function updateHud() {
+      const heartsEl = $('mario-hearts');
+      if (heartsEl) heartsEl.textContent = '♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(Math.max(0, 3 - hearts));
+      const coinsEl = $('mario-coins');
+      if (coinsEl) coinsEl.textContent = String(progress.coins);
+      const countEl = $('mario-atlas-count');
+      if (countEl) countEl.textContent = String(progress.unlocked.length);
+      const quizEl = $('mario-quiz-count');
+      if (quizEl) quizEl.textContent = String(progress.answeredIds.length);
+      const muteBtn = $('mario-mute-btn');
+      if (muteBtn) muteBtn.textContent = progress.muted ? '🔇 已静音' : '🔊 音效开';
+      const themeBtn = $('mario-theme-btn');
+      if (themeBtn) themeBtn.textContent = progress.theme === 'chibi' ? '✨ 画风：Q版扁平' : '🎨 画风：像素风';
+      const root = $('mario-root');
+      if (root) root.classList.toggle('theme-chibi', progress.theme === 'chibi');
+      ctx.imageSmoothingEnabled = progress.theme === 'chibi';
+    }
+
+    function renderWorlds() {
+      const wrap = $('mario-worlds');
+      if (!wrap) return;
+      wrap.innerHTML = WORLDS.map((w, idx) => {
+        const star = progress.stars[w.id] || 0;
+        const starText = star ? '★'.repeat(star) + '☆'.repeat(3 - star) : '未通关';
+        return `
+          <button type="button" class="world-card ${idx === worldIdx ? 'selected' : ''}" data-world="${idx}">
+            <span class="world-card-title">${w.name}</span>
+            <span class="world-card-sub">${w.subtitle}</span>
+            <span class="world-card-meta"><span>${starText}</span><span>进入 →</span></span>
+          </button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('[data-world]').forEach(btn => {
+        btn.onclick = () => {
+          worldIdx = Number(btn.dataset.world);
+          startWorld(worldIdx);
+        };
+      });
+    }
+
+    function renderSkills() {
+      const bar = $('mario-skill-bar');
+      if (!bar) return;
+      const w = WORLDS[worldIdx];
+      bar.innerHTML = `<span class="skill-bar-label">🔧 装备模组：</span>` + w.skills.map((s, i) => `
+        <button type="button" class="skill-chip ${i === equippedSkillIdx ? 'equipped' : ''}" data-skill-idx="${i}" title="${s.hint}">
+          <span class="skill-key">${i + 1}</span>
+          <span>${s.label}</span>
+        </button>
+      `).join('');
+      bar.querySelectorAll('[data-skill-idx]').forEach(btn => {
+        btn.onclick = () => {
+          equippedSkillIdx = Number(btn.dataset.skillIdx);
+          renderSkills();
+        };
+      });
+    }
+
+    function renderAtlas() {
+      const grid = $('mario-atlas-grid');
+      const sum = $('mario-atlas-summary');
+      if (!grid) return;
+      if (sum) sum.textContent = `已解锁 ${progress.unlocked.length} / ${PRODUCT_CATALOG.length} 款产品`;
+      grid.innerHTML = PRODUCT_CATALOG.map(item => {
+        const unlocked = progress.unlocked.includes(item.id);
+        const url = productLinks.get(item.id) || '';
+        return `
+          <article class="atlas-card ${unlocked ? 'unlocked' : ''}">
+            <div class="atlas-card-top">
+              <span>${unlocked ? '✅' : '🔒'} ${item.id}</span>
+              <span class="atlas-tag">${item.cat}</span>
+            </div>
+            <p class="atlas-desc">${unlocked ? item.desc : '在对应世界顶「?」砖块答题或通关即可解锁说明。'}</p>
+            ${unlocked && url ? `<a class="atlas-link" href="${url}" target="_blank" rel="noopener noreferrer">官方文档 ↗</a>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function unlockProducts(names) {
+      let added = false;
+      (names || []).forEach(n => {
+        if (!progress.unlocked.includes(n)) {
+          progress.unlocked.push(n);
+          added = true;
+        }
+      });
+      if (added) {
+        saveProgress(progress);
+        updateHud();
+        renderAtlas();
+      }
+    }
+
+    function startWorld(idx) {
+      const w = WORLDS[idx];
+      hearts = 3;
+      invulnTimer = 0;
+      equippedSkillIdx = 0;
+      cameraX = 0;
+      paused = false;
+      const overlay = $('mario-overlay');
+      if (overlay) overlay.hidden = true;
+
+      player = { x: 60, y: GROUND_Y - 36, w: 28, h: 36, vx: 0, vy: 0, onGround: true, facing: 1 };
+
+      // 生成金币
+      const coins = [];
+      for (let cx = 180; cx < w.length - 180; cx += 130) {
+        coins.push({ x: cx, y: GROUND_Y - 34 - ((cx / 130) % 2) * 48, collected: false });
+      }
+
+      level = {
+        world: w,
+        platforms: w.platforms.map(p => ({ ...p })),
+        pipes: w.pipes.map(p => ({ ...p })),
+        questions: pickWorldQuestions(w.id, w.questions, progress.answeredIds),
+        enemies: w.enemies.map(e => ({ ...e, startX: e.x, y: GROUND_Y - 30, w: 30, h: 30, dir: -1, dead: false, warnText: '', warnTimer: 0 })),
+        coins,
+        popups: [],
+        flagX: w.length - 110
+      };
+
+      renderWorlds();
+      renderSkills();
+      updateHud();
+      renderAtlas();
+      setHint(`🚩 已进入 <strong>${w.name}</strong>：顶开「?」砖块答题，切换数字键 1-${w.skills.length} 装备对应模组踩扁场景小怪！`);
+    }
+
+    function showQuizModal(qBlock) {
+      paused = true;
+      const overlay = $('mario-overlay');
+      const modal = $('mario-modal');
+      if (!overlay || !modal) return;
+
+      const wrongSet = new Set();
+      function paintModal(feedbackHTML = '') {
+        modal.innerHTML = `
+          <span class="mario-modal-kicker">? 知识砖块 · 答对解锁：${qBlock.unlocks.join(' / ')}</span>
+          <h3>${qBlock.q}</h3>
+          <div class="mario-quiz-options">
+            ${qBlock.options.map((opt, i) => `
+              <button type="button" class="mario-quiz-opt ${wrongSet.has(i) ? 'wrong' : ''}" data-opt="${i}" ${wrongSet.has(i) ? 'disabled' : ''}>
+                ${String.fromCharCode(65 + i)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+          ${feedbackHTML}
+        `;
+        modal.querySelectorAll('[data-opt]').forEach(btn => {
+          btn.onclick = () => {
+            const pick = Number(btn.dataset.opt);
+            if (pick === qBlock.answer) {
+              playSfx('powerup', progress.muted);
+              qBlock.hit = true;
+              progress.coins += 20;
+              if (qBlock.id && !progress.answeredIds.includes(qBlock.id)) {
+                progress.answeredIds.push(qBlock.id);
+              }
+              saveProgress(progress);
+              updateHud();
+              unlockProducts(qBlock.unlocks);
+              level.popups.push({ x: qBlock.x, y: qBlock.y - 12, text: '+20 🪙 解锁图鉴!', life: 55 });
+              modal.innerHTML = `
+                <span class="mario-modal-kicker">🎉 回答正确！</span>
+                <h3>${qBlock.options[qBlock.answer]}</h3>
+                <div class="mario-feedback success">
+                  <strong>知识点解析：</strong>${qBlock.tip}<br>
+                  <strong>已解锁图鉴：</strong>${qBlock.unlocks.join('、')}
+                </div>
+                <div class="mario-modal-footer">
+                  <button type="button" class="px-btn" id="mario-continue-btn">继续冒险 ▶</button>
+                </div>
+              `;
+              $('mario-continue-btn').onclick = () => {
+                overlay.hidden = true;
+                paused = false;
+              };
+            } else {
+              playSfx('hurt', progress.muted);
+              wrongSet.add(pick);
+              hearts = Math.max(0, hearts - 1);
+              updateHud();
+              const reviveNote = hearts === 0
+                ? '（生命耗尽，已为你原地恢复 3 颗心继续挑战！）'
+                : '（扣 1 颗心，请看完解析后重选正确答案）';
+              if (hearts === 0) { hearts = 3; updateHud(); }
+              paintModal(`
+                <div class="mario-feedback error">
+                  <strong>再想想 ${reviveNote}</strong><br>${qBlock.tip}
+                </div>
+              `);
+            }
+          };
+        });
+      }
+      paintModal();
+      overlay.hidden = false;
+    }
+
+    function showWinModal() {
+      paused = true;
+      playSfx('win', progress.muted);
+      const w = level.world;
+      const worldProducts = PRODUCT_CATALOG.filter(p => p.world === w.id).map(p => p.id);
+      unlockProducts(worldProducts);
+
+      const star = hearts >= 3 ? 3 : hearts === 2 ? 2 : 1;
+      progress.stars[w.id] = Math.max(progress.stars[w.id] || 0, star);
+      progress.coins += 50;
+      saveProgress(progress);
+      updateHud();
+      renderWorlds();
+
+      const overlay = $('mario-overlay');
+      const modal = $('mario-modal');
+      if (!overlay || !modal) return;
+      const hasNext = worldIdx < WORLDS.length - 1;
+      modal.innerHTML = `
+        <span class="mario-modal-kicker">🏁 通关！${'★'.repeat(star)}${'☆'.repeat(3 - star)}</span>
+        <h3>恭喜通过 ${w.name}！</h3>
+        <div class="mario-feedback success">
+          本关奖励 <strong>+50 金币</strong>，并已解锁本世界全部产品图鉴：<br>
+          <strong>${worldProducts.join(' · ')}</strong>
+        </div>
+        <div class="mario-modal-footer">
+          <button type="button" class="px-btn secondary" id="mario-win-replay">重玩本关</button>
+          ${hasNext ? `<button type="button" class="px-btn" id="mario-win-next">进入下一关 →</button>` : `<button type="button" class="px-btn" id="mario-win-close">查看全部图鉴 ✓</button>`}
+        </div>
+      `;
+      overlay.hidden = false;
+      $('mario-win-replay').onclick = () => startWorld(worldIdx);
+      if (hasNext) {
+        $('mario-win-next').onclick = () => { worldIdx += 1; startWorld(worldIdx); };
+      } else {
+        $('mario-win-close').onclick = () => { overlay.hidden = true; paused = false; };
+      }
+    }
+
+    function aabb(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function update() {
+      if (paused || !level || !player) return;
+      frame += 1;
+      if (invulnTimer > 0) invulnTimer -= 1;
+
+      // 水平移动
+      player.vx = 0;
+      if (keys.left) { player.vx = -MOVE_SPEED; player.facing = -1; }
+      if (keys.right) { player.vx = MOVE_SPEED; player.facing = 1; }
+      player.x = Math.max(0, Math.min(level.world.length - player.w, player.x + player.vx));
+
+      // 管道水平阻挡
+      for (const pipe of level.pipes) {
+        if (aabb(player, pipe)) {
+          if (player.vx > 0) player.x = pipe.x - player.w;
+          else if (player.vx < 0) player.x = pipe.x + pipe.w;
+        }
+      }
+
+      // 跳跃
+      if (jumpQueued && player.onGround) {
+        player.vy = JUMP_VEL;
+        player.onGround = false;
+        playSfx('jump', progress.muted);
+      }
+      jumpQueued = false;
+
+      // 垂直物理
+      player.vy += GRAVITY;
+      const falling = player.vy > 0;
+      const prevY = player.y;
+      player.y += player.vy;
+      player.onGround = false;
+
+      if (player.y + player.h >= GROUND_Y) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.onGround = true;
+      }
+
+      // 平台 & 管道站立
+      const solids = [...level.platforms, ...level.pipes];
+      for (const s of solids) {
+        if (player.vy >= 0 && prevY + player.h <= s.y + 8 && aabb(player, s)) {
+          player.y = s.y - player.h;
+          player.vy = 0;
+          player.onGround = true;
+        }
+      }
+
+      // 顶 '?' 砖块
+      for (const q of level.questions) {
+        if (q.bumpY < 0) q.bumpY += 1.5;
+        if (aabb(player, q)) {
+          if (player.vy < 0 && prevY >= q.y + q.h - 10) {
+            player.y = q.y + q.h;
+            player.vy = 1.5;
+            q.bumpY = -8;
+            playSfx('bump', progress.muted);
+            if (!q.hit) {
+              showQuizModal(q);
+              return;
+            }
+          } else if (player.vy >= 0 && prevY + player.h <= q.y + 8) {
+            player.y = q.y - player.h;
+            player.vy = 0;
+            player.onGround = true;
+          }
+        }
+      }
+
+      // 吃金币
+      for (const c of level.coins) {
+        if (!c.collected && aabb(player, { x: c.x, y: c.y, w: 18, h: 18 })) {
+          c.collected = true;
+          progress.coins += 1;
+          saveProgress(progress);
+          updateHud();
+          playSfx('coin', progress.muted);
+          level.popups.push({ x: c.x, y: c.y - 8, text: '+1', life: 28 });
+        }
+      }
+
+      // 场景小怪逻辑
+      const activeSkill = level.world.skills[equippedSkillIdx];
+      for (const e of level.enemies) {
+        if (e.dead) continue;
+        if (e.warnTimer > 0) e.warnTimer -= 1;
+        e.x += e.dir * 1.1;
+        if (e.x < e.startX - 55 || e.x > e.startX + 55) e.dir *= -1;
+
+        const needSkill = level.world.skills.find(s => s.id === e.need);
+        const needLabel = needSkill ? needSkill.label : e.need;
+        const distX = Math.abs((player.x + player.w / 2) - (e.x + e.w / 2));
+        const distY = Math.abs((player.y + player.h / 2) - (e.y + e.h / 2));
+
+        // 提前预警：在还没撞到前（约 150px 距离内）就先喊话提示能不能踩
+        if (distX < 155 && distY < 130) {
+          if (activeSkill && activeSkill.id === e.need) {
+            e.warnText = `✅ 对了(${activeSkill.label})！跳起来踩我！`;
+            e.warnTimer = 15;
+          } else {
+            e.warnText = `📢 别过来！不是${activeSkill ? activeSkill.label : '这个'}，我要找【${needLabel}】`;
+            e.warnTimer = 15;
+          }
+        }
+
+        if (aabb(player, e)) {
+          const isStomp = falling && prevY + player.h <= e.y + e.h * 0.85;
+          if (isStomp && activeSkill && activeSkill.id === e.need) {
+            e.dead = true;
+            player.vy = -8.5;
+            progress.coins += 10;
+            saveProgress(progress);
+            updateHud();
+            playSfx('stomp', progress.muted);
+            level.popups.push({ x: e.x, y: e.y - 10, text: '选型正确 +10!', life: 45 });
+            setHint(`✅ 选型命中！${e.tip}`);
+          } else {
+            if (activeSkill && activeSkill.id === e.need) {
+              e.warnText = '✅ 模组对了！跳起来踩我头顶！';
+              e.warnTimer = 90;
+            } else {
+              e.warnText = `⚠️ 不是${activeSkill ? activeSkill.label : '这个'}！我要找【${needLabel}】`;
+              e.warnTimer = 120;
+            }
+            if (invulnTimer === 0) {
+              playSfx('hurt', progress.muted);
+              invulnTimer = 65;
+              player.vy = -6;
+              hearts = Math.max(0, hearts - 1);
+              if (hearts === 0) hearts = 3;
+              updateHud();
+              if (activeSkill && activeSkill.id === e.need) {
+                setHint(`💡 模组选对了（${activeSkill.label}），跳起来从它头顶踩下去就能激活场景！`);
+              } else {
+                setHint(`⚠️ ${e.label} 警告：“不是 ${activeSkill ? activeSkill.label : '这个'}，我要找【${needLabel}】！” — ${e.tip}`);
+              }
+            }
+          }
+        }
+      }
+
+      // 弹出文字寿命
+      level.popups = level.popups.filter(p => { p.y -= 0.7; p.life -= 1; return p.life > 0; });
+
+      // 到达终点旗杆：必须完成本关所有 '?' 砖块答题才能通关
+      if (player.x + player.w >= level.flagX) {
+        const unhitCount = level.questions.filter(q => !q.hit).length;
+        if (unhitCount > 0) {
+          player.x = level.flagX - player.w - 4;
+          playSfx('bump', progress.muted);
+          setHint(`🔒 还有 <strong>${unhitCount}</strong> 个「?」知识砖块未完成！请先回头顶开并答对所有问题再来升旗通关。`);
+          if (!level.popups.some(p => p.text.includes('未答题'))) {
+            level.popups.push({ x: level.flagX - 40, y: GROUND_Y - 120, text: `🔒 还有 ${unhitCount} 题未答!`, life: 55 });
+          }
+        } else {
+          showWinModal();
+          return;
+        }
+      }
+
+      // 摄像机跟随
+      const targetCam = player.x - CANVAS_W * 0.35;
+      cameraX = Math.max(0, Math.min(level.world.length - CANVAS_W, targetCam));
+    }
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawPixelPlayer(p) {
+      if (invulnTimer > 0 && Math.floor(invulnTimer / 5) % 2 === 0) return;
+      const sx = Math.round(p.x - cameraX);
+      const sy = Math.round(p.y);
+      const isChibi = progress.theme === 'chibi';
+
+      if (isChibi) {
+        ctx.save();
+        if (p.facing < 0) {
+          ctx.translate(sx + p.w / 2, 0);
+          ctx.scale(-1, 1);
+          ctx.translate(-(sx + p.w / 2), 0);
+        }
+        const stride = p.vx !== 0 && p.onGround ? Math.sin(frame * 0.35) * 3 : 0;
+        // 鞋子
+        ctx.fillStyle = '#92400e';
+        roundRect(sx + 4 + stride, sy + 29, 9, 7, 3); ctx.fill();
+        roundRect(sx + 15 - stride, sy + 29, 9, 7, 3); ctx.fill();
+        // Q版小身子（背带裤）
+        ctx.fillStyle = '#2563eb';
+        roundRect(sx + 6, sy + 19, 16, 12, 6); ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(sx + 10, sy + 23, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx + 18, sy + 23, 1.8, 0, Math.PI * 2); ctx.fill();
+        // 大头萌系脸部
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(sx + 14, sy + 12, 11, 0, Math.PI * 2); ctx.fill();
+        // 腮红 & 眼睛
+        ctx.fillStyle = '#fca5a5';
+        ctx.beginPath(); ctx.arc(sx + 18, sy + 15, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(sx + 19, sy + 11, 2, 0, Math.PI * 2); ctx.fill();
+        // 圆润小红帽
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(sx + 14, sy + 8, 11, Math.PI, 0); ctx.fill();
+        roundRect(sx + 2, sy + 6, 26, 4, 2); ctx.fill();
+        ctx.restore();
+
+        const sk = level.world.skills[equippedSkillIdx];
+        if (sk) {
+          ctx.fillStyle = 'rgba(15,23,42,0.82)';
+          roundRect(sx - 14, sy - 21, 56, 16, 8); ctx.fill();
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sk.label, sx + 14, sy - 9);
+        }
+        return;
+      }
+
+      ctx.save();
+      if (p.facing < 0) {
+        ctx.translate(sx + p.w / 2, 0);
+        ctx.scale(-1, 1);
+        ctx.translate(-(sx + p.w / 2), 0);
+      }
+      // 帽子（红）
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(sx + 4, sy, 20, 7);
+      ctx.fillRect(sx + 2, sy + 5, 24, 3);
+      // 脸部
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(sx + 6, sy + 8, 16, 10);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(sx + 16, sy + 10, 3, 4); // 眼睛
+      // 背带裤（蓝/绿）
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(sx + 5, sy + 18, 18, 11);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(sx + 8, sy + 20, 3, 3);
+      ctx.fillRect(sx + 17, sy + 20, 3, 3);
+      // 鞋子（动画）
+      const stride = p.vx !== 0 && p.onGround ? (Math.floor(frame / 6) % 2 === 0 ? 2 : -2) : 0;
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(sx + 4 + stride, sy + 29, 8, 7);
+      ctx.fillRect(sx + 16 - stride, sy + 29, 8, 7);
+      ctx.restore();
+
+      // 头顶显示当前装备的模组
+      const sk = level.world.skills[equippedSkillIdx];
+      if (sk) {
+        ctx.fillStyle = 'rgba(15,23,42,0.8)';
+        ctx.fillRect(sx - 10, sy - 18, 52, 14);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(sk.label, sx + 16, sy - 8);
+      }
+    }
+
+    function draw() {
+      if (!level) return;
+      const w = level.world;
+      const isChibi = progress.theme === 'chibi';
+      // 天空
+      if (isChibi) {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        skyGrad.addColorStop(0, w.sky);
+        skyGrad.addColorStop(1, 'rgba(255,255,255,0.35)');
+        ctx.fillStyle = w.sky;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillRect(0, GROUND_Y - 120, CANVAS_W, 120);
+      } else {
+        ctx.fillStyle = w.sky;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      }
+
+      // 视差云朵 & 远山
+      ctx.fillStyle = isChibi ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.75)';
+      for (let i = 0; i < 6; i++) {
+        const cx = ((i * 220 - cameraX * 0.25) % (CANVAS_W + 120) + (CANVAS_W + 120)) % (CANVAS_W + 120) - 60;
+        const cy = 50 + (i % 3) * 32;
+        if (isChibi) {
+          ctx.beginPath();
+          ctx.arc(cx + 12, cy + 6, 12, 0, Math.PI * 2);
+          ctx.arc(cx + 26, cy + 2, 15, 0, Math.PI * 2);
+          ctx.arc(cx + 40, cy + 6, 11, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(cx, cy, 48, 14);
+          ctx.fillRect(cx + 10, cy - 8, 28, 10);
+        }
+      }
+      ctx.fillStyle = w.hill;
+      for (let i = 0; i < 6; i++) {
+        const hx = ((i * 280 - cameraX * 0.45) % (CANVAS_W + 200) + (CANVAS_W + 200)) % (CANVAS_W + 200) - 100;
+        ctx.beginPath();
+        if (isChibi) {
+          ctx.arc(hx + 75, GROUND_Y, 75, Math.PI, 0);
+        } else {
+          ctx.moveTo(hx, GROUND_Y);
+          ctx.lineTo(hx + 75, GROUND_Y - 75);
+          ctx.lineTo(hx + 150, GROUND_Y);
+        }
+        ctx.fill();
+      }
+
+      // 地面砖块
+      ctx.fillStyle = w.ground;
+      ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
+      ctx.fillStyle = w.groundTop;
+      ctx.fillRect(0, GROUND_Y, CANVAS_W, isChibi ? 12 : 10);
+      if (!isChibi) {
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        const startTile = Math.floor(cameraX / 32) * 32;
+        for (let tx = startTile; tx < cameraX + CANVAS_W + 32; tx += 32) {
+          const sx = Math.round(tx - cameraX);
+          ctx.fillRect(sx, GROUND_Y + 10, 2, CANVAS_H - GROUND_Y);
+          ctx.fillRect(sx, GROUND_Y + 34, 32, 2);
+        }
+      }
+
+      // 悬浮平台
+      for (const p of level.platforms) {
+        const sx = Math.round(p.x - cameraX);
+        if (isChibi) {
+          ctx.fillStyle = '#d97706';
+          roundRect(sx, p.y, p.w, p.h, 8); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.28)';
+          roundRect(sx + 4, p.y + 3, p.w - 8, 5, 3); ctx.fill();
+        } else {
+          ctx.fillStyle = '#b45309';
+          ctx.fillRect(sx, p.y, p.w, p.h);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, p.y, p.w, p.h);
+        }
+      }
+
+      // 绿色水管
+      for (const pipe of level.pipes) {
+        const sx = Math.round(pipe.x - cameraX);
+        if (isChibi) {
+          ctx.fillStyle = '#22c55e';
+          roundRect(sx + 4, pipe.y + 10, pipe.w - 8, pipe.h - 10, 4); ctx.fill();
+          ctx.fillStyle = '#4ade80';
+          roundRect(sx, pipe.y, pipe.w, 15, 6); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          roundRect(sx + 10, pipe.y + 16, 6, pipe.h - 20, 3); ctx.fill();
+        } else {
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(sx + 4, pipe.y + 12, pipe.w - 8, pipe.h - 12);
+          ctx.fillStyle = '#4ade80';
+          ctx.fillRect(sx, pipe.y, pipe.w, 14);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, pipe.y, pipe.w, 14);
+          ctx.strokeRect(sx + 4, pipe.y + 14, pipe.w - 8, pipe.h - 14);
+        }
+      }
+
+      // '?' 砖块
+      for (const q of level.questions) {
+        const sx = Math.round(q.x - cameraX);
+        const sy = Math.round(q.y + q.bumpY);
+        if (isChibi) {
+          ctx.fillStyle = q.hit ? '#94a3b8' : '#fbbf24';
+          roundRect(sx, sy, q.w, q.h, 8); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.38)';
+          roundRect(sx + 3, sy + 3, q.w - 6, 7, 4); ctx.fill();
+          ctx.fillStyle = q.hit ? '#475569' : '#78350f';
+          ctx.font = 'bold 18px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(q.hit ? '✓' : '?', sx + q.w / 2, sy + 22);
+        } else {
+          ctx.fillStyle = q.hit ? '#94a3b8' : '#facc15';
+          ctx.fillRect(sx, sy, q.w, q.h);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, sy, q.w, q.h);
+          ctx.fillStyle = q.hit ? '#475569' : '#78350f';
+          ctx.font = 'bold 18px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(q.hit ? '✓' : '?', sx + q.w / 2, sy + 22);
+        }
+      }
+
+      // 金币
+      for (const c of level.coins) {
+        if (c.collected) continue;
+        const sx = Math.round(c.x - cameraX);
+        const bob = Math.sin(frame * 0.1 + c.x) * 3;
+        if (isChibi) {
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(sx + 9, c.y + 8 + bob, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath(); ctx.arc(sx + 6, c.y + 5 + bob, 2.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(sx + 3, c.y + bob, 12, 16);
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx + 3, c.y + bob, 12, 16);
+        }
+      }
+
+      // 真实生活/工业场景像素道具（踩对模组后会亮灯/激活！）
+      function drawSceneProp(e) {
+        const px = Math.round(e.startX - cameraX);
+        if (px < -140 || px > CANVAS_W + 140) return;
+        const on = e.dead;
+        const gy = GROUND_Y;
+
+        if (e.scene === 'bed_lamp') {
+          // 家里床边 + 雷达感应床头灯
+          ctx.fillStyle = '#78350f'; ctx.fillRect(px - 42, gy - 20, 52, 20); // 床架
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 38, gy - 26, 44, 10); // 床垫被子
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(px - 38, gy - 32, 12, 6);  // 枕头
+          ctx.fillStyle = '#92400e'; ctx.fillRect(px + 16, gy - 22, 22, 22); // 床头柜
+          // 雷达模块 + 台灯
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(px + 20, gy - 26, 8, 4);
+          ctx.fillStyle = '#475569'; ctx.fillRect(px + 25, gy - 36, 4, 14); // 灯柱
+          if (on) {
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
+            ctx.beginPath(); ctx.arc(px + 27, gy - 42, 24, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = on ? '#fde047' : '#94a3b8';
+          ctx.fillRect(px + 18, gy - 48, 18, 12); // 灯罩
+          if (on) {
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('💡 起夜灯已亮', px + 10, gy - 58);
+          }
+        } else if (e.scene === 'kitchen' || e.scene === 'ble_lock') {
+          // 吊灯 / 吸顶灯
+          ctx.fillStyle = '#64748b'; ctx.fillRect(px - 2, gy - 72, 4, 18);
+          if (on) {
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
+            ctx.beginPath(); ctx.arc(px, gy - 46, 26, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = on ? '#fde047' : '#cbd5e1';
+          ctx.fillRect(px - 16, gy - 54, 32, 12);
+          if (on) {
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('💡 已亮灯', px, gy - 78);
+          }
+        } else if (e.scene === 'peephole' || e.scene === 'doorbell') {
+          // 防盗门 + 智能猫眼/AI门铃
+          ctx.fillStyle = '#7c2d12'; ctx.fillRect(px - 18, gy - 68, 36, 68);
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(px - 18, gy - 68, 36, 68);
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(px - 4, gy - 48, 8, 12); // 猫眼
+          ctx.fillStyle = on ? '#4ade80' : '#ef4444'; ctx.fillRect(px - 2, gy - 45, 4, 4);
+          if (on) {
+            ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('📷 已唤醒抓拍', px, gy - 76);
+          }
+        } else if (e.scene === 'home_ac') {
+          // 客厅墙面空调
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 26, gy - 68, 52, 18);
+          ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(px - 26, gy - 68, 52, 18);
+          ctx.fillStyle = on ? '#38bdf8' : '#94a3b8'; ctx.fillRect(px + 14, gy - 62, 6, 4);
+          if (on) {
+            ctx.fillStyle = '#bae6fd'; ctx.fillRect(px - 18, gy - 46, 6, 12); ctx.fillRect(px, gy - 46, 6, 12); ctx.fillRect(px + 16, gy - 46, 6, 12);
+            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('❄️ 空调已开启', px, gy - 76);
+          }
+        } else if (e.scene === 'greenhouse' || e.scene === 'farm_lora') {
+          // 温室大棚
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.65)';
+          ctx.fillRect(px - 32, gy - 38, 64, 38);
+          ctx.fillStyle = '#16a34a'; ctx.fillRect(px - 20, gy - 16, 12, 16); ctx.fillRect(px + 8, gy - 16, 12, 16);
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(px - 32, gy - 38, 64, 38);
+          if (on) {
+            ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('📡 温湿度已回传', px, gy - 48);
+          }
+        } else if (e.scene === 'garage') {
+          // 车库卷帘门
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px - 28, gy - 54, 56, 54);
+          ctx.fillStyle = on ? '#0f172a' : '#64748b';
+          ctx.fillRect(px - 20, gy - 44, 40, on ? 12 : 44);
+          if (on) {
+            ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('🚪 车库门已开', px, gy - 62);
+          }
+        } else if (e.scene === 'forklift' || e.scene === 'factory_uwb') {
+          // 叉车 + UWB 10cm 测距
+          ctx.fillStyle = '#f59e0b'; ctx.fillRect(px - 22, gy - 26, 32, 20);
+          ctx.fillStyle = '#334155'; ctx.fillRect(px + 10, gy - 36, 4, 34); ctx.fillRect(px + 10, gy - 6, 16, 4);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 18, gy - 8, 8, 8); ctx.fillRect(px, gy - 8, 8, 8);
+          if (on) {
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('📏 10cm 防撞已激活', px, gy - 44);
+          }
+        } else if (e.scene === 'truck' || e.scene === 'cold_box') {
+          // 冷链货车
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 28, gy - 32, 36, 24);
+          ctx.fillStyle = '#3b82f6'; ctx.fillRect(px + 8, gy - 24, 16, 16);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 22, gy - 8, 8, 8); ctx.fillRect(px + 10, gy - 8, 8, 8);
+          if (on) {
+            ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('🛰️ 轨迹上报中', px, gy - 40);
+          }
+        } else {
+          // 通用智能终端/雷达/AI 桌宠设备
+          ctx.fillStyle = '#334155'; ctx.fillRect(px - 18, gy - 36, 36, 36);
+          ctx.fillStyle = on ? '#38bdf8' : '#64748b'; ctx.fillRect(px - 12, gy - 30, 24, 16);
+          if (on) {
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('✅ 场景已上线', px, gy - 44);
+          }
+        }
+      }
+
+      // 先画场景像素道具，再画场景小怪
+      for (const e of level.enemies) {
+        drawSceneProp(e);
+        if (e.dead) continue;
+        const sx = Math.round(e.x - cameraX);
+        if (isChibi) {
+          // Q版圆润史莱姆小怪
+          ctx.fillStyle = '#e11d48';
+          roundRect(sx + 1, e.y + 4, e.w - 2, e.h - 4, 12); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(sx + 10, e.y + 15, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sx + 20, e.y + 15, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(sx + 10, e.y + 15, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sx + 20, e.y + 15, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 10px sans-serif';
+          const tw = Math.max(96, Math.ceil(ctx.measureText(e.label).width) + 16);
+          ctx.fillStyle = 'rgba(15,23,42,0.88)';
+          roundRect(sx + 15 - tw / 2, e.y - 24, tw, 18, 9); ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.label, sx + 15, e.y - 11);
+        } else {
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(sx + 2, e.y + 4, e.w - 4, e.h - 8);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(sx + 6, e.y + 10, 6, 6);
+          ctx.fillRect(sx + 18, e.y + 10, 6, 6);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(sx + 8, e.y + 12, 3, 3);
+          ctx.fillRect(sx + 20, e.y + 12, 3, 3);
+          ctx.fillRect(sx + 4, e.y + e.h - 4, 8, 4);
+          ctx.fillRect(sx + 18, e.y + e.h - 4, 8, 4);
+          // 动态宽度需求标签
+          ctx.font = 'bold 10px sans-serif';
+          const tw = Math.max(96, Math.ceil(ctx.measureText(e.label).width) + 14);
+          ctx.fillStyle = 'rgba(15,23,42,0.9)';
+          ctx.fillRect(sx + 15 - tw / 2, e.y - 22, tw, 16);
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.label, sx + 15, e.y - 10);
+        }
+
+        // 碰触时头顶弹出“能不能碰/我要找XX模组”警告气泡
+        if (e.warnTimer > 0 && e.warnText) {
+          ctx.font = 'bold 11px sans-serif';
+          const bw = Math.max(120, Math.ceil(ctx.measureText(e.warnText).width) + 18);
+          const bx = Math.max(6, Math.min(CANVAS_W - bw - 6, sx + 15 - bw / 2));
+          const by = e.y - 48;
+          const isMatch = e.warnText.startsWith('✅');
+          ctx.fillStyle = isMatch ? '#16a34a' : '#dc2626';
+          if (isChibi) {
+            roundRect(bx, by, bw, 22, 11); ctx.fill();
+          } else {
+            ctx.fillRect(bx, by, bw, 22);
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, 22);
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.warnText, bx + bw / 2, by + 15);
+        }
+      }
+
+      // 终点旗杆
+      const fx = Math.round(level.flagX - cameraX);
+      const unhitLeft = level.questions.filter(q => !q.hit).length;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(fx, GROUND_Y - 170, 6, 170);
+      ctx.fillStyle = unhitLeft > 0 ? '#94a3b8' : '#ef4444';
+      ctx.fillRect(fx + 6, GROUND_Y - 165, 34, 22);
+      ctx.fillStyle = unhitLeft > 0 ? '#cbd5e1' : '#fde047';
+      ctx.fillRect(fx - 3, GROUND_Y - 178, 12, 10);
+      if (unhitLeft > 0) {
+        ctx.fillStyle = 'rgba(15,23,42,0.88)';
+        ctx.fillRect(fx - 36, GROUND_Y - 204, 84, 18);
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`🔒 剩 ${unhitLeft} 题`, fx + 6, GROUND_Y - 191);
+      }
+
+      // 主角
+      drawPixelPlayer(player);
+
+      // 飘字
+      for (const p of level.popups) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, Math.round(p.x - cameraX) + 10, Math.round(p.y));
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    // 键盘事件
+    const onKeyDown = e => {
+      if (!document.getElementById('mario-canvas')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') { keys.left = true; e.preventDefault(); }
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') { keys.right = true; e.preventDefault(); }
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+        if (!paused) jumpQueued = true;
+        e.preventDefault();
+      }
+      if (['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) {
+        const idx = Number(e.code.slice(-1)) - 1;
+        if (WORLDS[worldIdx].skills[idx]) {
+          equippedSkillIdx = idx;
+          renderSkills();
+        }
+      }
+    };
+    const onKeyUp = e => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+
+    // 屏幕虚拟按键
+    const bindHold = (id, keyName) => {
+      const btn = $(id);
+      if (!btn) return;
+      const down = e => { e.preventDefault(); keys[keyName] = true; };
+      const up = () => { keys[keyName] = false; };
+      btn.addEventListener('mousedown', down);
+      btn.addEventListener('touchstart', down, { passive: false });
+      btn.addEventListener('mouseup', up);
+      btn.addEventListener('mouseleave', up);
+      btn.addEventListener('touchend', up);
+    };
+    bindHold('pad-left', 'left');
+    bindHold('pad-right', 'right');
+    const jumpBtn = $('pad-jump');
+    if (jumpBtn) {
+      const j = e => { e.preventDefault(); if (!paused) jumpQueued = true; };
+      jumpBtn.addEventListener('mousedown', j);
+      jumpBtn.addEventListener('touchstart', j, { passive: false });
+    }
+
+    $('mario-theme-btn').onclick = () => {
+      progress.theme = progress.theme === 'chibi' ? 'pixel' : 'chibi';
+      saveProgress(progress);
+      updateHud();
+      $('mario-theme-btn').blur();
+    };
+    $('mario-mute-btn').onclick = () => {
+      progress.muted = !progress.muted;
+      saveProgress(progress);
+      updateHud();
+      $('mario-mute-btn').blur();
+    };
+    $('mario-restart-btn').onclick = () => {
+      $('mario-restart-btn').blur();
+      startWorld(worldIdx);
+    };
+    $('mario-reset-all-btn').onclick = () => {
+      $('mario-reset-all-btn').blur();
+      if (!confirm('确定清空金币、星级、题库记录和已解锁的图鉴进度吗？')) return;
+      progress.coins = 0;
+      progress.unlocked = [];
+      progress.answeredIds = [];
+      progress.stars = {};
+      saveProgress(progress);
+      startWorld(worldIdx);
+    };
+
+    startWorld(0);
+    rafId = requestAnimationFrame(loop);
+
+    activeCleanup = () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  };
+})();
+
+  </script>
+  <script>
+    (function () {
+      const publicState = { products: [{"name":"Ai-WB2系列","url":"https://docs.ai-thinker.com/en/wb2/index.html"},{"name":"Ai-M61系列","url":"https://docs.ai-thinker.com/en/ai_m61/index.html"},{"name":"Ai-M62系列","url":"https://docs.ai-thinker.com/en/ai_m62/index.html"},{"name":"Ai-M64系列","url":"https://docs.ai-thinker.com/en/ai_m64/index.html"},{"name":"BW系列","url":"https://docs.ai-thinker.com/en/rtl87xx/index.html"},{"name":"LoRa系列","url":"https://docs.ai-thinker.com/en/lora/index.html"},{"name":"LoRaWAN系列","url":"https://docs.ai-thinker.com/en/lorawan/index.html"},{"name":"LoRaWAN网关系列","url":"https://docs.ai-thinker.com/en/loraGateway/index.html"},{"name":"PB系列","url":"https://docs.ai-thinker.com/en/blue_tooth_pb/index.html"},{"name":"TB系列","url":"https://docs.ai-thinker.com/en/blue_tooth/index.html"},{"name":"VC系列","url":"https://docs.ai-thinker.com/en/vc/index.html"},{"name":"BU系列","url":"https://docs.ai-thinker.com/en/uwb_1/index.html"},{"name":"GP系列","url":"https://docs.ai-thinker.com/en/gps_1/index.html"},{"name":"SG系列","url":"https://docs.ai-thinker.com/en/si4432/index.html"},{"name":"Rd-01系列","url":"https://docs.ai-thinker.com/en/rd-01/index.html"},{"name":"Rd-03系列","url":"https://docs.ai-thinker.com/en/rd-03/index.html"},{"name":"Rd-04系列","url":"https://docs.ai-thinker.com/en/rd-04/index.html"},{"name":"Rd-6X系列","url":"https://docs.ai-thinker.com/en/rd-6x/index.html"},{"name":"Rd-100系列","url":"https://docs.ai-thinker.com/en/rd-100/index.html"},{"name":"Ai-BV01系列","url":"https://docs.ai-thinker.com/en/ai-bv01/index.html"},{"name":"AiPi-PalChat系列","url":"https://docs.ai-thinker.com/en/aipi-palchatv1/index.html"},{"name":"Ai-WV01系列","url":"https://docs.ai-thinker.com/en/ai-wv01/index.html"},{"name":"九章验证板","url":"https://docs.ai-thinker.com/en/9mod-mcpboard/index.html"},{"name":"4G远程方案","url":"https://docs.ai-thinker.com/en/open_cloud/solutions/4g-remote.html"},{"name":"LoRaWAN方案","url":"https://docs.ai-thinker.com/en/open_cloud/solutions/lorawan.html"},{"name":"UWB方案","url":"https://docs.ai-thinker.com/en/open_cloud/solutions/uwb.html"},{"name":"定位器方案","url":"https://docs.ai-thinker.com/en/open_cloud/solutions/locator.html"}] };
+      document.getElementById('app').innerHTML = window.marioGameHTML(publicState);
+      window.initMarioGame(publicState);
+    })();
+  </script>
+</body>
+</html>
