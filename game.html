@@ -1315,7 +1315,6 @@
       <section class="mario-shell" id="mario-root">
         <div class="mario-top-bar">
           <div class="mario-hud">
-            <span class="mario-hud-item" id="mario-hero-name">🌱 主角：小麦</span>
             <span class="mario-hud-item">❤️ <span class="mario-hearts" id="mario-hearts">♥♥♥</span></span>
             <span class="mario-hud-item mario-coin-badge">🪙 金币：<strong id="mario-coins">0</strong></span>
             <span class="mario-hud-item">📘 图鉴：<strong id="mario-atlas-count">0</strong> / ${PRODUCT_CATALOG.length}</span>
@@ -1430,10 +1429,6 @@
       if (themeBtn) themeBtn.textContent = progress.theme === 'chibi' ? '✨ 画风：Q版扁平' : '🎨 画风：像素风';
       const root = $('mario-root');
       if (root) root.classList.toggle('theme-chibi', progress.theme === 'chibi');
-      const heroEl = $('mario-hero-name');
-      if (heroEl && WORLDS[worldIdx] && WORLDS[worldIdx].hero) {
-        heroEl.textContent = WORLDS[worldIdx].hero.name;
-      }
       ctx.imageSmoothingEnabled = progress.theme === 'chibi';
       if (typeof renderLifePanels === 'function') renderLifePanels();
     }
