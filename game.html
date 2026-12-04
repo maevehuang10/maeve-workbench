@@ -594,6 +594,173 @@
   border: none;
 }
 
+/* =========================================================
+   🏠 物联网小家（金币商店）& ✈️ 环游打卡任务
+   ========================================================= */
+.mario-life-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .mario-life-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.life-panel {
+  padding: 16px;
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  box-shadow: 4px 4px 0 #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mario-shell.theme-chibi .life-panel {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.life-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.life-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.life-panel-sub {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+#home-preview-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 170;
+  border: 2px solid #0f172a;
+  background: #fef3c7;
+  image-rendering: pixelated;
+}
+
+.mario-shell.theme-chibi #home-preview-canvas {
+  border-radius: 14px;
+  border-color: #cbd5e1;
+  image-rendering: auto;
+}
+
+.home-shop-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 12px;
+}
+
+.shop-item.owned {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.mario-shell.theme-chibi .shop-item {
+  border-radius: 12px;
+}
+
+.shop-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shop-item-info strong {
+  font-size: 12px;
+  color: #0f172a;
+}
+
+.shop-item-info small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.trip-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.trip-card {
+  padding: 10px 12px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trip-card.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.trip-card.visited {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.mario-shell.theme-chibi .trip-card {
+  border-radius: 14px;
+}
+
+.trip-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.trip-card-req {
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.trip-status-box {
+  padding: 12px;
+  border: 2px dashed #94a3b8;
+  background: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.mario-shell.theme-chibi .trip-status-box {
+  border-radius: 14px;
+}
+
   </style>
 </head>
 <body>
@@ -972,6 +1139,58 @@
     } catch { /* ignore audio errors */ }
   }
 
+  const HOME_SHOP_ITEMS = [
+    { id: 'lamp', name: '💡 床边雷达夜灯', mod: 'Rd-01', cost: 20 },
+    { id: 'ac', name: '❄️ 客厅智能空调', mod: 'Ai-WB2', cost: 30 },
+    { id: 'lock', name: '🚪 猫眼智能门锁', mod: 'Rd-04 / PB-03', cost: 40 },
+    { id: 'bot', name: '🤖 书桌 AI 桌宠', mod: 'AiPi-PalChat', cost: 50 },
+    { id: 'plant', name: '🌱 阳台智能花盆', mod: 'Ra-08 LoRaWAN', cost: 60 },
+    { id: 'panel', name: '📺 Matter 中控屏', mod: 'Ai-M61 / M64', cost: 80 }
+  ];
+
+  const TRIP_DESTINATIONS = [
+    {
+      id: 'dali',
+      name: '🏔️ 大理·苍山洱海',
+      reqText: '通关 World 1 + World 2',
+      sky: ['#38bdf8', '#bae6fd'],
+      mountain: '#0f766e',
+      water: '#0284c7',
+      note: '吹着洱海的风，连通信山谷的信号都格外的稳！',
+      check: p => Boolean(p.stars[0] && p.stars[5])
+    },
+    {
+      id: 'sanya',
+      name: '🏖️ 三亚·椰风海岛',
+      reqText: '通关 World 3 + 解锁 15 款图鉴',
+      sky: ['#0ea5e9', '#fef08a'],
+      mountain: '#15803d',
+      water: '#06b6d4',
+      note: '阳光沙滩配毫米波雷达与离线语音，度假也要做最潮的极客！',
+      check: p => Boolean(p.stars[1]) && p.unlocked.length >= 15
+    },
+    {
+      id: 'tokyo',
+      name: '🗼 东京·秋叶原极客游',
+      reqText: '通关 World 4 + World 5 + 答对 20 题',
+      sky: ['#1e1b4b', '#4338ca'],
+      mountain: '#e11d48',
+      water: '#334155',
+      note: '带着 BU03 厘米级定位和 AI 桌宠，逛遍秋叶原电子街！',
+      check: p => Boolean(p.stars[2] && p.stars[3]) && p.answeredIds.length >= 20
+    },
+    {
+      id: 'iceland',
+      name: '🌌 冰岛·极光营地',
+      reqText: '全 6 关通关 + 解锁全部 27 款图鉴',
+      sky: ['#020617', '#134e4a'],
+      mountain: '#334155',
+      water: '#1e293b',
+      note: '6 大世界全制霸！在北极光下点亮满图鉴徽章！',
+      check: p => WORLDS.every(w => Boolean(p.stars[w.id])) && p.unlocked.length >= PRODUCT_CATALOG.length
+    }
+  ];
+
   function loadProgress() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -981,10 +1200,13 @@
         answeredIds: Array.isArray(raw.answeredIds) ? raw.answeredIds : [],
         stars: raw.stars && typeof raw.stars === 'object' ? raw.stars : {},
         muted: Boolean(raw.muted),
-        theme: raw.theme === 'chibi' ? 'chibi' : 'pixel'
+        theme: raw.theme === 'chibi' ? 'chibi' : 'pixel',
+        homeItems: Array.isArray(raw.homeItems) ? raw.homeItems : [],
+        tripTarget: typeof raw.tripTarget === 'string' ? raw.tripTarget : 'dali',
+        tripVisited: Array.isArray(raw.tripVisited) ? raw.tripVisited : []
       };
     } catch {
-      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel' };
+      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel', homeItems: [], tripTarget: 'dali', tripVisited: [] };
     }
   }
 
@@ -1032,6 +1254,26 @@
 
         <div class="mario-hint-strip" id="mario-hint">
           <span>💡 操作：方向键 / WASD 移动，Space 跳跃，数字键 1-8 切换具体型号，踩扁只适合该型号的场景小怪，顶「?」砖块答题解锁产品图鉴！</span>
+        </div>
+
+        <div class="mario-life-grid">
+          <section class="life-panel">
+            <div class="life-panel-head">
+              <h2>🏠 我的物联网小家（用金币添置装备）</h2>
+              <span class="life-panel-sub" id="home-owned-count">0 / ${HOME_SHOP_ITEMS.length} 件装备</span>
+            </div>
+            <canvas id="home-preview-canvas" width="420" height="170"></canvas>
+            <div class="home-shop-list" id="home-shop-list"></div>
+          </section>
+
+          <section class="life-panel">
+            <div class="life-panel-head">
+              <h2>✈️ 环游打卡任务（通关就能出发！）</h2>
+              <span class="life-panel-sub" id="trip-visited-count">已打卡 0 / ${TRIP_DESTINATIONS.length}</span>
+            </div>
+            <div class="trip-list" id="trip-list"></div>
+            <div class="trip-status-box" id="trip-status-box"></div>
+          </section>
         </div>
 
         <section class="mario-atlas">
@@ -1097,6 +1339,7 @@
         heroEl.textContent = WORLDS[worldIdx].hero.name;
       }
       ctx.imageSmoothingEnabled = progress.theme === 'chibi';
+      if (typeof renderLifePanels === 'function') renderLifePanels();
     }
 
     function renderWorlds() {
@@ -1137,6 +1380,233 @@
           renderSkills();
         };
       });
+    }
+
+    function drawHomePreview() {
+      const hc = $('home-preview-canvas');
+      if (!hc) return;
+      const hctx = hc.getContext('2d');
+      hctx.imageSmoothingEnabled = progress.theme === 'chibi';
+      const has = id => progress.homeItems.includes(id);
+
+      // 房间背景
+      hctx.fillStyle = '#fef3c7';
+      hctx.fillRect(0, 0, 420, 170);
+      hctx.fillStyle = '#d97706';
+      hctx.fillRect(0, 138, 420, 32); // 木地板
+      hctx.fillStyle = '#fde68a';
+      hctx.fillRect(14, 14, 392, 124); // 墙面
+
+      // 窗户（看出去的天空）
+      hctx.fillStyle = '#7dd3fc';
+      hctx.fillRect(160, 26, 76, 48);
+      hctx.strokeStyle = '#78350f'; hctx.lineWidth = 3;
+      hctx.strokeRect(160, 26, 76, 48);
+
+      // 1. 玄关门 & 猫眼门锁 (lock)
+      hctx.fillStyle = '#92400e';
+      hctx.fillRect(24, 54, 42, 84);
+      hctx.fillStyle = has('lock') ? '#4ade80' : '#94a3b8';
+      hctx.fillRect(54, 86, 8, 16);
+      if (has('lock')) {
+        hctx.fillStyle = '#15803d'; hctx.font = 'bold 10px sans-serif';
+        hctx.fillText('🚪猫眼已护卫', 22, 48);
+      }
+
+      // 2. 空调 (ac)
+      hctx.fillStyle = '#f8fafc';
+      hctx.fillRect(82, 24, 60, 18);
+      hctx.strokeStyle = '#64748b'; hctx.lineWidth = 1.5; hctx.strokeRect(82, 24, 60, 18);
+      if (has('ac')) {
+        hctx.fillStyle = '#38bdf8';
+        hctx.fillRect(92, 46, 6, 12); hctx.fillRect(110, 46, 6, 12); hctx.fillRect(128, 46, 6, 12);
+      }
+
+      // 3. 客厅中控屏 (panel)
+      hctx.fillStyle = '#1e293b';
+      hctx.fillRect(96, 72, 34, 24);
+      hctx.fillStyle = has('panel') ? '#38bdf8' : '#475569';
+      hctx.fillRect(100, 76, 26, 16);
+
+      // 4. 书桌 & AI 桌宠 (bot)
+      hctx.fillStyle = '#78350f';
+      hctx.fillRect(156, 108, 66, 8);
+      hctx.fillRect(162, 116, 6, 22); hctx.fillRect(210, 116, 6, 22);
+      if (has('bot')) {
+        hctx.fillStyle = '#8b5cf6'; hctx.fillRect(178, 86, 22, 22);
+        hctx.fillStyle = '#38bdf8'; hctx.fillRect(182, 92, 14, 8);
+      }
+
+      // 5. 小床 & 床边雷达夜灯 (lamp)
+      hctx.fillStyle = '#78350f'; hctx.fillRect(246, 114, 72, 24);
+      hctx.fillStyle = '#ffffff'; hctx.fillRect(250, 106, 64, 12);
+      hctx.fillStyle = '#ef4444'; hctx.fillRect(252, 98, 16, 8);
+      hctx.fillStyle = '#92400e'; hctx.fillRect(324, 112, 24, 26);
+      if (has('lamp')) {
+        hctx.fillStyle = 'rgba(253,224,71,0.45)';
+        hctx.beginPath(); hctx.arc(336, 94, 24, 0, Math.PI * 2); hctx.fill();
+        hctx.fillStyle = '#fde047';
+      } else {
+        hctx.fillStyle = '#94a3b8';
+      }
+      hctx.fillRect(327, 88, 18, 12);
+      hctx.fillStyle = '#475569'; hctx.fillRect(334, 100, 4, 12);
+
+      // 6. 阳台花盆 (plant)
+      hctx.fillStyle = '#b45309'; hctx.fillRect(362, 114, 30, 24);
+      if (has('plant')) {
+        hctx.fillStyle = '#22c55e'; hctx.fillRect(366, 88, 22, 26);
+        hctx.fillStyle = '#f43f5e'; hctx.fillRect(370, 82, 6, 6); hctx.fillRect(380, 92, 6, 6);
+      } else {
+        hctx.fillStyle = '#86efac'; hctx.fillRect(374, 104, 6, 10);
+      }
+    }
+
+    function openTravelPostcard(dest) {
+      paused = true;
+      if (!progress.tripVisited.includes(dest.id)) {
+        progress.tripVisited.push(dest.id);
+        saveProgress(progress);
+      }
+      playSfx('win', progress.muted);
+      renderLifePanels();
+
+      const overlay = $('mario-overlay');
+      const modal = $('mario-modal');
+      if (!overlay || !modal) return;
+      modal.innerHTML = `
+        <span class="mario-modal-kicker">✈️ 旅行打卡成功！</span>
+        <h3>欢迎来到 ${dest.name}</h3>
+        <canvas id="postcard-canvas" width="460" height="190" style="width:100%;height:auto;border:2px solid #0f172a;border-radius:12px;margin-bottom:10px;"></canvas>
+        <div class="mario-feedback success">
+          <strong>旅途寄语：</strong>${dest.note}<br>
+          <strong>当前达成进度：</strong>已解锁 ${progress.unlocked.length} / ${PRODUCT_CATALOG.length} 款图鉴 · 已有 ${progress.homeItems.length} 件小家装备
+        </div>
+        <div class="mario-modal-footer">
+          <button type="button" class="px-btn" id="postcard-close-btn">继续冒险 ▶</button>
+        </div>
+      `;
+      overlay.hidden = false;
+      $('postcard-close-btn').onclick = () => { overlay.hidden = true; paused = false; };
+
+      const pc = $('postcard-canvas');
+      if (pc) {
+        const pctx = pc.getContext('2d');
+        const g = pctx.createLinearGradient(0, 0, 0, 140);
+        g.addColorStop(0, dest.sky[0]); g.addColorStop(1, dest.sky[1]);
+        pctx.fillStyle = g; pctx.fillRect(0, 0, 460, 190);
+        // 山峰与水面
+        pctx.fillStyle = dest.mountain;
+        pctx.beginPath(); pctx.moveTo(0, 140); pctx.lineTo(110, 52); pctx.lineTo(230, 140); pctx.lineTo(340, 62); pctx.lineTo(460, 140); pctx.fill();
+        pctx.fillStyle = dest.water;
+        pctx.fillRect(0, 140, 460, 50);
+        // 极光/太阳
+        if (dest.id === 'iceland') {
+          pctx.fillStyle = 'rgba(52, 211, 153, 0.45)';
+          pctx.fillRect(40, 20, 380, 20);
+        } else {
+          pctx.fillStyle = '#fde047';
+          pctx.beginPath(); pctx.arc(390, 44, 20, 0, Math.PI * 2); pctx.fill();
+        }
+        // 主角合影
+        const hero = (WORLDS[worldIdx] && WORLDS[worldIdx].hero) || { hat: '#ef4444', suit: '#2563eb', badge: '#facc15' };
+        pctx.fillStyle = hero.suit; pctx.fillRect(212, 126, 22, 16);
+        pctx.fillStyle = '#fde68a'; pctx.fillRect(214, 110, 18, 16);
+        pctx.fillStyle = hero.hat; pctx.fillRect(210, 102, 26, 9);
+        pctx.fillStyle = '#0f172a'; pctx.fillRect(225, 115, 3, 4);
+        // 邮戳
+        pctx.strokeStyle = '#ef4444'; pctx.lineWidth = 2;
+        pctx.beginPath(); pctx.arc(72, 52, 28, 0, Math.PI * 2); pctx.stroke();
+        pctx.fillStyle = '#ef4444'; pctx.font = 'bold 11px sans-serif'; pctx.textAlign = 'center';
+        pctx.fillText('已打卡', 72, 56);
+      }
+    }
+
+    function renderLifePanels() {
+      const ownedCount = $('home-owned-count');
+      if (ownedCount) ownedCount.textContent = `${progress.homeItems.length} / ${HOME_SHOP_ITEMS.length} 件装备`;
+      const shopList = $('home-shop-list');
+      if (shopList) {
+        shopList.innerHTML = HOME_SHOP_ITEMS.map(item => {
+          const owned = progress.homeItems.includes(item.id);
+          const canBuy = !owned && progress.coins >= item.cost;
+          return `
+            <div class="shop-item ${owned ? 'owned' : ''}">
+              <div class="shop-item-info">
+                <strong>${item.name}</strong>
+                <small>${item.mod}</small>
+              </div>
+              <button type="button" class="px-btn ${owned ? 'active' : canBuy ? '' : 'secondary'}" data-buy-home="${item.id}" ${owned ? 'disabled' : ''}>
+                ${owned ? '已安装 ✓' : `${item.cost} 🪙`}
+              </button>
+            </div>
+          `;
+        }).join('');
+        shopList.querySelectorAll('[data-buy-home]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.buyHome;
+            const item = HOME_SHOP_ITEMS.find(x => x.id === id);
+            if (!item || progress.homeItems.includes(id)) return;
+            if (progress.coins < item.cost) {
+              setHint(`🪙 金币不够！还差 <strong>${item.cost - progress.coins}</strong> 枚金币才能添置「${item.name}」，快去吃金币或答题吧！`);
+              playSfx('bump', progress.muted);
+              return;
+            }
+            progress.coins -= item.cost;
+            progress.homeItems.push(id);
+            saveProgress(progress);
+            playSfx('powerup', progress.muted);
+            updateHud();
+            setHint(`🏠 太棒了！你用 ${item.cost} 金币给小家装上了「${item.name}」(${item.mod})！`);
+            btn.blur();
+          };
+        });
+      }
+      drawHomePreview();
+
+      const visitedCount = $('trip-visited-count');
+      if (visitedCount) visitedCount.textContent = `已打卡 ${progress.tripVisited.length} / ${TRIP_DESTINATIONS.length}`;
+      const tripList = $('trip-list');
+      if (tripList) {
+        tripList.innerHTML = TRIP_DESTINATIONS.map(d => {
+          const selected = progress.tripTarget === d.id;
+          const visited = progress.tripVisited.includes(d.id);
+          const ready = d.check(progress);
+          return `
+            <button type="button" class="trip-card ${selected ? 'selected' : ''} ${visited ? 'visited' : ''}" data-trip-id="${d.id}">
+              <span class="trip-card-title">${d.name} ${visited ? '✅' : ready ? '🔓' : ''}</span>
+              <span class="trip-card-req">任务：${d.reqText}</span>
+            </button>
+          `;
+        }).join('');
+        tripList.querySelectorAll('[data-trip-id]').forEach(btn => {
+          btn.onclick = () => {
+            progress.tripTarget = btn.dataset.tripId;
+            saveProgress(progress);
+            renderLifePanels();
+            btn.blur();
+          };
+        });
+      }
+
+      const statusBox = $('trip-status-box');
+      if (statusBox) {
+        const cur = TRIP_DESTINATIONS.find(d => d.id === progress.tripTarget) || TRIP_DESTINATIONS[0];
+        const ready = cur.check(progress);
+        statusBox.innerHTML = `
+          <div>
+            <strong>当前旅行目标：${cur.name}</strong><br>
+            <span>${ready ? '🎉 任务已达成！随时可以出发打卡！' : `⏳ 任务要求：${cur.reqText}`}</span>
+          </div>
+          <button type="button" class="px-btn ${ready ? 'active' : 'secondary'}" id="trip-go-btn" ${ready ? '' : 'disabled'}>
+            ${ready ? '✈️ 立即出发打卡！' : '尚未达成任务'}
+          </button>
+        `;
+        const goBtn = $('trip-go-btn');
+        if (goBtn && ready) {
+          goBtn.onclick = () => { goBtn.blur(); openTravelPostcard(cur); };
+        }
+      }
     }
 
     function renderAtlas() {
@@ -2074,11 +2544,13 @@
     };
     $('mario-reset-all-btn').onclick = () => {
       $('mario-reset-all-btn').blur();
-      if (!confirm('确定清空金币、星级、题库记录和已解锁的图鉴进度吗？')) return;
+      if (!confirm('确定清空金币、星级、题库记录、小家装备、旅行打卡和图鉴进度吗？')) return;
       progress.coins = 0;
       progress.unlocked = [];
       progress.answeredIds = [];
       progress.stars = {};
+      progress.homeItems = [];
+      progress.tripVisited = [];
       saveProgress(progress);
       startWorld(worldIdx);
     };
