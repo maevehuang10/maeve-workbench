@@ -613,7 +613,7 @@
   const CANVAS_H = 420;
   const GROUND_Y = 360;
   const GRAVITY = 0.56;
-  const JUMP_VEL = -11.4;
+  const JUMP_VEL = -12.2;
   const MOVE_SPEED = 4.2;
 
   // 27 款产品图鉴数据（与产品资料一一对应；world 字段对应 WORLDS 里的 id）
@@ -658,7 +658,7 @@
     const platformCount = enemyCount + 2;
     const platforms = [];
     for (let i = 0; i < platformCount; i++) {
-      platforms.push({ x: 260 + 330 * i, y: i % 2 ? 225 : 265, w: 130, h: 20 });
+      platforms.push({ x: 260 + 330 * i, y: i % 2 ? 250 : 275, w: 130, h: 20 });
     }
     const gapCenter = i => 490 + 330 * i;
     const pipes = [
