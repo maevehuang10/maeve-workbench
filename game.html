@@ -834,68 +834,68 @@
     })
   ];
 
-  // 题库池（按 world id）：型号对比 + 规格书参数 + 难懂术语；每次进关随机抽题并打乱选项
+  // 题库池（按 world id）：所有选项长度均衡、干扰项逼真，杜绝“两短一长选最长”
   const WORLD_QUIZ_POOLS = {
     0: [
-      { id: 'wf_m61_thread', unlocks: ['Ai-M61系列'], q: '要做 Matter over Thread 的智能灯，Ai-M61 / M62 / M64 里最稳妥的是？', options: ['Ai-M61（BL618，原生 802.15.4，支持 Thread/Zigbee）', 'Ai-M64（BL616CL）', 'Ai-WB2（BL602）'], answer: 0, tip: 'Thread/Zigbee 都跑在 802.15.4 上。BL618 原生集成 802.15.4；Ai-M64 明确不含；Ai-M62 是否支持要以具体子型号规格书为准。' },
-      { id: 'wf_m64_gpio', unlocks: ['Ai-M64系列'], q: '中控面板要接很多按键、继电器和指示灯，需要大量 GPIO，优先看哪款？', options: ['Ai-M64（可用 GPIO 多达 37 个）', 'Ai-M62（小体积，IO 相对受限）', 'BW16'], answer: 0, tip: 'Ai-M64 的卖点就是 IO 多；Ai-M62 体积小、IO 相对少，适合常规开关插座。' },
-      { id: 'wf_m62_vs_m61', unlocks: ['Ai-M62系列', 'Ai-M61系列'], q: 'BL616（Ai-M62）和 BL618（Ai-M61）同代同内核，最大区别是？', options: ['BL618 外设更全、引脚更多（摄像头/屏幕/以太网等），BL616 做了裁剪更紧凑', 'BL616 支持 5GHz，BL618 不支持', 'BL618 不支持 Wi-Fi 6'], answer: 0, tip: '两者都是 320MHz RISC-V、Wi-Fi 6 + BLE 5.3；区别主要在外设完整度和 GPIO 数量。' },
-      { id: 'wf_wb2', unlocks: ['Ai-WB2系列'], q: 'Ai-WB2 和 Ai-M6x 系列相比，Wi-Fi 规格上的差别是？', options: ['Ai-WB2（BL602）是 Wi-Fi 4，Ai-M6x 是 Wi-Fi 6', 'Ai-WB2 是 Wi-Fi 6，Ai-M6x 是 Wi-Fi 4', '两者都只支持蓝牙'], answer: 0, tip: 'Ai-WB2 是高性价比入门款（Wi-Fi 4 + BLE 5.0）；需要 Wi-Fi 6 的低功耗/多设备场景再看 Ai-M6x。' },
-      { id: 'wf_bw_family', unlocks: ['BW系列'], q: 'BW16、BW20、BW21 都是 2.4G/5G 双频，各自定位分别是？', options: ['BW16 经典双频数传；BW20 双核更强 + Wi-Fi Mesh；BW21 带 1080p 视频与 AI 视觉', '三款完全一样只是名字不同', 'BW16 只支持 2.4G'], answer: 0, tip: 'BW16=RTL8720DN，BW20=RTL8711，BW21=RTL8735B（摄像头 + 视频编解码 + 端侧 AI）。' },
-      { id: 'wf_5g', unlocks: ['BW系列'], q: '客户说“我们设备只能连 5GHz 路由器”，Ai-WB2/Ai-M6x 和 BW 系列谁能满足？', options: ['BW 系列（2.4G/5G 双频）', 'Ai-WB2', 'Ai-M62'], answer: 0, tip: 'Ai-WB2 与 Ai-M6x 只工作在 2.4GHz；要 5GHz 必须看 BW 双频系列。' },
-      { id: 'wf_metal', unlocks: ['Ai-WB2系列', 'BW系列'], q: '【规格书】产品外壳是全金属铝壳，选模组天线形态时必须注意什么？', options: ['选 IPEX 座外接天线把天线引到壳外', '直接用 PCB 板载天线密封在里面', '把天线换成普通电阻'], answer: 0, tip: '金属外壳会屏蔽无线电波，PCB 板载天线闷在金属盒里信号会暴跌，需用 IPEX 外接天线。' },
-      { id: 'wf_at_sdk', unlocks: ['Ai-M61系列'], q: '【难懂术语】规格书里常写“支持 AT 指令”和“支持 SDK 二次开发”，区别是？', options: ['AT 是外接单片机发串口命令控制；SDK 是直接在模组内部写代码省掉单片机', 'AT 只能用于蓝牙，SDK 只能用于 Wi-Fi', 'AT 比 SDK 运行速度更快'], answer: 0, tip: '简单联网透传用 AT 固件最快；想降低整机 BOM、把逻辑直接跑在模组上，就用 SDK 开发。' },
-      { id: 'wf_bus', unlocks: ['Ai-M64系列'], q: '【硬件接口】UART、I2C、SPI 怎么选？以下哪种说法最准确？', options: ['UART 常用于调试/AT 通信，I2C 两根线挂多个传感器，SPI 速度快常接屏幕', 'I2C 只能接 1 个设备且比 SPI 快', 'UART 必须 4 根数据线'], answer: 0, tip: 'I2C 靠地址区分多个传感器；SPI 速度高适合屏/Flash；UART 是常见串口收发。' }
+      { id: 'wf_m61_thread', unlocks: ['Ai-M61系列'], q: '要做 Matter over Thread 智能灯，最稳妥的是哪款？', options: ['Ai-M61（BL618，原生 802.15.4）', 'Ai-M64（BL616CL，37 路 GPIO）', 'Ai-WB2（BL602，Wi-Fi4+BLE）'], answer: 0, tip: 'Thread/Zigbee 都跑在 802.15.4 上。BL618 原生集成 802.15.4；Ai-M64 明确不含；Ai-M62 需看具体子型号规格书。' },
+      { id: 'wf_m64_gpio', unlocks: ['Ai-M64系列'], q: '中控面板需要大量 GPIO 接按键与继电器，优先选？', options: ['Ai-M64（可用 GPIO 多达 37 个）', 'Ai-M62（主打小体积与低功耗）', 'BW16（主打 2.4G/5G 双频数传）'], answer: 0, tip: 'Ai-M64 的核心卖点就是多达 37 个 GPIO；Ai-M62 体积小、IO 相对受限；BW16 侧重双频 Wi-Fi。' },
+      { id: 'wf_m62_vs_m61', unlocks: ['Ai-M62系列', 'Ai-M61系列'], q: 'BL616（Ai-M62）与 BL618（Ai-M61）的最大区别是？', options: ['BL618 外设和 GPIO 更全，BL616 做了精简', 'BL616 支持 5GHz 频段，BL618 仅支持 2.4G', 'BL618 支持 Wi-Fi 6，BL616 仅支持 Wi-Fi 4'], answer: 0, tip: '两者同代同核（320MHz RISC-V、Wi-Fi 6 + BLE 5.3）；BL618 保留了摄像头/屏幕/以太网等完整外设与更多 IO。' },
+      { id: 'wf_wb2', unlocks: ['Ai-WB2系列'], q: 'Ai-WB2 和 Ai-M6x 系列在 Wi-Fi 规格上的差别是？', options: ['Ai-WB2 为 Wi-Fi 4，Ai-M6x 为 Wi-Fi 6', 'Ai-WB2 为 Wi-Fi 6，Ai-M6x 为 Wi-Fi 4', 'Ai-WB2 为双频 5G，Ai-M6x 为单频 2.4G'], answer: 0, tip: 'Ai-WB2（BL602）是高性价比 Wi-Fi 4 + BLE 5.0 入门款；需要 Wi-Fi 6 再看 Ai-M6x 系列。' },
+      { id: 'wf_bw_family', unlocks: ['BW系列'], q: 'BW16、BW20、BW21 三款双频模组定位对应正确的是？', options: ['BW16 数传、BW20 Mesh、BW21 AI 视觉', 'BW16 视觉、BW20 数传、BW21 蓝牙 Mesh', 'BW16 单频、BW20 双频、BW21 仅离线语音'], answer: 0, tip: 'BW16（RTL8720DN）经典双频数传；BW20（RTL8711）支持 Wi-Fi Mesh；BW21（RTL8735B）带 1080p 视频与 AI 视觉。' },
+      { id: 'wf_5g', unlocks: ['BW系列'], q: '设备要求必须连接 5GHz 路由器，以下哪款能支持？', options: ['BW16（2.4G/5G 双频）', 'Ai-M61（Wi-Fi 6 + BLE）', 'Ai-WB2（BL602 双模）'], answer: 0, tip: 'Ai-WB2 与 Ai-M6x 只工作在 2.4GHz；要连 5GHz 必须看 BW 双频系列。' },
+      { id: 'wf_metal', unlocks: ['Ai-WB2系列', 'BW系列'], q: '【规格书】全金属铝壳设备选模组天线形态，应该？', options: ['用 IPEX 外接天线引出壳外', '用 PCB 板载天线密封在壳内', '用陶瓷贴片天线贴在铝壳内壁'], answer: 0, tip: '金属外壳会屏蔽射频信号，PCB/陶瓷内置天线闷在金属壳内会严重衰减，需用 IPEX 引出。' },
+      { id: 'wf_at_sdk', unlocks: ['Ai-M61系列'], q: '【难懂术语】“AT 指令开发”和“SDK 二次开发”的区别？', options: ['AT 靠外接 MCU 控制；SDK 直接在模组写代码', 'AT 只能用于蓝牙连接；SDK 只能用于 Wi-Fi 配网', 'AT 无需串口就能通信；SDK 必须外挂单片机'], answer: 0, tip: '简单透传用 AT 固件最快；想省掉外部主控降低 BOM 成本，就直接在模组上用 SDK 开发。' },
+      { id: 'wf_bus', unlocks: ['Ai-M64系列'], q: '【硬件接口】UART、I2C、SPI 的典型分工是？', options: ['UART 调测/AT，I2C 挂多传感器，SPI 接屏幕', 'UART 接高清屏，I2C 传大视频，SPI 接电源线', 'UART 必须四线，I2C 仅挂单个，SPI 速度最慢'], answer: 0, tip: 'I2C 两根线靠地址挂多个低速传感器；SPI 速度高适合屏幕/Flash；UART 常用于日志和 AT 通信。' }
     ],
     5: [
-      { id: 'lr_ra01_ra08', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'Ra-01（SX1278）和 Ra-08（ASR6601）的核心区别是？', options: ['Ra-01 是纯 LoRa 射频，需外接 MCU；Ra-08 内置 MCU 和 LoRaWAN 协议栈', 'Ra-01 传 10 米，Ra-08 传 1000 公里', 'Ra-08 是蓝牙模组'], answer: 0, tip: 'Ra-01 只负责“把无线发出去”；Ra-08 能直接用 AT 指令标准接入 LoRaWAN 网络。' },
-      { id: 'lr_vs_wan', unlocks: ['LoRa系列', 'LoRaWAN系列', 'LoRaWAN网关系列'], q: '为什么“买了 LoRa 模组，不一定能直接连上 LoRaWAN 平台”？', options: ['LoRa 是底层调制技术，LoRaWAN 才是标准组网协议', 'LoRa 只能走 5G 频段', 'LoRa 必须配蓝牙网关'], answer: 0, tip: 'LoRa 像“修路技术”，LoRaWAN 才是“交通规则”。标准入网需支持 LoRaWAN 协议并配合网关。' },
-      { id: 'lr_gateway', unlocks: ['LoRaWAN网关系列'], q: 'LoRaWAN 网络里，网关负责什么？', options: ['收集周围节点的无线数据，转发给网络服务器', '给每个节点供电', '把 LoRa 信号转换成蓝牙给手机'], answer: 0, tip: '链路是：节点 → 网关 → 网络服务器 → 应用平台。网关本身不做业务逻辑。' },
-      { id: 'lr_sf', unlocks: ['LoRaWAN系列'], q: '【难懂术语】LoRa 的“扩频因子（SF7~SF12）”调得越大，会发生什么？', options: ['距离更远，但速率变慢、单次发送更费电', '距离变近但网速飞快', '只影响频率不影响距离'], answer: 0, tip: 'SF 越大相当于“把每个字拉长了大声喊”，抗干扰和距离提升，但空中时间变长。' },
-      { id: 'lr_class', unlocks: ['LoRaWAN网关系列'], q: '【难懂术语】LoRaWAN 的 Class A / B / C，哪种最省电？', options: ['Class A（发完数据只开很短的接收窗）', 'Class C（一直开着接收）', '三者一样'], answer: 0, tip: 'Class A 适合电池传感器；Class C 能随时收下行指令但功耗高，适合插电设备。' },
-      { id: 'bt_pb_tb', unlocks: ['PB系列', 'TB系列'], q: 'PB-03 和 TB-03F 都是蓝牙模组，怎么区分选型？', options: ['PB-03（奉加微 PHY6252，BLE 5.2）偏通用低功耗数传；TB-03F（泰凌微）偏蓝牙 Mesh 照明/天猫精灵', '两者芯片相同，程序可以互刷', 'PB-03 是 Wi-Fi 模组'], answer: 0, tip: '芯片厂不同，工具链和固件不兼容；多灯组网照明常见 TB 系列。' },
-      { id: 'bt_mesh', unlocks: ['TB系列'], q: '【难懂术语】“蓝牙 Mesh”解决的是什么问题？', options: ['让很多蓝牙设备互相接力组成网络，一次控制整屋的灯', '让蓝牙传输距离达到 10 公里', '让蓝牙可以打电话'], answer: 0, tip: '普通 BLE 多是一对一连接；Mesh 让设备之间转发消息，适合几十盏灯的照明网络。' },
-      { id: 'sg_sub1g', unlocks: ['SG系列'], q: 'SG-01 属于 Sub-1GHz 射频，相比 2.4GHz 最大的优势是？', options: ['频率低、穿墙绕射强，配合超低休眠功耗适合抄表和工业遥控', '速率更高，适合传视频', '不需要天线'], answer: 0, tip: 'SG-01（PAN3120）接收灵敏度 -121dBm、休眠约 300nA，主打“远、穿透、省电”，不是高速率。' },
-      { id: 'rf_dbm', unlocks: ['LoRa系列', 'SG系列'], q: '【规格书】A 模组接收灵敏度 -98 dBm，B 模组 -121 dBm，谁能收到更微弱的信号？', options: ['B 模组（负得越多越灵敏）', 'A 模组（数字更大）', '一样，只看发射功率'], answer: 0, tip: '接收灵敏度是“能听到的最小信号”，-121 dBm 比 -98 dBm 灵敏得多，通信距离也更远。' }
+      { id: 'lr_ra01_ra08', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'Ra-01（SX1278）和 Ra-08（ASR6601）的区别是？', options: ['Ra-01 需外接 MCU；Ra-08 内置 MCU 与协议栈', 'Ra-01 内置 LoRaWAN；Ra-08 仅支持蓝牙通信', 'Ra-01 工作在 2.4G；Ra-08 工作在 60GHz 频段'], answer: 0, tip: 'Ra-01 是纯射频透传模组；Ra-08 内置主控与 LoRaWAN 协议栈，可用 AT 指令标准入网。' },
+      { id: 'lr_vs_wan', unlocks: ['LoRa系列', 'LoRaWAN系列', 'LoRaWAN网关系列'], q: '为什么“买了 LoRa 模组不一定能直连 LoRaWAN 平台”？', options: ['LoRa 是调制技术，LoRaWAN 才是组网协议', 'LoRa 只能跑在 5G 频段，不兼容 Sub-1G 网关', 'LoRa 模组只能走蓝牙协议，无法连上云平台'], answer: 0, tip: 'LoRa 像“修路方式”，LoRaWAN 才是“交通规则”。标准入网需要支持 LoRaWAN 协议栈并配合网关。' },
+      { id: 'lr_gateway', unlocks: ['LoRaWAN网关系列'], q: 'LoRaWAN 网络中，网关的核心作用是什么？', options: ['汇聚节点无线数据并转发至服务器', '直接替代云平台存储全部业务账单', '把 433MHz 信号转换成 Wi-Fi 给手机'], answer: 0, tip: '链路是：节点 → 网关 → 网络服务器 → 应用平台。网关负责无线汇聚和协议转发。' },
+      { id: 'lr_sf', unlocks: ['LoRaWAN系列'], q: '【难懂术语】LoRa 的扩频因子（SF7~SF12）调大后会怎样？', options: ['距离更远、抗扰更强，但速率更慢更费电', '距离变近、穿透变弱，但传输速率成倍加快', '只改变通信加密等级，完全不影响传输距离'], answer: 0, tip: 'SF 越大相当于“拉长每个字大声喊”，抗干扰和距离提升，但空中发送时间变长、功耗升高。' },
+      { id: 'lr_class', unlocks: ['LoRaWAN网关系列'], q: '【难懂术语】LoRaWAN 的 Class A / B / C 中哪种最省电？', options: ['Class A（发完仅开极短接收窗）', 'Class B（按固定周期定时开窗）', 'Class C（全天候持续保持接收）'], answer: 0, tip: 'Class A 适合电池传感器；Class C 随时能收下行指令但功耗高，适合插电设备。' },
+      { id: 'bt_pb_tb', unlocks: ['PB系列', 'TB系列'], q: 'PB-03 与 TB-03F 同为蓝牙系列，主要选型差异是？', options: ['PB-03 偏通用 BLE 数传；TB-03F 偏 Mesh 照明', 'PB-03 走泰凌微方案；TB-03F 走奉加微方案', '两者硬件引脚和固件完全兼容，可直接互刷程序'], answer: 0, tip: 'PB-03（奉加微 PHY6252，BLE 5.2）偏通用低功耗数传；TB-03F（泰凌微）常用于蓝牙 Mesh 照明/天猫精灵。' },
+      { id: 'bt_mesh', unlocks: ['TB系列'], q: '【难懂术语】“蓝牙 Mesh”主要解决什么痛点？', options: ['让多台设备接力组网，实现全屋群控', '把单点蓝牙传输距离直接拉长到十公里', '让低功耗蓝牙无需配对直接传输高清视频'], answer: 0, tip: '普通 BLE 多为点对点连接；Mesh 让设备间互相转发消息，适合几十盏灯同时群控。' },
+      { id: 'sg_sub1g', unlocks: ['SG系列'], q: 'SG-01 属于 Sub-1GHz 射频，相比 2.4GHz 的优势是？', options: ['频率低穿墙绕射强，且休眠功耗低至微纳安级', '空中传输速率极高，适合直接推送高清视频流', '完全不需要外接或板载天线即可远距离通信'], answer: 0, tip: 'SG-01（PAN3120）灵敏度 -121dBm、休眠约 300nA，主打“穿透强、超省电”，适合抄表和遥控。' },
+      { id: 'rf_dbm', unlocks: ['LoRa系列', 'SG系列'], q: '【规格书】A 接收灵敏度 -98dBm，B 为 -121dBm，谁收得更远？', options: ['B 模组（负得越多代表越灵敏）', 'A 模组（数值更大代表能力强）', '两者完全相同（仅看发射功率）'], answer: 0, tip: '接收灵敏度是“能听到的最小信号门槛”，-121 dBm 比 -98 dBm 灵敏得多，距离也更远。' }
     ],
     1: [
-      { id: 'vc_01_02', unlocks: ['VC系列'], q: 'VC-01 和 VC-02 都用云知声 US516P6 做离线语音，区别在哪？', options: ['VC-01 可用 IO 更多；VC-02 体积更小（约 18×17mm）', 'VC-02 必须联网，VC-01 不用', 'VC-01 只支持英文'], answer: 0, tip: '识别能力相同，选型主要看结构空间和要控制的 IO 数量。' },
-      { id: 'vc_wake', unlocks: ['VC系列'], q: '【难懂术语】语音模组里“唤醒词”和“命令词”为什么要分开？', options: ['平时只听唤醒词更省电、防误触，唤醒后再识别命令词', '芯片一次只能记住一个字', '命令词必须连 4G'], answer: 0, tip: '先说唤醒词再说指令，可以避免日常聊天误触发。' },
-      { id: 'rd_01', unlocks: ['Rd-01系列'], q: 'Rd-01 和 Rd-03 都是 24GHz 雷达，Rd-01 最大的不同是？', options: ['Rd-01 集成了 BL602 Wi-Fi/BLE，雷达数据可直接上云，省掉外部 MCU', 'Rd-01 是 60GHz', 'Rd-01 不能检测静止的人'], answer: 0, tip: 'Rd-03 系列是纯雷达，要外接 MCU 读串口；Rd-01 是“雷达 + Wi-Fi/BLE”二合一。' },
-      { id: 'rd_03d', unlocks: ['Rd-03系列'], q: '空调想做“风随人动”，需要同时知道多个人的位置轨迹，Rd-03 家族里选谁？', options: ['Rd-03D（一发两收，多目标轨迹跟踪）', 'Rd-03L（超低功耗）', 'Rd-03（基础存在感应）'], answer: 0, tip: 'Rd-03D 能同时跟踪多个目标并给出坐标；Rd-03L 主打电池低功耗；Rd-03E 侧重精细测距/手势。' },
-      { id: 'rd_03l', unlocks: ['Rd-03系列'], q: '电池供电的智能猫眼要用 24G 雷达，Rd-03 家族里最合适的是？', options: ['Rd-03L（超低功耗）', 'Rd-03D（多目标）', 'Rd-6X（60G）'], answer: 0, tip: '电池设备首先看功耗，Rd-03L 就是为电池供电场景做的低功耗版本。' },
-      { id: 'rd_04', unlocks: ['Rd-04系列'], q: 'Rd-04 和 Rd-03 最大的区别是？', options: ['Rd-04 是 10GHz（X 波段）微波雷达，可集成光敏；Rd-03 是 24GHz', 'Rd-04 是 60GHz', 'Rd-04 是离线语音模组'], answer: 0, tip: '频段不同特性不同；Rd-04 加光敏常用于“天黑且有人才亮”的感应灯。' },
-      { id: 'rd_6x', unlocks: ['Rd-6X系列'], q: '为什么跌倒检测、手势识别更适合 60GHz 的 Rd-6X，而不是 24GHz？', options: ['60GHz 带宽大、波束窄，距离和角度分辨率更高', '60GHz 更便宜', '24GHz 检测不到人'], answer: 0, tip: '24G 擅长“有没有人”；60G 能看清“人在哪、做了什么动作”。' },
-      { id: 'rd_100', unlocks: ['Rd-100系列'], q: 'Rd-100 系列（如 Rd-101A）相比老款 Rd-03，主要升级在哪？', options: ['封装更小（Rd-101A 约 12×12mm），抗干扰与自动门限优化', '升级成了 60GHz', '增加了 GPS 定位'], answer: 0, tip: 'Rd-100 系列仍是 24GHz 人体存在雷达，适合结构空间更紧的面板和灯具。' },
-      { id: 'rd_doppler', unlocks: ['Rd-01系列'], q: '【难懂术语】毫米波雷达靠“多普勒效应”测什么？', options: ['通过反射波频率变化感知移动和呼吸微动', '给设备无线充电', '连接 Wi-Fi 路由器'], answer: 0, tip: '胸口随呼吸微微起伏也会让回波频率偏移，所以雷达能发现“坐着不动的人”。' },
-      { id: 'rd_sleep', unlocks: ['Rd-03系列'], q: '【规格书】电池供电产品看功耗表时，最关键盯哪个指标？', options: ['休眠电流（μA 级）和平均功耗', '只看最高主频', '只看工作温度上限'], answer: 0, tip: '电池设备大部分时间在休眠，10μA 和 500μA 的休眠电流，续航差几十倍。' }
+      { id: 'vc_01_02', unlocks: ['VC系列'], q: 'VC-01 与 VC-02 同用云知声 US516P6，主要区别是？', options: ['VC-01 可用 IO 更多；VC-02 体积更小', 'VC-01 仅离线识别；VC-02 必须连 Wi-Fi', 'VC-01 支持中文指令；VC-02 仅支持英文'], answer: 0, tip: '两款语音识别能力一致（均支持约 150 条离线词），选型主要看结构空间与 IO 数量。' },
+      { id: 'vc_wake', unlocks: ['VC系列'], q: '【难懂术语】语音模组把“唤醒词”和“命令词”分开的原因是？', options: ['平时仅听唤醒词，省电且防日常聊天误触', '芯片内存极小，同一时间只能记住一个词', '唤醒词走本地识别，命令词必须连 4G 识别'], answer: 0, tip: '先说唤醒词激活，再识别命令词，能大幅降低误触发率并节省功耗。' },
+      { id: 'rd_01', unlocks: ['Rd-01系列'], q: 'Rd-01 相比普通 24GHz 雷达（如 Rd-03），最大特点是？', options: ['集成 BL602 Wi-Fi/BLE，雷达数据可直接上云', '工作在 60GHz 频段，适合做高精度手势识别', '采用电池直驱方案，休眠功耗可低至微安级'], answer: 0, tip: 'Rd-01 是“24G 雷达 + Wi-Fi/BLE”融合模组，省掉外部 MCU 即可直连 App 调参和 OTA。' },
+      { id: 'rd_03d', unlocks: ['Rd-03系列'], q: '空调做“风随人动”需跟踪多个人位置，Rd-03 家族选？', options: ['Rd-03D（一发两收多目标跟踪）', 'Rd-03L（超低功耗电池存在感应）', 'Rd-03E（单目标基础微动检测）'], answer: 0, tip: 'Rd-03D 一发两收可同时给出多目标坐标轨迹；Rd-03L 主打电池低功耗；Rd-03E 侧重精细测距。' },
+      { id: 'rd_03l', unlocks: ['Rd-03系列'], q: '电池供电智能门锁/猫眼要加 24G 雷达，Rd-03 家族选？', options: ['Rd-03L（超低功耗版）', 'Rd-03D（多目标轨迹）', 'Rd-01（带 Wi-Fi 双模）'], answer: 0, tip: '电池供电场景优先控功耗，Rd-03L 专为电池设备做了低功耗优化。' },
+      { id: 'rd_04', unlocks: ['Rd-04系列'], q: 'Rd-04 与 Rd-03 的核心差异在于？', options: ['Rd-04 是 10GHz 微波，可集成光敏控制', 'Rd-04 是 60GHz 毫米波，支持跌倒检测', 'Rd-04 是离线语音模组，支持方言自学习'], answer: 0, tip: 'Rd-04 工作在 10GHz（X 波段），常结合光敏电阻实现“天黑且有人才亮”。' },
+      { id: 'rd_6x', unlocks: ['Rd-6X系列'], q: '为什么跌倒检测、手势识别更推荐 60GHz 的 Rd-6X？', options: ['60GHz 带宽大波束窄，距离和角度分辨率高', '60GHz 穿墙能力最强，隔着承重墙也能测', '24GHz 无法检测静止呼吸，只能靠 60GHz'], answer: 0, tip: '24G 擅长“有没有人”；60G 波长更短分辨率更高，能看清姿态变化与跌倒。' },
+      { id: 'rd_100', unlocks: ['Rd-100系列'], q: '新一代 Rd-100 系列（如 Rd-101A）相比老款 Rd-03 升级在哪？', options: ['封装更小（约 12×12mm），抗干扰优化', '频段直接升级为 60GHz，支持手势识别', '内置了 GNSS 卫星芯片，支持户外定位'], answer: 0, tip: 'Rd-100 系列仍是 24GHz 存在雷达，主打更小体积、更好抗干扰与自动门限。' },
+      { id: 'rd_doppler', unlocks: ['Rd-01系列'], q: '【难懂术语】毫米波雷达利用“多普勒效应”检测什么？', options: ['靠回波频率偏移感知移动与呼吸微动', '靠红外热释电温度变化判断人体经过', '靠发射超声波测量物体表面颜色反射'], answer: 0, tip: '人静坐时的胸口呼吸微动也会引起雷达回波频偏，因此比普通 PIR 红外更稳。' },
+      { id: 'rd_sleep', unlocks: ['Rd-03系列'], q: '【规格书】评估电池设备续航时，最该盯住功耗表哪一项？', options: ['深度休眠电流（μA 级）与平均功耗', '芯片标称的最高工作主频（MHz 级）', '模组允许的最高工作环境温度（℃）'], answer: 0, tip: '电池设备 99% 时间在休眠，休眠电流差几十倍，电池寿命就差几十倍。' }
     ],
     2: [
-      { id: 'bu_chip', unlocks: ['BU系列'], q: 'BU01 和 BU03 的核心芯片分别是？', options: ['BU01 用 DW1000，BU03 用新一代 DW3000', 'BU01 用 ESP32，BU03 用 STM32', '两者都用 DW1000'], answer: 0, tip: 'BU01 基于 DW1000（802.15.4-2011）；BU03 基于 DW3000（支持 802.15.4z）。' },
-      { id: 'bu_power', unlocks: ['BU系列'], q: '纽扣电池 UWB 工牌，BU01 休眠 <1mA、BU03 休眠 <1μA，选谁？', options: ['BU03（微安级，省电上千倍）', 'BU01', '一样'], answer: 0, tip: '1mA = 1000μA。BU03 专为纽扣电池/可穿戴标签优化。' },
-      { id: 'bu_pin', unlocks: ['BU系列'], q: '老产品用 BU01，想直接把 BU03 焊上去开启 PDOA，行吗？', options: ['不行，两者引脚不兼容要改板；但 BU03 确实支持 TDOA/PDOA', '可以，引脚一样', 'BU01 才支持 PDOA'], answer: 0, tip: 'BU01（Ch2~Ch5）与 BU03（Ch5、Ch9）平台和引脚不同，不能 Pin-to-Pin 替换。' },
-      { id: 'uwb_vs_gps', unlocks: ['BU系列', 'GP系列'], q: '地下仓库叉车防撞要 10cm 级定位，为什么不用 GP 系列而用 BU 系列？', options: ['室内收不到卫星，UWB 可达约 10cm', 'GPS 只能用在手机上', 'UWB 能直连 4G 基站'], answer: 0, tip: 'GNSS 依赖室外卫星且是米级；室内厘米级要靠 UWB 基站 + 标签。' },
-      { id: 'gp_01_02', unlocks: ['GP系列'], q: 'GP-01 和 GP-02 都是 GPS + 北斗多模定位，选型差别是？', options: ['GP-02 尺寸更小（约 10.3×9.9mm），适合小型追踪器；GP-01 约 16.2×12.2mm', 'GP-02 只支持 GPS', 'GP-01 是 UWB 模组'], answer: 0, tip: '定位能力相近，主要看产品内部空间：宠物项圈、迷你追踪器优先 GP-02。' },
-      { id: 'gp_ttff', unlocks: ['GP系列'], q: '【规格书】GNSS 的“冷启动”和“热启动”差在哪？', options: ['冷启动没有星历要几十秒；热启动有缓存只要 1~2 秒', '冷启动指冬天', '热启动耗电多 10 倍'], answer: 0, tip: '长时间断电后没有卫星星历叫冷启动；刚关机不久星历还在叫热启动。' },
-      { id: 'uwb_tof', unlocks: ['BU系列'], q: '【难懂术语】UWB 为什么比蓝牙 RSSI 定位准得多？', options: ['UWB 用纳秒级飞行时间（TOF）测距，不靠信号强弱猜', 'UWB 发射功率更大', 'UWB 用摄像头定位'], answer: 0, tip: 'RSSI 一被人挡住就变弱；TOF 用“光速 × 飞行时间”算距离，稳定得多。' },
-      { id: 'uwb_anchor', unlocks: ['BU系列'], q: '【难懂术语】UWB 系统里的“基站 Anchor”和“标签 Tag”怎么分？', options: ['基站固定在已知位置，标签戴在人或物上移动', '标签固定，基站拿在手里', '都要插 SIM 卡'], answer: 0, tip: '墙角装 3~4 个基站，人员或叉车戴标签，就能算出实时坐标。' }
+      { id: 'bu_chip', unlocks: ['BU系列'], q: 'BU01 与 BU03 两款 UWB 模组的核心芯片分别是？', options: ['BU01 用 DW1000，BU03 用 DW3000', 'BU01 用 DW3000，BU03 用 DW1000', 'BU01 用 ESP32，BU03 用 BL618'], answer: 0, tip: 'BU01 基于 DW1000（802.15.4-2011）；BU03 升级为 DW3000（802.15.4z）。' },
+      { id: 'bu_power', unlocks: ['BU系列'], q: '纽扣电池供电的 UWB 工牌，BU01 与 BU03 怎么选？', options: ['选 BU03（休眠 <1μA，微安级超省电）', '选 BU01（休眠 <1mA，毫安级更稳定）', '两款休眠功耗完全相同，只看价格即可'], answer: 0, tip: '1mA = 1000μA。BU03 休眠 <1μA，专为纽扣电池/可穿戴标签优化，还带硬件 AES-256 加密。' },
+      { id: 'bu_pin', unlocks: ['BU系列'], q: '旧板子焊的 BU01，想直接换焊 BU03 并开启 PDOA，行吗？', options: ['不行，两者引脚不兼容须重新画板', '可以，两者封装引脚完全 Pin-to-Pin', '不行，只有 BU01 才支持 PDOA 测角'], answer: 0, tip: 'BU01（Ch2~Ch5）与 BU03（Ch5/Ch9）平台与封装引脚均不同，不可直接替换；PDOA 是 BU03 支持的特性。' },
+      { id: 'uwb_vs_gps', unlocks: ['BU系列', 'GP系列'], q: '地下仓库叉车 10cm 防撞，为什么选 BU 而不用 GP？', options: ['室内无卫星信号，且 UWB 精度达 10cm', 'GPS 仅支持手机使用，不支持工业终端', 'UWB 可直接连接运营商 4G 基站做定位'], answer: 0, tip: 'GNSS 依赖室外卫星且精度在米级；室内厘米级需要 UWB 基站 + 标签。' },
+      { id: 'gp_01_02', unlocks: ['GP系列'], q: 'GP-01 与 GP-02 同为多模卫星定位，选型区别是？', options: ['GP-02 体积更小（约 10.3×9.9mm）', 'GP-02 仅支持 GPS 单模，不支持北斗', 'GP-01 是 UWB 定位，GP-02 是雷达定位'], answer: 0, tip: '两者均基于多模 GNSS SoC，主要区别在封装尺寸（GP-01 约 16.2×12.2mm，GP-02 更迷你）。' },
+      { id: 'gp_ttff', unlocks: ['GP系列'], q: '【规格书】GNSS 的“冷启动”比“热启动”慢很多的原因是？', options: ['冷启动无星历缓存需重新搜星几十秒', '冷启动时天线发射功率只有热启动一成', '热启动无需接收卫星信号即可直接定位'], answer: 0, tip: '长期断电没有卫星星历表叫冷启动；刚关机不久星历仍在缓存叫热启动（1~2 秒定位）。' },
+      { id: 'uwb_tof', unlocks: ['BU系列'], q: '【难懂术语】UWB 比蓝牙 RSSI 定位精准得多的原理是？', options: ['UWB 靠纳秒级飞行时间（TOF）测距', 'UWB 靠提升十倍发射功率强行穿墙', 'UWB 靠读取周围 Wi-Fi 路由器 MAC 地址'], answer: 0, tip: 'RSSI 靠“信号强弱”估算，人一遮挡就漂移；TOF 用“光速 × 飞行时间”算距离，抗多径极强。' },
+      { id: 'uwb_anchor', unlocks: ['BU系列'], q: '【难懂术语】UWB 系统里的“基站 Anchor”和“标签 Tag”是指？', options: ['基站固定在已知坐标，标签随人车移动', '标签固定在墙角，基站由人员随身佩戴', '两者都需要插 SIM 卡并通过 4G 互相测距'], answer: 0, tip: '墙角固定 3~4 个基站（Anchor），移动人员/叉车佩戴标签（Tag）即可解算位置。' }
     ],
     3: [
-      { id: 'ai_wv_bv', unlocks: ['Ai-WV01系列', 'Ai-BV01系列'], q: 'Ai-WV01 和 Ai-BV01 都是 AI 语音模组，怎么区分？', options: ['Ai-WV01 走 Wi-Fi + BLE 连云端大模型；Ai-BV01 是蓝牙 5.4 双模，偏蓝牙音频/通话', 'Ai-BV01 是 AI 视觉模组', '两者都不支持语音'], answer: 0, tip: '注意：Ai-BV01 不是视觉模组！要摄像头 + AI 视觉，看 BW21。' },
-      { id: 'ai_wv01', unlocks: ['Ai-WV01系列'], q: 'Ai-WV01 的“语音打断”功能是指什么？', options: ['AI 正在说话时，用户插话能立即打断并听新指令', '说话时自动静音麦克风', '把语音转成文字发邮件'], answer: 0, tip: 'Ai-WV01（BL602 + VB6824）带降噪、回声消除，所以设备自己出声时也能听清用户。' },
-      { id: 'ai_pal', unlocks: ['AiPi-PalChat系列'], q: 'AiPi-PalChat 和 Ai-WV01 的关系最接近哪种说法？', options: ['PalChat 是开发板，开箱即用接智能体；Ai-WV01 是要焊到自己板子上的模组', 'PalChat 是芯片，WV01 是开发板', '两者没有关系'], answer: 0, tip: '做原型先用开发板验证，量产再选模组画板，这是硬件项目的常见路径。' },
-      { id: 'ai_bw21', unlocks: ['BW系列'], q: '可视门铃要摄像头 + 1080p 视频 + 端侧人脸/物体识别，选哪款？', options: ['BW21（RTL8735B）', 'Ai-BV01', 'Ai-WV01'], answer: 0, tip: 'BW21 带摄像头接口、视频编解码和 AI 加速；Ai-BV01/WV01 是语音方向。' },
-      { id: 'ai_mcp', unlocks: ['九章验证板'], q: '【难懂术语】“MCP（Model Context Protocol）”在 AI 硬件里起什么作用？', options: ['让大模型用统一标准调用外部工具、读取传感器或控制硬件', '蓝牙音频压缩格式', '锂电池快充协议'], answer: 0, tip: 'MCP 像 AI 世界的“USB-C 接口”，九章验证板就是用来验证这类端云联动的。' },
-      { id: 'ai_edge', unlocks: ['Ai-WV01系列', 'AiPi-PalChat系列'], q: '【难懂术语】AI 语音硬件为什么常把“唤醒”放本地，把“复杂问答”放云端？', options: ['本地响应快、省流量、保护隐私；云端大模型知识多、算力强', '本地芯片不能处理声音', '云端不能处理文字'], answer: 0, tip: '这叫端云协同：端侧负责低延迟触发，云端负责理解和生成。' },
-      { id: 'ai_ota', unlocks: ['Ai-WV01系列'], q: '【难懂术语】“OTA 升级”是什么意思？', options: ['不拆机不插线，通过无线网络远程更新固件', '一种视频分辨率', '过热自动关机'], answer: 0, tip: '产品卖出后还能远程推送新功能、修 Bug。' }
+      { id: 'ai_wv_bv', unlocks: ['Ai-WV01系列', 'Ai-BV01系列'], q: 'Ai-WV01 与 Ai-BV01 同为 AI 语音模组，主要区别是？', options: ['Ai-WV01 走 Wi-Fi 连云；Ai-BV01 偏蓝牙通话', 'Ai-WV01 是纯离线语音；Ai-BV01 是视觉模组', 'Ai-WV01 仅支持蓝牙；Ai-BV01 仅支持 433MHz'], answer: 0, tip: 'Ai-WV01（BL602+VB6824）走 Wi-Fi+BLE 对接大模型；Ai-BV01（VB7014F）主打双模蓝牙 5.4 高清通话与混合识别。' },
+      { id: 'ai_wv01', unlocks: ['Ai-WV01系列'], q: 'Ai-WV01 提到的“语音打断”功能是指什么？', options: ['设备播报时用户插话可立刻打断并响应', '用户说话时自动切断麦克风防止回声', '将语音直接转换成文本并自动发送邮件'], answer: 0, tip: '依靠本地回声消除（AEC）和降噪算法，设备自己出声时也能听清用户插话。' },
+      { id: 'ai_pal', unlocks: ['AiPi-PalChat系列'], q: 'AiPi-PalChat 与 Ai-WV01 在项目开发中的关系是？', options: ['PalChat 是开箱即用开发板；WV01 是贴片模组', 'PalChat 是底层语音芯片；WV01 是成品外壳', 'PalChat 仅用于 UWB 定位；WV01 用于雷达'], answer: 0, tip: '做原型验证先用开发板快速接小智 AI 等智能体，量产再选模组画板。' },
+      { id: 'ai_bw21', unlocks: ['BW系列'], q: '可视门铃要摄像头 + 1080p 视频 + 端侧视觉识别，选谁？', options: ['BW21（RTL8735B）', 'Ai-BV01（VB7014F）', 'Ai-WV01（BL602+VB6824）'], answer: 0, tip: 'BW21 才带摄像头接口、1080p 视频编解码与边缘 AI 视觉；Ai-BV01/WV01 是语音方向。' },
+      { id: 'ai_mcp', unlocks: ['九章验证板'], q: '【难懂术语】“MCP（Model Context Protocol）”在 AI 硬件中的作用是？', options: ['让大模型按统一标准调用硬件与外部工具', '一种专用于蓝牙耳机的无损音频压缩格式', '一种控制锂电池快速充电的底层硬件协议'], answer: 0, tip: 'MCP 像 AI 世界的“USB-C 接口”，九章验证板正是用来跑通大模型通过 MCP 控制硬件的原型。' },
+      { id: 'ai_edge', unlocks: ['Ai-WV01系列', 'AiPi-PalChat系列'], q: '【难懂术语】AI 硬件常把“唤醒”放端侧、“复杂对话”放云端，因为？', options: ['端侧唤醒快且省流量；云端大模型知识强', '端侧芯片无法录音；云端无法输出文本', '云端不支持音频流；端侧无法做降噪处理'], answer: 0, tip: '端云协同兼顾低延迟隐私触发与云端强推理能力。' },
+      { id: 'ai_ota', unlocks: ['Ai-WV01系列'], q: '【难懂术语】AI 终端支持的“OTA 升级”是指？', options: ['不拆机不插线，通过网络远程更新固件', '将普通标清摄像头升级为 4K 超清画质', '设备温度过高时自动触发远程断电保护'], answer: 0, tip: 'Over-The-Air（空中下载）：产品交付后仍可持续远程迭代功能与修 Bug。' }
     ],
     4: [
-      { id: 'sol_4g_lora', unlocks: ['4G远程方案', 'LoRaWAN方案'], q: '野外单点无 Wi-Fi 泵站 vs 200 亩大棚 100 个采集点，分别选什么方案？', options: ['单点选 4G远程方案，百点选 LoRaWAN方案', '全部用蓝牙直连手机', '全部用 UWB'], answer: 0, tip: '零散单点直接走蜂窝上云；多节点园区自建 LoRaWAN 网关更省流量和功耗。' },
-      { id: 'sol_uwb_loc', unlocks: ['UWB方案', '定位器方案'], q: '车间人员厘米级电子围栏 vs 物流箱跨省追踪，分别交付哪套方案？', options: ['车间用 UWB方案，跨省用定位器方案', '全部用离线语音', '全部用 Rd-04'], answer: 0, tip: '室内厘米级靠基站 + 标签；户外广域靠蜂窝 + GNSS 的成品定位器。' },
-      { id: 'sol_mqtt', unlocks: ['4G远程方案'], q: '【难懂术语】物联网常用的“MQTT”和“心跳包”是干嘛的？', options: ['MQTT 轻量省流量；心跳包定期报平安，防止连接被断开', 'MQTT 用来传 4K 视频', '心跳包只用在心率手环上'], answer: 0, tip: '长连接长时间不说话会被网络踢下线，所以设备隔一段时间发个极小的心跳包。' },
-      { id: 'sol_cat1', unlocks: ['4G远程方案', '定位器方案'], q: '【选型常识】4G Cat.1 和 NB-IoT 怎么选？', options: ['Cat.1 速率高可实时控制；NB-IoT 极省电但只适合小包慢传', 'NB-IoT 可以看直播', 'Cat.1 不能插物联网卡'], answer: 0, tip: '实时定位、远程控制多用 Cat.1；几个月才报一次数的水表、烟感多用 NB-IoT。' },
-      { id: 'sol_transparent', unlocks: ['LoRaWAN方案'], q: '【难懂术语】“透传模式”是什么意思？', options: ['模组不改内容，串口收到什么就原样发出去', '把外壳做成透明的', '把加密数据公开'], answer: 0, tip: '透传模式下模组像一根“无形的线”，开发者不用关心底层协议封装。' },
-      { id: 'sol_bom', unlocks: ['UWB方案', '定位器方案'], q: '【商业术语】客户常问的“BOM 成本”指什么？', options: ['所有元器件、模组、外壳等物料的总采购成本', '广告预算', '服务器月租'], answer: 0, tip: '集成度高的模组（比如自带 MCU 的 Ra-08、自带 Wi-Fi 的 Rd-01）能帮客户省外围器件，压低 BOM。' }
+      { id: 'sol_4g_lora', unlocks: ['4G远程方案', 'LoRaWAN方案'], q: '野外单点水泵 vs 200 亩大棚百个节点，方案怎么配？', options: ['单点选 4G 远程方案，百点选 LoRaWAN 方案', '单点选蓝牙 Mesh，百点全部用 UWB 基站', '单点选离线语音 VC，百点全部插 4G 流量卡'], answer: 0, tip: '零散单点无宽带直接上 4G；百点园区自建 LoRaWAN 网关更省流量与功耗。' },
+      { id: 'sol_uwb_loc', unlocks: ['UWB方案', '定位器方案'], q: '车间人员防撞围栏 vs 跨省冷链箱追踪，分别交付？', options: ['车间交付 UWB 方案，跨省交付定位器方案', '车间交付定位器方案，跨省交付蓝牙 Mesh', '两者全部交付纯离线语音与 10G 雷达方案'], answer: 0, tip: '室内厘米级靠 UWB 基站 + 标签；户外跨省广域靠蜂窝 + GNSS 成品定位器。' },
+      { id: 'sol_mqtt', unlocks: ['4G远程方案'], q: '【难懂术语】物联网协议“MQTT”与“心跳包”的作用是？', options: ['MQTT 轻量省流量；心跳包维持长连接在线', 'MQTT 专传 4K 视频；心跳包专测人体心率', 'MQTT 用于蓝牙配网；心跳包用于本地存储'], answer: 0, tip: '弱网环境用轻量 MQTT，配合定时发送极小“心跳包”防止被运营商网关踢下线。' },
+      { id: 'sol_cat1', unlocks: ['4G远程方案', '定位器方案'], q: '【选型常识】4G Cat.1 与 NB-IoT 的典型适用场景区别是？', options: ['Cat.1 速率高适合实时控制；NB-IoT 极省电', 'NB-IoT 带宽高可推视频；Cat.1 只能发短信', 'NB-IoT 无法穿透地下室；Cat.1 不需物联网卡'], answer: 0, tip: '实时追踪/语音/扫码多用 Cat.1；几个月才报一次数据的水表/烟感多用 NB-IoT。' },
+      { id: 'sol_transparent', unlocks: ['LoRaWAN方案'], q: '【难懂术语】串口通信里的“透传模式”是什么意思？', options: ['模组不改写内容，串口收到什么原样发走', '把设备塑料外壳做成透明材质方便观察灯效', '跳过所有无线加密，把报文以明文广播出去'], answer: 0, tip: '透传模式下模组像一根“无形的线”，开发者不必关心底层协议封装。' },
+      { id: 'sol_bom', unlocks: ['UWB方案', '定位器方案'], q: '【商业术语】硬件客户常讨论的“BOM 成本”是指？', options: ['产品所有元器件、模组与结构件物料总成本', '产品在海外社媒平台投放广告的推广总预算', '物联网平台按设备数量收取的年度云服务费'], answer: 0, tip: 'Bill of Materials（物料清单）。高集成模组能省外围器件，帮客户压低 BOM。' }
     ]
   };
 
