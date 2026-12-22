@@ -828,7 +828,7 @@
     order: -1;
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr 1.35fr;
+    grid-template-columns: 1fr 1fr 1.1fr 1.25fr;
     gap: 8px;
   }
 
@@ -903,7 +903,7 @@
     { id: 'LoRa系列', world: 5, cat: '通信类', desc: 'Ra-01/Ra-02（SX1278，433MHz）：纯 LoRa 射频模组，SPI 接口，需外接 MCU 跑协议，适合点对点远距透传。' },
     { id: 'LoRaWAN系列', world: 5, cat: '通信类', desc: 'Ra-08 系列（ASR6601）：内置 MCU 与 LoRaWAN 协议栈，AT 指令即可标准入网，省掉外部主控。' },
     { id: 'LoRaWAN网关系列', world: 5, cat: '通信类', desc: '汇聚大量 LoRaWAN 节点数据，转发给网络服务器/平台的“基站”，节点多时必须有它。' },
-    { id: 'PB系列', world: 5, cat: '通信类', desc: 'PB-03（奉加微 PHY6252）：BLE 5.2，最多 19 个 IO，支持 FOTA，适合通用低功耗蓝牙数传/传感器。' },
+    { id: 'PB系列', world: 5, cat: '通信类', desc: 'PB-03（奉加微 PHY6252）：BLE 5.4，最多 19 个 IO，支持 FOTA，适合通用低功耗蓝牙数传/传感器。' },
     { id: 'TB系列', world: 5, cat: '通信类', desc: 'TB-03F/TB-04（泰凌微 TLSR 系列）：蓝牙 Mesh 组网，常用于天猫精灵生态的球泡灯、吸顶灯、开关面板。' },
     { id: 'SG系列', world: 5, cat: '通信类', desc: 'Sub-1GHz 射频系列，如 Ai-SG01（磐启微 PAN3120）：接收灵敏度 -121dBm、发射 +20dBm、休眠约 300nA，适合抄表、工业遥控。' },
     // 感知森林（id 1）
@@ -1004,7 +1004,7 @@
         { id: 'ra01', label: 'Ra-01', hint: 'SX1278 · 纯 LoRa 透传，需外接 MCU' },
         { id: 'ra08', label: 'Ra-08', hint: 'ASR6601 · 内置 MCU + LoRaWAN' },
         { id: 'lgw', label: 'LoRaWAN网关', hint: '汇聚节点 → 网络服务器' },
-        { id: 'pb03', label: 'PB-03', hint: 'PHY6252 · BLE 5.2 低功耗数传' },
+        { id: 'pb03', label: 'PB-03', hint: 'PHY6252 · BLE 5.4 低功耗数传' },
         { id: 'tb03', label: 'TB-03F', hint: '泰凌微 · 蓝牙 Mesh 照明' },
         { id: 'sg01', label: 'Ai-SG01', hint: 'PAN3120 · Sub-1G 超低功耗' }
       ],
@@ -1012,7 +1012,7 @@
         { need: 'ra01', scene: 'greenhouse', label: '两栋楼之间点对点透传', tip: '只要两点之间远距透传、已有 MCU 跑自己的协议，用纯射频【Ra-01】（SX1278）最省！' },
         { need: 'ra08', scene: 'farm_lora', label: '节点要标准接入LoRaWAN', tip: '要标准入网又不想外加主控，选内置 MCU + LoRaWAN 协议栈的【Ra-08】！' },
         { need: 'lgw', scene: 'farm_lora', label: '200个节点没地方汇聚', tip: '节点再多也得有人收数据，转发给网络服务器靠【LoRaWAN网关】！' },
-        { need: 'pb03', scene: 'ble_lock', label: '体脂秤蓝牙连手机App', tip: '单点低功耗蓝牙数传、需要 FOTA 升级，选 BLE 5.2 的【PB-03】！' },
+        { need: 'pb03', scene: 'ble_lock', label: '体脂秤蓝牙连手机App', tip: '单点低功耗蓝牙数传、需要 FOTA 升级，选 BLE 5.4 的【PB-03】！' },
         { need: 'tb03', scene: 'kitchen', label: '天猫精灵控制20盏球泡灯', tip: '多灯蓝牙 Mesh 组网 + 天猫精灵生态，选泰凌微方案的【TB-03F】！' },
         { need: 'sg01', scene: 'garage', label: '地下室水表电池用5年', tip: 'Sub-1G 穿透强、休眠约 300nA，抄表/工业遥控选【Ai-SG01】！' }
       ]
@@ -1133,10 +1133,14 @@
       { id: 'lr_gateway', unlocks: ['LoRaWAN网关系列'], q: 'LoRaWAN 网络中，网关的核心作用是什么？', options: ['汇聚节点无线数据并转发至服务器', '直接替代云平台存储全部业务账单', '把 433MHz 信号转换成 Wi-Fi 给手机'], answer: 0, tip: '链路是：节点 → 网关 → 网络服务器 → 应用平台。网关负责无线汇聚和协议转发。' },
       { id: 'lr_sf', unlocks: ['LoRaWAN系列'], q: '【难懂术语】LoRa 的扩频因子（SF7~SF12）调大后会怎样？', options: ['距离更远、抗扰更强，但速率更慢更费电', '距离变近、穿透变弱，但传输速率成倍加快', '只改变通信加密等级，完全不影响传输距离'], answer: 0, tip: 'SF 越大相当于“拉长每个字大声喊”，抗干扰和距离提升，但空中发送时间变长、功耗升高。' },
       { id: 'lr_class', unlocks: ['LoRaWAN网关系列'], q: '【难懂术语】LoRaWAN 的 Class A / B / C 中哪种最省电？', options: ['Class A（发完仅开极短接收窗）', 'Class B（按固定周期定时开窗）', 'Class C（全天候持续保持接收）'], answer: 0, tip: 'Class A 适合电池传感器；Class C 随时能收下行指令但功耗高，适合插电设备。' },
-      { id: 'bt_pb_tb', unlocks: ['PB系列', 'TB系列'], q: 'PB-03 与 TB-03F 同为蓝牙系列，主要选型差异是？', options: ['PB-03 偏通用 BLE 数传；TB-03F 偏 Mesh 照明', 'PB-03 走泰凌微方案；TB-03F 走奉加微方案', '两者硬件引脚和固件完全兼容，可直接互刷程序'], answer: 0, tip: 'PB-03（奉加微 PHY6252，BLE 5.2）偏通用低功耗数传；TB-03F（泰凌微）常用于蓝牙 Mesh 照明/天猫精灵。' },
+      { id: 'bt_pb_tb', unlocks: ['PB系列', 'TB系列'], q: 'PB-03 与 TB-03F 同为蓝牙系列，主要选型差异是？', options: ['PB-03 偏通用 BLE 数传；TB-03F 偏 Mesh 照明', 'PB-03 走泰凌微方案；TB-03F 走奉加微方案', '两者硬件引脚和固件完全兼容，可直接互刷程序'], answer: 0, tip: 'PB-03（奉加微 PHY6252，BLE 5.4）偏通用低功耗数传；TB-03F（泰凌微）常用于蓝牙 Mesh 照明/天猫精灵。' },
       { id: 'bt_mesh', unlocks: ['TB系列'], q: '【难懂术语】“蓝牙 Mesh”主要解决什么痛点？', options: ['让多台设备接力组网，实现全屋群控', '把单点蓝牙传输距离直接拉长到十公里', '让低功耗蓝牙无需配对直接传输高清视频'], answer: 0, tip: '普通 BLE 多为点对点连接；Mesh 让设备间互相转发消息，适合几十盏灯同时群控。' },
       { id: 'sg_sub1g', unlocks: ['SG系列'], q: 'Ai-SG01 属于 Sub-1GHz 射频，相比 2.4GHz 的优势是？', options: ['频率低穿墙绕射强，且休眠功耗低至微纳安级', '空中传输速率极高，适合直接推送高清视频流', '完全不需要外接或板载天线即可远距离通信'], answer: 0, tip: 'Ai-SG01（PAN3120）灵敏度 -121dBm、休眠约 300nA，主打“穿透强、超省电”，适合抄表和遥控。' },
-      { id: 'rf_dbm', unlocks: ['LoRa系列', 'SG系列'], q: '【规格书】A 接收灵敏度 -98dBm，B 为 -121dBm，谁收得更远？', options: ['B 模组（负得越多代表越灵敏）', 'A 模组（数值更大代表能力强）', '两者完全相同（仅看发射功率）'], answer: 0, tip: '接收灵敏度是“能听到的最小信号门槛”，-121 dBm 比 -98 dBm 灵敏得多，距离也更远。' }
+      { id: 'rf_dbm', unlocks: ['LoRa系列', 'SG系列'], q: '【规格书】A 接收灵敏度 -98dBm，B 为 -121dBm，谁收得更远？', options: ['B 模组（负得越多代表越灵敏）', 'A 模组（数值更大代表能力强）', '两者完全相同（仅看发射功率）'], answer: 0, tip: '接收灵敏度是“能听到的最小信号门槛”，-121 dBm 比 -98 dBm 灵敏得多，距离也更远。' },
+      { id: 'exam_ra08h_eu', unlocks: ['LoRaWAN系列'], q: '【考核】国内测通 Ra-08（470MHz），下月发德国样品能直接发货吗？', options: ['不能，德国属 EU868 须换用 Ra-08H', '可以，LoRaWAN 全球频段完全通用免改', '不能，德国必须改用 2.4GHz 的 Ra-01'], answer: 0, tip: '德国/欧洲合法免许可频段为 EU868（868MHz），国内 470MHz 在当地不合规且连不上网关，须换用支持 803–930MHz 的 Ra-08H。' },
+      { id: 'exam_ble_adv', unlocks: ['PB系列'], q: '【考核】BLE 低功耗蓝牙的“广播”和“连接”分别用于什么阶段？', options: ['广播用于扫描发现，连接后双向传配置', '广播用于双向传固件，连接用于发信标', '两者都能直接做 FOTA 升级，无本质差异'], answer: 0, tip: '未连接前靠“广播”被手机扫描发现；建立“连接”后才能双向收发配置参数或做 FOTA 升级。' },
+      { id: 'exam_tb_pwm', unlocks: ['TB系列'], q: '【考核】智能吸顶灯要天猫精灵直连 + 6 路 PWM 调光调色温，选谁？', options: ['TB-03F（泰凌微 Mesh + 6 路 PWM）', 'PB-03（奉加微通用 BLE 5.4 数传）', 'Ra-08（ASR6601 LoRaWAN 节点）'], answer: 0, tip: 'TB-03F 基于泰凌微 TLSR 方案，原生支持 6 路 PWM 调光且专门适配天猫精灵蓝牙 Mesh 照明生态。' },
+      { id: 'exam_hw_5v_metal', unlocks: ['PB系列'], q: '【考核】PB-03 串口直连 5V 单片机且 PCB 天线闷在金属盒里，会怎样？', options: ['5V 易烧 3.3V 引脚，金属壳会屏蔽信号', '5V 可提升通信距离，金属盒能增强反射', '串口直连完全正常，仅需把波特率调低'], answer: 0, tip: '模组 IO 为 3.3V 电平，接 5V 主控须加电平转换；全金属盒会屏蔽射频，须改用 IPEX 外接天线引出壳外。' }
     ],
     1: [
       { id: 'vc_01_02', unlocks: ['VC系列'], q: 'VC-01 与 VC-02 同用云知声 US516P6，主要区别是？', options: ['VC-01 可用 IO 更多；VC-02 体积更小', 'VC-01 仅离线识别；VC-02 必须连 Wi-Fi', 'VC-01 支持中文指令；VC-02 仅支持英文'], answer: 0, tip: '两款语音识别能力一致（均支持约 150 条离线词），选型主要看结构空间与 IO 数量。' },
@@ -1148,7 +1152,10 @@
       { id: 'rd_6x', unlocks: ['Rd-6X系列'], q: '为什么跌倒检测、手势识别更推荐 60GHz 的 Rd-6X？', options: ['60GHz 带宽大波束窄，距离和角度分辨率高', '60GHz 穿墙能力最强，隔着承重墙也能测', '24GHz 无法检测静止呼吸，只能靠 60GHz'], answer: 0, tip: '24G 擅长“有没有人”；60G 波长更短分辨率更高，能看清姿态变化与跌倒。' },
       { id: 'rd_100', unlocks: ['Rd-100系列'], q: '新一代 Rd-100 系列（如 Rd-101A）相比老款 Rd-03 升级在哪？', options: ['封装更小（约 12×12mm），抗干扰优化', '频段直接升级为 60GHz，支持手势识别', '内置了 GNSS 卫星芯片，支持户外定位'], answer: 0, tip: 'Rd-100 系列仍是 24GHz 存在雷达，主打更小体积、更好抗干扰与自动门限。' },
       { id: 'rd_doppler', unlocks: ['Rd-01系列'], q: '【难懂术语】毫米波雷达利用“多普勒效应”检测什么？', options: ['靠回波频率偏移感知移动与呼吸微动', '靠红外热释电温度变化判断人体经过', '靠发射超声波测量物体表面颜色反射'], answer: 0, tip: '人静坐时的胸口呼吸微动也会引起雷达回波频偏，因此比普通 PIR 红外更稳。' },
-      { id: 'rd_sleep', unlocks: ['Rd-03系列'], q: '【规格书】评估电池设备续航时，最该盯住功耗表哪一项？', options: ['深度休眠电流（μA 级）与平均功耗', '芯片标称的最高工作主频（MHz 级）', '模组允许的最高工作环境温度（℃）'], answer: 0, tip: '电池设备 99% 时间在休眠，休眠电流差几十倍，电池寿命就差几十倍。' }
+      { id: 'rd_sleep', unlocks: ['Rd-03系列'], q: '【规格书】评估电池设备续航时，最该盯住功耗表哪一项？', options: ['深度休眠电流（μA 级）与平均功耗', '芯片标称的最高工作主频（MHz 级）', '模组允许的最高工作环境温度（℃）'], answer: 0, tip: '电池设备 99% 时间在休眠，休眠电流差几十倍，电池寿命就差几十倍。' },
+      { id: 'exam_rd_presence', unlocks: ['Rd-03系列'], q: '【考核】雷达“运动检测”与“人体存在检测”最核心的区别是？', options: ['存在检测靠呼吸微动能发现静坐的人', '运动检测精度更高，能测出心跳和呼吸', '两者完全相同，只是不同厂商的叫法不同'], answer: 0, tip: '运动检测只对走动、挥手等大动作有效；人体存在检测能捕捉呼吸胸腔微动，人静坐或躺卧也能稳定检出。' },
+      { id: 'exam_rd_output', unlocks: ['Rd-03系列', 'Rd-04系列'], q: '【考核】雷达模组把检测结果传给主控 MCU，最常见的两种输出是？', options: ['IO 高低电平开关量 与 UART 串口帧', 'HDMI 高清视频流 与 USB 音频总线', '433MHz 射频透传 与 RJ45 以太网口'], answer: 0, tip: '简单开关灯直接读 IO 高低电平；要做分段亮灯、风随人动等精细控制，则解析 UART 串口输出的距离/轨迹帧。' },
+      { id: 'exam_rd_env', unlocks: ['Rd-01系列', 'Rd-03系列'], q: '【考核】给卧室或客厅装人体存在雷达，周围环境最该避开什么？', options: ['转动风扇、晃动窗帘与大块金属遮挡', '木质床头柜、普通塑料灯罩与亚克力壳', '柔和暖光台灯、棉质被褥与普通墙纸'], answer: 0, tip: '转动风扇、晃动窗帘、空调出风口易引起多普勒误触发；金属会屏蔽雷达波，而塑料/亚克力外壳可正常穿透。' }
     ],
     2: [
       { id: 'bu_chip', unlocks: ['BU系列'], q: 'BU01 与 BU03 两款 UWB 模组的核心芯片分别是？', options: ['BU01 用 DW1000，BU03 用 DW3000', 'BU01 用 DW3000，BU03 用 DW1000', 'BU01 用 ESP32，BU03 用 BL618'], answer: 0, tip: 'BU01 基于 DW1000（802.15.4-2011）；BU03 升级为 DW3000（802.15.4z）。' },
@@ -1342,6 +1349,7 @@
           <div class="touch-pad">
             <button type="button" class="pad-btn" id="pad-left">◀ 左</button>
             <button type="button" class="pad-btn" id="pad-right">右 ▶</button>
+            <button type="button" class="pad-btn" id="pad-shoot">🏹 射箭(F)</button>
             <button type="button" class="pad-btn jump" id="pad-jump">跳跃 (Space)</button>
           </div>
         </div>
@@ -1541,13 +1549,14 @@
         hctx.beginPath(); hctx.arc(43, 70, 4, 0, Math.PI * 2); hctx.fill();
       }
 
-      // 2. 圆润空调 (ac)
+      // 2. 圆润空调 (ac)：冬天吹热风，夏天吹冷风
       const acStyle = styleOf('ac');
+      const isWinterHome = [12, 1, 2].includes(new Date().getMonth() + 1);
       hctx.fillStyle = acStyle === 1 ? '#e0f2fe' : '#ffffff';
       rr(80, 20, 64, 20, 8); hctx.fill();
       hctx.strokeStyle = '#64748b'; hctx.lineWidth = 1.5; hctx.stroke();
       if (has('ac')) {
-        hctx.fillStyle = '#38bdf8';
+        hctx.fillStyle = isWinterHome ? '#fb923c' : '#38bdf8';
         for (let i = 0; i < 3; i++) {
           rr(92 + i * 18, 44, 6, 10, 3); hctx.fill();
         }
@@ -1927,8 +1936,9 @@
         platforms: w.platforms.map(p => ({ ...p })),
         pipes: w.pipes.map(p => ({ ...p })),
         questions: pickWorldQuestions(w.id, w.questions, progress.answeredIds),
-        enemies: w.enemies.map(e => ({ ...e, startX: e.x, y: GROUND_Y - 30, w: 30, h: 30, dir: -1, dead: false, warnText: '', warnTimer: 0 })),
+        enemies: w.enemies.map(e => ({ ...e, startX: e.x, y: GROUND_Y - 30, w: 30, h: 30, dir: -1, dead: false, warnText: '', warnTimer: 0, stunTimer: 0 })),
         coins,
+        bullets: [],
         popups: [],
         flagX: w.length - 110
       };
@@ -2142,7 +2152,41 @@
 
       // 场景小怪逻辑
       const activeSkill = level.world.skills[equippedSkillIdx];
+
+      // 发射的信号箭更新与命中判定
+      level.bullets = (level.bullets || []).filter(b => {
+        b.x += b.vx;
+        b.life -= 1;
+        if (b.life <= 0) return false;
+        for (const e of level.enemies) {
+          if (e.dead) continue;
+          if (aabb(b, e)) {
+            const needSkill = level.world.skills.find(s => s.id === e.need);
+            const needLabel = needSkill ? needSkill.label : e.need;
+            if (activeSkill && activeSkill.id === e.need) {
+              e.dead = true;
+              progress.coins += 10;
+              saveProgress(progress);
+              updateHud();
+              playSfx('stomp', progress.muted);
+              level.popups.push({ x: e.x, y: e.y - 10, text: '🏹 远程命中 +10!', life: 45 });
+              setHint(`✅ 远程命中！${e.tip}`);
+            } else {
+              e.stunTimer = 150;
+              e.warnText = `💫 定身中！我要找【${needLabel}】`;
+              e.warnTimer = 150;
+              playSfx('bump', progress.muted);
+              level.popups.push({ x: e.x, y: e.y - 10, text: '💫 已定身!', life: 35 });
+              setHint(`🏹 已用信号箭定住小怪（2.5秒内不会伤血），快切到【${needLabel}】！`);
+            }
+            return false;
+          }
+        }
+        return true;
+      });
+
       for (const e of level.enemies) {
+        if (!e.dead && e.stunTimer > 0) { e.stunTimer -= 1; }
         if (e.dead) continue;
         if (e.warnTimer > 0) e.warnTimer -= 1;
         e.x += e.dir * 1.1;
@@ -2193,7 +2237,9 @@
               e.warnText = `⚠️ 不是${activeSkill ? activeSkill.label : '这个'}！我要找【${needLabel}】`;
               e.warnTimer = 120;
             }
-            if (invulnTimer === 0) {
+            if (e.stunTimer > 0) {
+              // 定身期间碰触不会掉血
+            } else if (invulnTimer === 0) {
               playSfx('hurt', progress.muted);
               invulnTimer = 65;
               player.vy = -6;
@@ -2540,14 +2586,18 @@
             ctx.fillText('📷 已唤醒抓拍', px, gy - 76);
           }
         } else if (e.scene === 'home_ac') {
-          // 客厅墙面空调
+          // 客厅墙面空调：冬天（12-2月）吹热风，其他季节吹冷风
+          const isWinter = [12, 1, 2].includes(new Date().getMonth() + 1);
           ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 26, gy - 68, 52, 18);
           ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(px - 26, gy - 68, 52, 18);
-          ctx.fillStyle = on ? '#38bdf8' : '#94a3b8'; ctx.fillRect(px + 14, gy - 62, 6, 4);
+          ctx.fillStyle = on ? (isWinter ? '#f97316' : '#38bdf8') : '#94a3b8';
+          ctx.fillRect(px + 14, gy - 62, 6, 4);
           if (on) {
-            ctx.fillStyle = '#bae6fd'; ctx.fillRect(px - 18, gy - 46, 6, 12); ctx.fillRect(px, gy - 46, 6, 12); ctx.fillRect(px + 16, gy - 46, 6, 12);
-            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('❄️ 空调已开启', px, gy - 76);
+            ctx.fillStyle = isWinter ? '#fdba74' : '#bae6fd';
+            ctx.fillRect(px - 18, gy - 46, 6, 12); ctx.fillRect(px, gy - 46, 6, 12); ctx.fillRect(px + 16, gy - 46, 6, 12);
+            ctx.fillStyle = isWinter ? '#fed7aa' : '#e0f2fe';
+            ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(isWinter ? '🔥 空调吹热风中' : '❄️ 空调吹冷风中', px, gy - 76);
           }
         } else if (e.scene === 'greenhouse' || e.scene === 'farm_lora') {
           // 温室大棚
@@ -2660,6 +2710,15 @@
         }
       }
 
+      // 绘制发射的信号箭
+      for (const b of (level.bullets || [])) {
+        const bx = Math.round(b.x - cameraX);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bx, Math.round(b.y), b.w, b.h);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(b.vx > 0 ? bx + b.w - 4 : bx, Math.round(b.y) - 1, 5, b.h + 2);
+      }
+
       // 终点旗杆
       const fx = Math.round(level.flagX - cameraX);
       const unhitLeft = level.questions.filter(q => !q.hit).length;
@@ -2696,6 +2755,20 @@
       rafId = requestAnimationFrame(loop);
     }
 
+    function shootArrow() {
+      if (paused || !level || !player) return;
+      if ((level.bullets || []).length >= 3) return;
+      level.bullets.push({
+        x: player.facing > 0 ? player.x + player.w : player.x - 14,
+        y: player.y + player.h * 0.45,
+        w: 14,
+        h: 4,
+        vx: player.facing * 8.5,
+        life: 55
+      });
+      playSfx('jump', progress.muted);
+    }
+
     // 键盘事件
     const onKeyDown = e => {
       if (!document.getElementById('mario-canvas')) return;
@@ -2704,6 +2777,10 @@
       if (e.code === 'ArrowRight' || e.code === 'KeyD') { keys.right = true; e.preventDefault(); }
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
         if (!paused) jumpQueued = true;
+        e.preventDefault();
+      }
+      if (e.code === 'KeyF' || e.code === 'KeyJ') {
+        shootArrow();
         e.preventDefault();
       }
       if (/^Digit[1-9]$/.test(e.code)) {
@@ -2736,6 +2813,12 @@
     };
     bindHold('pad-left', 'left');
     bindHold('pad-right', 'right');
+    const shootBtn = $('pad-shoot');
+    if (shootBtn) {
+      const s = e => { e.preventDefault(); shootArrow(); };
+      shootBtn.addEventListener('mousedown', s);
+      shootBtn.addEventListener('touchstart', s, { passive: false });
+    }
     const jumpBtn = $('pad-jump');
     if (jumpBtn) {
       const j = e => { e.preventDefault(); if (!paused) jumpQueued = true; };
