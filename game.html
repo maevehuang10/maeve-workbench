@@ -869,6 +869,151 @@
   }
 }
 
+/* =========================================================
+   🏅 成就徽章墙 (.mario-badges-panel)
+   ========================================================= */
+.mario-badges-panel {
+  padding: 18px;
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0 #0f172a;
+}
+
+.mario-shell.theme-chibi .mario-badges-panel {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+}
+
+.badges-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badges-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.badges-progress {
+  font-size: 12px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .badges-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .badges-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.12s ease;
+}
+
+.badge-card.unlocked:hover {
+  transform: translateY(-2px);
+}
+
+.badge-medal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: #334155;
+  color: #94a3b8;
+  filter: grayscale(1);
+  opacity: 0.55;
+  border: 2px solid #475569;
+}
+
+.badge-card.unlocked .badge-medal {
+  filter: none;
+  opacity: 1;
+}
+
+.badge-card.unlocked.tier-gold .badge-medal {
+  background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
+  border-color: #fde047;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+
+.badge-card.unlocked.tier-emerald .badge-medal {
+  background: radial-gradient(circle at 30% 30%, #6ee7b7, #047857);
+  border-color: #34d399;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.4);
+}
+
+.badge-card.unlocked.tier-silver .badge-medal {
+  background: radial-gradient(circle at 30% 30%, #f1f5f9, #64748b);
+  border-color: #cbd5e1;
+  box-shadow: 0 0 12px rgba(203, 213, 225, 0.35);
+}
+
+.badge-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.badge-card:not(.unlocked) .badge-name {
+  color: #94a3b8;
+}
+
+.badge-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.badge-card.unlocked .badge-desc {
+  color: #34d399;
+}
+
+.badge-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.badge-bar-fill {
+  height: 100%;
+  background: #34d399;
+}
+
   </style>
 </head>
 <body>
@@ -1291,6 +1436,20 @@
     { id: 'iceland', name: '🌌 冰岛·极光营地', reqText: '全 6 关通关 + 解锁全部 27 款图鉴', sky: ['#020617', '#134e4a'], mountain: '#334155', water: '#1e293b', note: '6 大世界全制霸！在北极光下点亮满图鉴徽章！', check: p => WORLDS.every(w => Boolean(p.stars[w.id])) && p.unlocked.length >= PRODUCT_CATALOG.length }
   ];
 
+
+  const ACHIEVEMENTS = [
+    { id: 'first_clear', icon: '🔰', name: '初出茅庐', tier: 'silver', desc: '首次通关任意世界', cur: p => Object.keys(p.stars || {}).length, max: 1 },
+    { id: 'wireless_pro', icon: '📡', name: '无线百事通', tier: 'emerald', desc: '通关 World 1 + 2', cur: p => (p.stars[0] ? 1 : 0) + (p.stars[5] ? 1 : 0), max: 2 },
+    { id: 'radar_detective', icon: '🦉', name: '雷达神探', tier: 'emerald', desc: '通关 World 3 感知森林', cur: p => (p.stars[1] ? 1 : 0), max: 1 },
+    { id: 'archer', icon: '🏹', name: '百步穿杨', tier: 'silver', desc: '射箭命中 5 只怪', cur: p => p.arrowHits || 0, max: 5 },
+    { id: 'quiz_30', icon: '📚', name: '题库收割机', tier: 'emerald', desc: '累计答对 30 题', cur: p => (p.answeredIds || []).length, max: 30 },
+    { id: 'rich_100', icon: '🪙', name: '金币大亨', tier: 'silver', desc: '持有 100 枚金币', cur: p => p.coins || 0, max: 100 },
+    { id: 'smart_home', icon: '🏠', name: '智慧管家', tier: 'gold', desc: '集齐 6 件小家装备', cur: p => (p.homeItems || []).length, max: 6 },
+    { id: 'pet_owner', icon: '🐾', name: '极客铲屎官', tier: 'silver', desc: '领养 1 只小宠物', cur: p => (p.homePet && p.homePet !== 'none') ? 1 : 0, max: 1 },
+    { id: 'globetrotter', icon: '✈️', name: '环球极客', tier: 'emerald', desc: '打卡 4 个旅行地', cur: p => (p.tripVisited || []).length, max: 4 },
+    { id: 'iot_master', icon: '👑', name: '物联网大师', tier: 'gold', desc: '全 6 关+27 图鉴', cur: p => WORLDS.filter(w => p.stars[w.id]).length + ((p.unlocked || []).length >= PRODUCT_CATALOG.length ? 1 : 0), max: 7 }
+  ];
+
   function loadProgress() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -1305,10 +1464,12 @@
         homeStyles: raw.homeStyles && typeof raw.homeStyles === 'object' ? raw.homeStyles : {},
         homePet: typeof raw.homePet === 'string' ? raw.homePet : 'none',
         tripTarget: typeof raw.tripTarget === 'string' ? raw.tripTarget : 'dali',
-        tripVisited: Array.isArray(raw.tripVisited) ? raw.tripVisited : []
+        tripVisited: Array.isArray(raw.tripVisited) ? raw.tripVisited : [],
+        arrowHits: Number(raw.arrowHits) || 0,
+        badges: Array.isArray(raw.badges) ? raw.badges : []
       };
     } catch {
-      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel', homeItems: [], homeStyles: {}, homePet: 'none', tripTarget: 'dali', tripVisited: [] };
+      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel', homeItems: [], homeStyles: {}, homePet: 'none', tripTarget: 'dali', tripVisited: [], arrowHits: 0, badges: [] };
     }
   }
 
@@ -1379,6 +1540,14 @@
           </section>
         </div>
 
+        <section class="mario-badges-panel">
+          <div class="badges-head">
+            <h2>🏅 成就徽章墙（闯关自动点亮）</h2>
+            <span class="badges-progress" id="badges-progress-text">已点亮 0 / ${ACHIEVEMENTS.length}</span>
+          </div>
+          <div class="badges-grid" id="mario-badges-grid"></div>
+        </section>
+
         <section class="mario-atlas">
           <div class="mario-atlas-head">
             <h2>📘 安信可产品图鉴（闯关解锁 · 点击直达官方文档）</h2>
@@ -1439,6 +1608,7 @@
       if (root) root.classList.toggle('theme-chibi', progress.theme === 'chibi');
       ctx.imageSmoothingEnabled = progress.theme === 'chibi';
       if (typeof renderLifePanels === 'function') renderLifePanels();
+      if (typeof renderBadges === 'function') renderBadges();
     }
 
     function renderWorlds() {
@@ -1835,6 +2005,39 @@
       }
     }
 
+    function renderBadges() {
+      progress.badges = progress.badges || [];
+      let newlyUnlocked = [];
+      for (const a of ACHIEVEMENTS) {
+        if (a.cur(progress) >= a.max && !progress.badges.includes(a.id)) {
+          progress.badges.push(a.id);
+          newlyUnlocked.push(a.name);
+        }
+      }
+      if (newlyUnlocked.length) {
+        saveProgress(progress);
+        playSfx('powerup', progress.muted);
+        setHint(`🏅 恭喜解锁新成就徽章：【${newlyUnlocked.join('、')}】！`);
+      }
+      const pt = $('badges-progress-text');
+      if (pt) pt.textContent = `已点亮 ${progress.badges.length} / ${ACHIEVEMENTS.length}`;
+      const grid = $('mario-badges-grid');
+      if (!grid) return;
+      grid.innerHTML = ACHIEVEMENTS.map(a => {
+        const unlocked = progress.badges.includes(a.id);
+        const curVal = Math.min(a.max, a.cur(progress));
+        const pct = Math.round((curVal / a.max) * 100);
+        return `
+          <div class="badge-card ${unlocked ? 'unlocked tier-' + a.tier : ''}">
+            <div class="badge-medal">${a.icon}</div>
+            <div class="badge-name">${a.name}</div>
+            <div class="badge-desc">${unlocked ? '✓ 已点亮' : a.desc + ' (' + curVal + '/' + a.max + ')'}</div>
+            ${unlocked ? '' : '<div class="badge-bar"><div class="badge-bar-fill" style="width:' + pct + '%"></div></div>'}
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAtlas() {
       const grid = $('mario-atlas-grid');
       const sum = $('mario-atlas-summary');
@@ -2165,6 +2368,7 @@
             const needLabel = needSkill ? needSkill.label : e.need;
             if (activeSkill && activeSkill.id === e.need) {
               e.dead = true;
+              progress.arrowHits = (progress.arrowHits || 0) + 1;
               progress.coins += 10;
               saveProgress(progress);
               updateHud();
@@ -2540,7 +2744,11 @@
       function drawSceneProp(e) {
         const px = Math.round(e.startX - cameraX);
         if (px < -140 || px > CANVAS_W + 140) return;
-        const on = e.dead;
+        const distPx = Math.abs((player.x + player.w / 2) - e.startX);
+        const distMeters = (distPx / 48).toFixed(1);
+        const isNear = distPx < 160;
+        const isClose = distPx < 85;
+        const on = e.dead || isClose;
         const gy = GROUND_Y;
 
         if (e.scene === 'bed_lamp') {
@@ -2552,6 +2760,10 @@
           // 雷达模块 + 台灯
           ctx.fillStyle = '#38bdf8'; ctx.fillRect(px + 20, gy - 26, 8, 4);
           ctx.fillStyle = '#475569'; ctx.fillRect(px + 25, gy - 36, 4, 14); // 灯柱
+          if (isNear && !on) {
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(px + 24, gy - 24, 18, Math.PI, Math.PI * 1.8); ctx.stroke();
+          }
           if (on) {
             ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
             ctx.beginPath(); ctx.arc(px + 27, gy - 42, 24, 0, Math.PI * 2); ctx.fill();
@@ -2560,7 +2772,10 @@
           ctx.fillRect(px + 18, gy - 48, 18, 12); // 灯罩
           if (on) {
             ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('💡 起夜灯已亮', px + 10, gy - 58);
+            ctx.fillText(e.dead ? '💡 起夜灯已亮' : `💡 靠近亮灯 (${distMeters}m)`, px + 10, gy - 58);
+          } else if (isNear) {
+            ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`📡 雷达测距 ${distMeters}m`, px + 10, gy - 58);
           }
         } else if (e.scene === 'kitchen' || e.scene === 'ble_lock') {
           // 吊灯 / 吸顶灯
@@ -2573,7 +2788,10 @@
           ctx.fillRect(px - 16, gy - 54, 32, 12);
           if (on) {
             ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('💡 已亮灯', px, gy - 78);
+            ctx.fillText(e.dead ? '💡 已亮灯' : `💡 感应亮灯 (${distMeters}m)`, px, gy - 78);
+          } else if (isNear) {
+            ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`🎤 靠近声控 (${distMeters}m)`, px, gy - 78);
           }
         } else if (e.scene === 'peephole' || e.scene === 'doorbell') {
           // 防盗门 + 智能猫眼/AI门铃
@@ -2583,7 +2801,10 @@
           ctx.fillStyle = on ? '#4ade80' : '#ef4444'; ctx.fillRect(px - 2, gy - 45, 4, 4);
           if (on) {
             ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('📷 已唤醒抓拍', px, gy - 76);
+            ctx.fillText(e.dead ? '📷 已唤醒抓拍' : `📷 锁定目标 (${distMeters}m)`, px, gy - 76);
+          } else if (isNear) {
+            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`👁️ 侦测接近 ${distMeters}m`, px, gy - 76);
           }
         } else if (e.scene === 'home_ac') {
           // 客厅墙面空调：冬天（12-2月）吹热风，其他季节吹冷风
@@ -2598,6 +2819,9 @@
             ctx.fillStyle = isWinter ? '#fed7aa' : '#e0f2fe';
             ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
             ctx.fillText(isWinter ? '🔥 空调吹热风中' : '❄️ 空调吹冷风中', px, gy - 76);
+          } else if (isNear) {
+            ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`📶 靠近控温 (${distMeters}m)`, px, gy - 76);
           }
         } else if (e.scene === 'greenhouse' || e.scene === 'farm_lora') {
           // 温室大棚
@@ -2608,6 +2832,9 @@
           if (on) {
             ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
             ctx.fillText('📡 温湿度已回传', px, gy - 48);
+          } else if (isNear) {
+            ctx.fillStyle = '#86efac'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`📡 节点连网中 (${distMeters}m)`, px, gy - 48);
           }
         } else if (e.scene === 'garage') {
           // 车库卷帘门
@@ -2617,15 +2844,25 @@
           if (on) {
             ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
             ctx.fillText('🚪 车库门已开', px, gy - 62);
+          } else if (isNear) {
+            ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`📶 靠近感应 (${distMeters}m)`, px, gy - 62);
           }
         } else if (e.scene === 'forklift' || e.scene === 'factory_uwb') {
           // 叉车 + UWB 10cm 测距
+          const cm = Math.round(distPx * 0.5);
           ctx.fillStyle = '#f59e0b'; ctx.fillRect(px - 22, gy - 26, 32, 20);
           ctx.fillStyle = '#334155'; ctx.fillRect(px + 10, gy - 36, 4, 34); ctx.fillRect(px + 10, gy - 6, 16, 4);
           ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 18, gy - 8, 8, 8); ctx.fillRect(px, gy - 8, 8, 8);
-          if (on) {
+          if (e.dead) {
             ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
             ctx.fillText('📏 10cm 防撞已激活', px, gy - 44);
+          } else if (isClose) {
+            ctx.fillStyle = '#f87171'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`⚠️ 防撞告警 ${cm}cm`, px, gy - 44);
+          } else if (isNear) {
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`📏 UWB测距 ${cm}cm`, px, gy - 44);
           }
         } else if (e.scene === 'truck' || e.scene === 'cold_box') {
           // 冷链货车
@@ -2635,6 +2872,9 @@
           if (on) {
             ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
             ctx.fillText('🛰️ 轨迹上报中', px, gy - 40);
+          } else if (isNear) {
+            ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`🛰️ 定位连接中 (${distMeters}m)`, px, gy - 40);
           }
         } else {
           // 通用智能终端/雷达/AI 桌宠设备
@@ -2642,7 +2882,10 @@
           ctx.fillStyle = on ? '#38bdf8' : '#64748b'; ctx.fillRect(px - 12, gy - 30, 24, 16);
           if (on) {
             ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('✅ 场景已上线', px, gy - 44);
+            ctx.fillText(e.dead ? '✅ 场景已上线' : `✅ 已连接 (${distMeters}m)`, px, gy - 44);
+          } else if (isNear) {
+            ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`📡 靠近交互 (${distMeters}m)`, px, gy - 44);
           }
         }
       }
@@ -2851,6 +3094,8 @@
       progress.stars = {};
       progress.homeItems = [];
       progress.tripVisited = [];
+      progress.arrowHits = 0;
+      progress.badges = [];
       saveProgress(progress);
       startWorld(worldIdx);
     };
