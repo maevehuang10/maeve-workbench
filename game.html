@@ -2742,7 +2742,7 @@
 
       // 真实生活/工业场景像素道具（踩对模组后会亮灯/激活！）
       function drawSceneProp(e) {
-        const px = Math.round(e.startX - cameraX);
+        const px = Math.round(e.startX - 75 - cameraX);
         if (px < -140 || px > CANVAS_W + 140) return;
         const distPx = Math.abs((player.x + player.w / 2) - e.startX);
         const distMeters = (distPx / 48).toFixed(1);
