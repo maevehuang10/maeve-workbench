@@ -1357,10 +1357,12 @@
     };
   }
 
-  function pickWorldQuestions(worldId, slots, answeredIds) {
+  function pickWorldQuestions(worldId, slots, answeredIds, wrongCounts) {
+    const wc = wrongCounts || {};
     const pool = WORLD_QUIZ_POOLS[worldId] || [];
-    const unseen = shuffleArray(pool.filter(q => !answeredIds.includes(q.id)));
-    const seen = shuffleArray(pool.filter(q => answeredIds.includes(q.id)));
+    const byWrongDesc = (a, b) => (wc[b.id] || 0) - (wc[a.id] || 0);
+    const unseen = shuffleArray(pool.filter(q => !answeredIds.includes(q.id))).sort(byWrongDesc);
+    const seen = shuffleArray(pool.filter(q => answeredIds.includes(q.id))).sort(byWrongDesc);
     const ordered = [...unseen, ...seen];
     return slots.map((slot, i) => {
       const picked = ordered[i % ordered.length];
@@ -1457,6 +1459,7 @@
         coins: Number(raw.coins) || 0,
         unlocked: Array.isArray(raw.unlocked) ? raw.unlocked : [],
         answeredIds: Array.isArray(raw.answeredIds) ? raw.answeredIds : [],
+        wrongCounts: raw.wrongCounts && typeof raw.wrongCounts === 'object' ? raw.wrongCounts : {},
         stars: raw.stars && typeof raw.stars === 'object' ? raw.stars : {},
         muted: Boolean(raw.muted),
         theme: raw.theme === 'chibi' ? 'chibi' : 'pixel',
@@ -1573,6 +1576,10 @@
 
     let worldIdx = 0;
     let rafId = 0;
+    let lastFrameTime = 0;
+    let accumulator = 0;
+    const FIXED_DT = 1000 / 60;
+    let comboCount = 0;
     let paused = false;
     let hearts = 3;
     let invulnTimer = 0;
@@ -2138,7 +2145,7 @@
         world: w,
         platforms: w.platforms.map(p => ({ ...p })),
         pipes: w.pipes.map(p => ({ ...p })),
-        questions: pickWorldQuestions(w.id, w.questions, progress.answeredIds),
+        questions: pickWorldQuestions(w.id, w.questions, progress.answeredIds, progress.wrongCounts),
         enemies: w.enemies.map(e => ({ ...e, startX: e.x, y: GROUND_Y - 30, w: 30, h: 30, dir: -1, dead: false, warnText: '', warnTimer: 0, stunTimer: 0 })),
         coins,
         bullets: [],
@@ -2179,14 +2186,17 @@
             if (pick === qBlock.answer) {
               playSfx('powerup', progress.muted);
               qBlock.hit = true;
-              progress.coins += 20;
+              comboCount++;
+              const mult = Math.min(3, 1 + Math.floor(comboCount / 2));
+              const earned = 20 * mult;
+              progress.coins += earned;
               if (qBlock.id && !progress.answeredIds.includes(qBlock.id)) {
                 progress.answeredIds.push(qBlock.id);
               }
               saveProgress(progress);
               updateHud();
               unlockProducts(qBlock.unlocks);
-              level.popups.push({ x: qBlock.x, y: qBlock.y - 12, text: '+20 🪙 解锁图鉴!', life: 55 });
+              level.popups.push({ x: qBlock.x, y: qBlock.y - 12, text: `+${earned} 🪙 解锁图鉴!${mult > 1 ? ' 🔥x' + mult : ''}`, life: 55 });
               modal.innerHTML = `
                 <span class="mario-modal-kicker">🎉 回答正确！</span>
                 <h3>${qBlock.options[qBlock.answer]}</h3>
@@ -2203,8 +2213,14 @@
                 paused = false;
               };
             } else {
+              comboCount = 0;
               playSfx('hurt', progress.muted);
               wrongSet.add(pick);
+              if (qBlock.id) {
+                progress.wrongCounts = progress.wrongCounts || {};
+                progress.wrongCounts[qBlock.id] = (progress.wrongCounts[qBlock.id] || 0) + 1;
+                saveProgress(progress);
+              }
               hearts = Math.max(0, hearts - 1);
               updateHud();
               const reviveNote = hearts === 0
@@ -2238,6 +2254,14 @@
       updateHud();
       renderWorlds();
 
+      const rawSig = `${Object.keys(progress.stars).length}|${progress.unlocked.length}|${progress.answeredIds.length}|${progress.coins}|AITHINKER_IOT_2026`;
+      let h = 2166136261;
+      for (let i = 0; i < rawSig.length; i++) {
+        h ^= rawSig.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const verifyCode = `IOT-${Object.keys(progress.stars).length}W-${progress.unlocked.length}P-${(h >>> 0).toString(36).toUpperCase().slice(0, 5)}`;
+
       const overlay = $('mario-overlay');
       const modal = $('mario-modal');
       if (!overlay || !modal) return;
@@ -2247,7 +2271,8 @@
         <h3>恭喜通过 ${w.name}！</h3>
         <div class="mario-feedback success">
           本关奖励 <strong>+50 金币</strong>，并已解锁本世界全部产品图鉴：<br>
-          <strong>${worldProducts.join(' · ')}</strong>
+          <strong>${worldProducts.join(' · ')}</strong><br>
+          <span style="display:inline-block;margin-top:6px;font-size:12px;color:#0f172a;">🎓 考核通关码：<code>${verifyCode}</code>（可发给带教老师核验）</span>
         </div>
         <div class="mario-modal-footer">
           <button type="button" class="px-btn secondary" id="mario-win-replay">重玩本关</button>
@@ -2417,6 +2442,10 @@
           if (isStomp && activeSkill && activeSkill.id === e.need) {
             e.dead = true;
             player.vy = -8.5;
+            comboCount++;
+            const mult = Math.min(3, 1 + Math.floor(comboCount / 2));
+            const earned = 10 * mult;
+            const comboTag = mult > 1 ? ` 🔥x${mult}` : '';
             if (player.growth < 3) {
               player.growth += 1;
               const oldH = player.h;
@@ -2424,12 +2453,12 @@
               player.w = 28 + player.growth * 3;
               player.y -= (player.h - oldH);
               playSfx('powerup', progress.muted);
-              level.popups.push({ x: e.x, y: e.y - 16, text: '🍄 长高了! +10', life: 55 });
+              level.popups.push({ x: e.x, y: e.y - 16, text: `🍄 长高了! +${earned}${comboTag}`, life: 55 });
             } else {
               playSfx('stomp', progress.muted);
-              level.popups.push({ x: e.x, y: e.y - 10, text: '选型正确 +10!', life: 45 });
+              level.popups.push({ x: e.x, y: e.y - 10, text: `选型正确 +${earned}!${comboTag}`, life: 45 });
             }
-            progress.coins += 10;
+            progress.coins += earned;
             saveProgress(progress);
             updateHud();
             setHint(`✅ 选型命中！${e.tip}`);
@@ -2444,6 +2473,7 @@
             if (e.stunTimer > 0) {
               // 定身期间碰触不会掉血
             } else if (invulnTimer === 0) {
+              comboCount = 0;
               playSfx('hurt', progress.muted);
               invulnTimer = 65;
               player.vy = -6;
@@ -2992,8 +3022,15 @@
       }
     }
 
-    function loop() {
-      update();
+    function loop(ts) {
+      if (!lastFrameTime) lastFrameTime = ts;
+      const elapsed = Math.min(ts - lastFrameTime, 100);
+      lastFrameTime = ts;
+      accumulator += elapsed;
+      while (accumulator >= FIXED_DT) {
+        update();
+        accumulator -= FIXED_DT;
+      }
       draw();
       rafId = requestAnimationFrame(loop);
     }
